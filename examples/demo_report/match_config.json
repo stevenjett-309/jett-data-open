@@ -1,0 +1,21 @@
+{
+  "brand": {
+    "name": "JETT DATA",
+    "primary_color": "#265FC4",
+    "theme": "dark"
+  },
+  "game": {
+    "clock_mode": "countup",
+    "period_duration_seconds": {"1": 600}
+  },
+  "rules": {
+    "steal_causes_turnover": true,
+    "block_causes_turnover": false,
+    "assist_counts_field_goal": true
+  },
+  "output": {
+    "generate_excel": true,
+    "generate_images": false,
+    "generate_video": false
+  }
+}

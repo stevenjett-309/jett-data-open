@@ -35,7 +35,8 @@ src/                     统计、时间映射、图表和视频生成
 native/macos/            原生窗口、图标、配置与打包入口
 templates/               图表与报告模板
 tests/                   回归测试
-matches/demo_phase1/     内置演示数据
+examples/demo_report/    完整首发名单与虚构比赛事件
+matches/demo_phase1/     测试样本
 desktop_app.py           本地桌面服务
 main.py                  数据生成入口
 ```
@@ -84,7 +85,15 @@ python3 -m unittest discover -s tests
 python3 desktop_app.py
 ```
 
-命令行生成演示报告可运行 `python3 main.py --match matches/demo_phase1 --images`。本地识别安装与校验见[环境说明](docs/analytics-phase2.md#启动与环境)。
+用一节虚构的比赛生成 Excel 和图表。先把样本复制到源码目录外，报告会保存在副本中。
+
+```sh
+demo_dir="$(mktemp -d)"
+cp -R examples/demo_report "$demo_dir/demo"
+python3 main.py --match "$demo_dir/demo" --images
+```
+
+本地识别安装与校验见[环境说明](docs/analytics-phase2.md#启动与环境)。
 
 ## 构建安装包
 
