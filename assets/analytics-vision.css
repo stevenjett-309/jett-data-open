@@ -1,0 +1,45 @@
+#jaDialog #jaVision {padding:9px 12px;background:var(--jh-side);border-radius:10px;gap:9px}
+#jaDialog :is(#jaReview,#jaVision,#jaJob) {font-size:13px}
+#jaDialog :is(#jaVision,#jaReview) :is(button,select) {height:32px}
+#jaDialog #jaJob {padding:10px 12px;border-radius:10px;background:var(--jh-soft);color:var(--jh-ink)}
+#jaDialog #jaProgress {flex:1;accent-color:var(--ja-accent);min-width:120px}
+#jaDialog #jaMedia{position:relative}
+#jaDialog #jaDetections{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#jaDialog :is(#jaBoxLabel,#jaTrailLabel) {color:#d2dff2;font-size:12px}
+#jaDialog :is(#jaBoxLabel,#jaTrailLabel) input{width:13px;height:13px}
+#jaDialog #jaTrailLabel{color:#ffda89}
+#jaDialog #jaTrailLabel input{accent-color:#ffcc51}
+#jaDialog #jaTracks button[data-kind=ball][data-review]{order:-1}
+#jaDialog #jaTracks button[data-kind=ball][data-review=accepted]::before{background:#32be8d}
+#jaDialog #jaTracks{max-height:83px;max-width:100%;overflow-y:auto;padding:2px 1px}
+#jaDialog #jaTracks button[data-review=pending]{border-style:dashed}
+#jaDialog #jaTracks button[data-review=pending]::before{outline:1px dotted #c47a18;outline-offset:1px}
+#jaDialog #jaAccept{color:var(--ja-accent)}
+#jaDialog #jaReview{padding-bottom:9px;border-bottom:1px solid var(--ja-rule)}
+#jaDialog #jaReviewInfo{font-weight:600}
+#jaDialog #jaReview button{padding-inline:9px}
+#jaDialog #jaOther{max-width:170px}
+#jaDialog #jaReject{color:var(--ja-warning)}
+#jaDialog #jaVision+.ja-stage{min-width:0}
+@media(max-width:800px){#jaDialog #jaSync{display:none}#jaDialog :is(#jaBoxLabel,#jaTrailLabel){font-size:11px}}
+@media(min-width:721px) and (max-width:950px){
+  #jaDialog #jaOriginal:has(#jaTrailLabel:not([hidden])) #jaSync{display:none}
+}
+@media(min-width:901px) and (min-height:881px){
+  #jaDialog #jaWork:has(#jaVision:not([hidden])) .ja-stage{height:clamp(260px,min(calc(96dvh - 576px),28vw),470px)}
+}
+#jettHome #jhAnalytics[data-task]::after{content:attr(data-task);border-radius:5px;background:var(--jh-soft);color:var(--jh-accent);font-size:12px;padding:2px 5px}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) .ja-players{flex-wrap:nowrap}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTracks{flex:1;flex-wrap:nowrap;overflow-x:auto;padding:3px}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTracks button{flex:none}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTracks+.ja-space{display:none}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTools{padding:9px 12px}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) .ja-row{margin-block:8px}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTools .ja-row{margin:0}
+#jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTools .ja-row+.ja-row{margin-top:7px}
+@media(max-width:720px) {
+  #jaDialog #jaWork:has(#jaReview:not([hidden])) .ja-players {flex-wrap:wrap}
+  #jaDialog #jaWork:has(#jaReview:not([hidden])) #jaTracks {flex:1 1 100%}
+  #jaDialog #jaPreset {min-width:0;max-width:100%}
+  #jaDialog #jaJob {overflow-wrap:anywhere}
+}

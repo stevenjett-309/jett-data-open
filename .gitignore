@@ -1,0 +1,48 @@
+# System and Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Dependencies and generated packages
+node_modules/
+build/
+dist/
+*.app/
+*.zip
+*.dmg
+*.log
+.playwright-cli/
+output/
+outputs/
+生成结果/
+.jett/
+
+# Match data belongs outside the source repository. Keep the bundled demo only.
+/matches/*
+!/matches/demo_phase1/
+/matches/demo_phase1/*
+!/matches/demo_phase1/events.csv
+!/matches/demo_phase1/match_config.json
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+
+# Local credentials and editor settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Windows/.NET build intermediates
+/native/windows/bin/
+/native/windows/obj/
+/native/windows/.vs/

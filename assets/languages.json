@@ -1,0 +1,262 @@
+{
+  "zh": {
+    "label": "简体中文",
+    "locale": "zh-CN",
+    "event_fields": [
+      "球队",
+      "球员",
+      "时间",
+      "事件",
+      "事件详情",
+      "关联球员",
+      "投篮点位"
+    ],
+    "shot_prefix": "投篮点",
+    "loading": [
+      "正在加载…",
+      "正在读取视频…",
+      "加载失败，请重试。",
+      "重新加载",
+      "返回首页"
+    ],
+    "report_formats": {
+      "match_win": "{winner} 以 {score} 取胜，主要优势在于{strengths}。{loser} 后续可重点{needs}。",
+      "team_compare": "{team} 本场得到 {points} 分，主要特点是{strengths}。后续可重点{needs}。",
+      "team_run": "{team} 本场累计 {points} 分、{rebounds} 篮板、{assists} 助攻。{notes}。"
+    }
+  },
+  "en": {
+    "label": "English",
+    "locale": "en-US",
+    "event_fields": [
+      "Team",
+      "Player",
+      "Time",
+      "Event",
+      "Info",
+      "Object",
+      "Description"
+    ],
+    "shot_prefix": "Shot location",
+    "loading": [
+      "Loading…",
+      "Loading videos…",
+      "Loading failed. Please retry.",
+      "Reload",
+      "Back to home"
+    ],
+    "report_formats": {
+      "match_win": "{winner} won {score}, with strengths in {strengths}. {loser} can focus on {needs}.",
+      "team_compare": "{team} scored {points} points. Strengths: {strengths}. Areas to improve: {needs}.",
+      "team_run": "{team} recorded {points} points, {rebounds} rebounds and {assists} assists. {notes}."
+    }
+  },
+  "ja": {
+    "label": "日本語",
+    "locale": "ja-JP",
+    "event_fields": [
+      "チーム",
+      "選手",
+      "時間",
+      "イベント",
+      "イベント詳細",
+      "関連選手",
+      "シュート位置"
+    ],
+    "shot_prefix": "シュート位置",
+    "loading": [
+      "読み込み中…",
+      "動画を読み込み中…",
+      "読み込みに失敗しました。",
+      "再読み込み",
+      "ホームへ戻る"
+    ],
+    "report_formats": {
+      "match_win": "{winner} が {score} で勝利。強みは{strengths}。{loser} の改善点は{needs}。",
+      "team_compare": "{team} は {points} 得点。強みは{strengths}。改善点は{needs}。",
+      "team_run": "{team} は {points} 得点、{rebounds} リバウンド、{assists} アシストを記録。{notes}。"
+    }
+  },
+  "zh-TW": {
+    "label": "繁體中文",
+    "locale": "zh-TW",
+    "event_fields": [
+      "球隊",
+      "球員",
+      "時間",
+      "事件",
+      "事件詳情",
+      "關聯球員",
+      "投籃點位"
+    ],
+    "shot_prefix": "投籃點",
+    "loading": [
+      "載入中…",
+      "正在讀取影片…",
+      "載入失敗，請重試。",
+      "重新載入",
+      "返回首頁"
+    ],
+    "report_formats": {
+      "match_win": "{winner} 以 {score} 取勝，主要優勢在於{strengths}。{loser} 後續可重點{needs}。",
+      "team_compare": "{team} 本場得到 {points} 分，主要特點是{strengths}。後續可重點{needs}。",
+      "team_run": "{team} 本場累計 {points} 分、{rebounds} 籃板、{assists} 助攻。{notes}。"
+    }
+  },
+  "ko": {
+    "label": "한국어",
+    "locale": "ko-KR",
+    "event_fields": [
+      "팀",
+      "선수",
+      "시간",
+      "이벤트",
+      "상세 정보",
+      "관련 선수",
+      "슛 위치"
+    ],
+    "shot_prefix": "슛 위치",
+    "loading": [
+      "불러오는 중…",
+      "동영상 불러오는 중…",
+      "불러오지 못했습니다. 다시 시도하세요.",
+      "다시 불러오기",
+      "홈으로"
+    ],
+    "report_formats": {
+      "match_win": "{winner}의 {score} 승리. 강점: {strengths}. {loser}의 개선 과제: {needs}.",
+      "team_compare": "{team}: {points}득점. 강점: {strengths}. 개선 과제: {needs}.",
+      "team_run": "{team}: {points}득점, {rebounds}리바운드, {assists}어시스트. {notes}."
+    }
+  },
+  "es": {
+    "label": "Español",
+    "locale": "es-ES",
+    "event_fields": [
+      "Equipo",
+      "Jugador",
+      "Tiempo",
+      "Evento",
+      "Detalles",
+      "Jugador relacionado",
+      "Posición del tiro"
+    ],
+    "shot_prefix": "Posición del tiro",
+    "loading": [
+      "Cargando…",
+      "Cargando vídeo…",
+      "Error de carga. Inténtalo de nuevo.",
+      "Recargar",
+      "Volver al inicio"
+    ],
+    "report_formats": {
+      "match_win": "{winner} ganó {score}. Fortalezas: {strengths}. {loser} puede mejorar en {needs}.",
+      "team_compare": "{team} anotó {points} puntos. Fortalezas: {strengths}. A mejorar: {needs}.",
+      "team_run": "{team}: {points} puntos, {rebounds} rebotes y {assists} asistencias. {notes}."
+    }
+  },
+  "fr": {
+    "label": "Français",
+    "locale": "fr-FR",
+    "event_fields": [
+      "Équipe",
+      "Joueur",
+      "Temps",
+      "Événement",
+      "Détails",
+      "Joueur associé",
+      "Position du tir"
+    ],
+    "shot_prefix": "Position du tir",
+    "loading": [
+      "Chargement…",
+      "Chargement de la vidéo…",
+      "Échec du chargement. Réessayez.",
+      "Recharger",
+      "Retour à l’accueil"
+    ],
+    "report_formats": {
+      "match_win": "{winner} a gagné {score}. Points forts : {strengths}. Axes de progrès pour {loser} : {needs}.",
+      "team_compare": "{team} a marqué {points} points. Points forts : {strengths}. À améliorer : {needs}.",
+      "team_run": "{team} : {points} points, {rebounds} rebonds et {assists} passes décisives. {notes}."
+    }
+  },
+  "de": {
+    "label": "Deutsch",
+    "locale": "de-DE",
+    "event_fields": [
+      "Team",
+      "Spieler",
+      "Zeit",
+      "Ereignis",
+      "Details",
+      "Beteiligter Spieler",
+      "Wurfposition"
+    ],
+    "shot_prefix": "Wurfposition",
+    "loading": [
+      "Wird geladen…",
+      "Video wird geladen…",
+      "Laden fehlgeschlagen. Bitte erneut versuchen.",
+      "Neu laden",
+      "Zur Startseite"
+    ],
+    "report_formats": {
+      "match_win": "{winner} gewann {score}. Stärken: {strengths}. Verbesserungspotenzial bei {loser}: {needs}.",
+      "team_compare": "{team} erzielte {points} Punkte. Stärken: {strengths}. Verbesserungspotenzial: {needs}.",
+      "team_run": "{team}: {points} Punkte, {rebounds} Rebounds und {assists} Assists. {notes}."
+    }
+  },
+  "pt": {
+    "label": "Português",
+    "locale": "pt-BR",
+    "event_fields": [
+      "Equipe",
+      "Jogador",
+      "Tempo",
+      "Evento",
+      "Detalhes",
+      "Jogador relacionado",
+      "Posição do arremesso"
+    ],
+    "shot_prefix": "Posição do arremesso",
+    "loading": [
+      "Carregando…",
+      "Carregando vídeo…",
+      "Falha ao carregar. Tente novamente.",
+      "Recarregar",
+      "Voltar ao início"
+    ],
+    "report_formats": {
+      "match_win": "{winner} venceu por {score}. Pontos fortes: {strengths}. {loser} pode melhorar em {needs}.",
+      "team_compare": "{team} marcou {points} pontos. Pontos fortes: {strengths}. A melhorar: {needs}.",
+      "team_run": "{team}: {points} pontos, {rebounds} rebotes e {assists} assistências. {notes}."
+    }
+  },
+  "ru": {
+    "label": "Русский",
+    "locale": "ru-RU",
+    "event_fields": [
+      "Команда",
+      "Игрок",
+      "Время",
+      "Событие",
+      "Подробности",
+      "Связанный игрок",
+      "Позиция броска"
+    ],
+    "shot_prefix": "Позиция броска",
+    "loading": [
+      "Загрузка…",
+      "Загрузка видео…",
+      "Не удалось загрузить. Повторите попытку.",
+      "Перезагрузить",
+      "На главную"
+    ],
+    "report_formats": {
+      "match_win": "{winner} победил со счётом {score}. Сильные стороны: {strengths}. {loser}: что улучшить — {needs}.",
+      "team_compare": "{team}: {points} очков. Сильные стороны: {strengths}. Что улучшить: {needs}.",
+      "team_run": "{team}: {points} очков, {rebounds} подборов и {assists} передач. {notes}."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+name: Windows desktop preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Isolate test data
+        shell: pwsh
+        run: |
+          "JETT_DATA_ROOT=$env:RUNNER_TEMP\JETT-QA\matches" >> $env:GITHUB_ENV
+          "JETT_SUPPORT_ROOT=$env:RUNNER_TEMP\JETT-QA\support" >> $env:GITHUB_ENV
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Prepare build dependencies
+        run: python -m pip install -r requirements.txt Pillow
+      - name: Core tests on Windows
+        run: python -m unittest discover -s tests
+      - name: Build offline desktop and installer
+        id: bundle
+        run: python native/windows/build.py
+      - name: Native WebView2 and file-dialog smoke test
+        shell: pwsh
+        run: |
+          $bundle = Get-Content build/windows/bundle-path.txt
+          $proc = Start-Process -FilePath "$bundle\JETT DATA.exe" -ArgumentList '--smoke-test' -PassThru
+          if (-not $proc.WaitForExit(90000)) { $proc.Kill(); throw 'Native smoke timed out' }
+          if ($proc.ExitCode -ne 0) { Get-Content "$bundle\windows-smoke-error.txt" -ErrorAction SilentlyContinue; throw 'Native smoke failed' }
+          Get-Content "$bundle\windows-smoke.json"
+      - name: Verify packaged offline charts and media exports
+        if: always() && steps.bundle.outcome == 'success'
+        shell: pwsh
+        run: |
+          $bundle = Get-Content build/windows/bundle-path.txt
+          & "$bundle\runtime\python\python.exe" -X utf8 native/windows/verify_bundle.py --bundle "$bundle" --workdir build/windows/qa-outputs
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged media verification failed' }
+      - name: Hash installer
+        if: always() && steps.bundle.outcome == 'success'
+        shell: pwsh
+        run: Get-FileHash build/windows/JETT-DATA-Windows-x64-Setup.exe -Algorithm SHA256 | Format-List | Out-File build/windows/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: JETT-DATA-Windows-x64-preview
+          path: |
+            build/windows/*Setup.exe
+            build/windows/SHA256.txt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Windows-verification
+          path: |
+            build/windows/JETT DATA/build-manifest.json
+            build/windows/JETT DATA/windows-smoke*.json
+            build/windows/JETT DATA/windows-smoke-error.txt
+            build/windows/JETT DATA/windows-ui.png
+            build/windows/qa-outputs/bundle-verification.json
+            build/windows/qa-outputs/**/*.png
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,48 @@
+/* Each scene belongs to its mode card. Existing basketball cards are untouched. */
+#modeChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+#modeChoices .sport-mode-choice{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-width:0;min-height:151px;padding:9px 13px 15px;text-align:left;transition:background .15s,border-color .15s}
+#modeChoices .sport-mode-scene{display:block;width:100%;height:106px;pointer-events:none}
+#modeChoices .sport-mode-copy{display:block;line-height:1.5;overflow-wrap:anywhere}
+.jh-sport-modes .sport-mode-scene{display:block;width:48px;height:28px;flex:0 0 48px;pointer-events:none;margin-left:auto}
+.jh-sport-modes .sport-mode-shortcut{min-width:0;gap:6px}
+@media(max-width:480px){
+ #modeChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #modeChoices .sport-mode-choice{min-height:134px;padding:7px 10px 12px}
+ #modeChoices .sport-mode-scene{height:90px}
+}
+@media(prefers-reduced-motion:reduce){#modeChoices .sport-mode-choice{transition:none}}
+
+#modeChoices .sport-mode-copy{display:flex;align-items:center;gap:6px}
+#modeChoices .sport-mode-copy .jett-sport-mode-icon{width:18px;height:18px;flex:0 0 18px}
+
+/* Mode drawings remain monochrome. Selection is on the surrounding control. */
+#modeChoices .sport-mode-choice{
+  position:relative;border-radius:12px;border:1px solid var(--sw-border);
+  background:var(--sw-paper);color:var(--sw-ink);font-weight:500;
+}
+#modeChoices .sport-mode-choice:hover{background:var(--sw-soft)}
+#modeChoices .sport-mode-choice[aria-pressed=true]{
+  border-color:var(--sw-link);background:var(--sw-tint);
+  box-shadow:inset 0 0 0 .5px var(--sw-link);
+}
+#modeChoices .sport-mode-choice[aria-pressed=true] .sport-mode-copy{color:var(--sw-link)}
+#modeChoices .sport-mode-choice[aria-pressed=true]::after{
+  content:"";position:absolute;top:10px;right:10px;border:solid var(--sw-link);
+  width:4px;height:8px;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);
+}
+.sports-setup-embedded #modeChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sports-setup-embedded #modeChoices:has(>button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sports-setup-embedded #modeChoices:has(>button:nth-child(4)) .sport-mode-choice{min-height:120px}
+.sports-setup-embedded #modeChoices:has(>button:nth-child(4)) canvas{height:85px}
+@media(max-width:540px){
+  .sports-setup-embedded #modeChoices,.sports-setup-embedded #modeChoices:has(>button:nth-child(4)){grid-template-columns:1fr}
+  .sports-setup-embedded #modeChoices button.sport-mode-choice[data-mode]{
+    display:grid;grid-template-columns:minmax(80px,40%) minmax(0,1fr);
+    align-items:center;min-height:92px;padding:6px 16px 6px 8px;gap:12px;
+  }
+  .sports-setup-embedded #modeChoices canvas.sport-mode-scene{height:80px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #modeChoices .sport-mode-choice{transition:border-color .16s,background-color .15s,box-shadow .15s}
+  .setup-steps b,.setup-steps li{transition:color .18s,background-color .18s}
+}

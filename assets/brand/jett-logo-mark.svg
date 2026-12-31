@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="420" viewBox="30 70 610 420" role="img" aria-label="JETT logo">
+  <defs>
+    <linearGradient id="jettBlue" x1="78" y1="438" x2="618" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f39f0"/>
+      <stop offset="0.52" stop-color="#0589f3"/>
+      <stop offset="1" stop-color="#35f3ef"/>
+    </linearGradient>
+    <linearGradient id="jettBlueDark" x1="118" y1="424" x2="535" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2532d8"/>
+      <stop offset="0.58" stop-color="#0477e7"/>
+      <stop offset="1" stop-color="#1fcfe8"/>
+    </linearGradient>
+    <linearGradient id="jettWord" x1="225" y1="458" x2="500" y2="458" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2069f0"/>
+      <stop offset="1" stop-color="#0b8fe8"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="url(#jettBlue)" stroke="#0647bd" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M183 85H616L572 151H334L183 85Z"/>
+    <path d="M408 182H520L417 341C383 394 329 424 250 424H82L153 352H293C331 352 354 339 373 309L454 183L408 182Z"/>
+    <path d="M112 242H344L326 260H76L112 242Z"/>
+    <path d="M76 287H315L297 304H38L76 287Z"/>
+  </g>
+
+  <path d="M183 85H616L572 151L376 118L183 85Z" fill="url(#jettBlue)" opacity=".94"/>
+  <path d="M183 85L334 151L376 118L183 85Z" fill="#2639ec" opacity=".86"/>
+  <path d="M454 183H520L417 341C383 394 329 424 250 424H159C254 416 320 390 361 326L454 183Z" fill="url(#jettBlueDark)" opacity=".92"/>
+  <path d="M408 182H454L373 309C354 339 331 352 293 352H153L82 424H250C329 424 383 394 417 341L520 182H408Z" fill="url(#jettBlue)" opacity=".9"/>
+
+  <g fill="url(#jettWord)" stroke="#0647bd" stroke-width=".8" stroke-linejoin="round" transform="skewX(-10)">
+    <rect x="137" y="457" width="54" height="3.6" rx="1.8"/>
+    <rect x="505" y="457" width="54" height="3.6" rx="1.8"/>
+    <text x="232" y="472" font-family="Arial Black, Impact, sans-serif" font-size="52" font-weight="900" letter-spacing="24">JETT</text>
+  </g>
+</svg>

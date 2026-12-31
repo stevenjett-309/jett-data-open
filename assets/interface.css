@@ -1,0 +1,72 @@
+/* Shared screen palette. Reports and the video/annotation surface own their colors. */
+:root {
+  --ui-font: -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  --ui-paper:#fff;
+  --ui-base:#f8f8fa;
+  --ui-ink:#18191c;
+  --ui-accent:#245ef0;
+  --ui-on-accent:white;
+  --ui-muted:color-mix(in srgb,var(--ui-ink) 65%,var(--ui-paper));
+  --ui-soft:color-mix(in srgb,var(--ui-ink) 4%,var(--ui-paper));
+  --ui-line:color-mix(in srgb,var(--ui-ink) 9%,var(--ui-paper));
+  --ui-edge:color-mix(in srgb,var(--ui-ink) 14%,var(--ui-paper));
+  --ui-ease:cubic-bezier(.22,.74,.24,1);
+  --ui-travel:cubic-bezier(.35,0,.32,1);
+  --ui-dim:rgb(28 29 35 / .18);
+  --ui-shadow:0 14px 46px #15182b1c,0 2px 9px #14162912;
+}
+:root[data-jett-theme=dark] {
+  color-scheme:dark;
+  --ui-paper:#222327; --ui-base:#191a1d; --ui-ink:#f3f3f6;
+  --ui-accent:#7daaff; --ui-on-accent:#111926; --ui-dim:#0006;
+}
+:root[data-jett-palette]:not([data-jett-palette=default]) {
+  --ui-paper:var(--jett-color-surface); --ui-base:var(--jett-color-background);
+  --ui-ink:color-mix(in srgb,var(--jett-color-surface-text) 33%,#171719);
+  --ui-accent:var(--jett-color-accent); --ui-on-accent:var(--jett-color-accent-text);
+}
+/* The personalization module picks a legible foreground even on a custom dark card. */
+:root[data-jett-palette]:not([data-jett-palette=default])[data-ui-contrast=light] { --ui-ink:var(--jett-color-surface-text) }
+body { -webkit-font-smoothing:antialiased }
+:where(button,summary,a,select,input,textarea) {
+  transition:background-color .15s ease,color .15s ease,border-color .16s ease,box-shadow .18s ease;
+}
+:where(dialog,#jettHome,.topbar,.tabs,.jett-record-controls) :where(button,summary,a):focus-visible {
+  outline:2px solid color-mix(in srgb,var(--ui-accent) 74%,var(--ui-ink));outline-offset:2px
+}
+:where(dialog,#jettHome,.topbar,.tabs) :where(button:enabled,a):active {scale:.98}
+:where(dialog,#jettHome,.topbar,.tabs) :where(button,a) {
+  transition:background-color .15s,color .15s,border-color .15s,box-shadow .18s,scale .17s var(--ui-ease);
+}
+@keyframes ui-in {from {opacity:0;translate:0 -4px}to {opacity:1;translate:0 0}}
+@keyframes ui-modal {from {opacity:0;translate:0 7px;scale:.98}to {opacity:1;translate:0 0;scale:1}}
+@keyframes ui-wash {from {opacity:0}to {opacity:1}}
+@keyframes ui-side {from {opacity:.5;translate:28px 0}to {opacity:1;translate:0 0}}
+/* Use native dialog lifetime; no delay to close events, focus, save, or keyboard input. */
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open]:not(:where(#jettPreview,#jhDrawer)) {animation:ui-modal .26s var(--ui-ease)}
+  dialog#jettPreview[open] {animation:ui-wash .19s ease}
+  dialog#jhDrawer[open] {animation:ui-side .305s var(--ui-ease)}
+  dialog[open]::backdrop {animation:ui-wash .235s ease}
+  :is(#jettSettingsDialog [role=tabpanel],#jettPreview [data-page],#jaDialog [role=tabpanel],#workspace>section[id$=Panel],#jhFormSlot>div):not([hidden]) {
+    animation:ui-in .22s var(--ui-ease);
+  }
+  @supports (transition-behavior:allow-discrete) and (overlay:auto) {
+    dialog:not([open]) {opacity:0;pointer-events:none;translate:0 4px}
+    dialog:not([open])::backdrop {opacity:0;pointer-events:none}
+    dialog:not([open]),dialog:not([open])::backdrop {
+      transition:opacity .14s ease,translate .16s var(--ui-ease),display .16s allow-discrete,overlay .16s allow-discrete
+    }
+  }
+}
+html body dialog[open]:not(#jettPreview)::backdrop {
+  background:var(--ui-dim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(#jettHome,dialog,.jett-record-controls,#setup,#workspace,.topbar) *,
+  :is(#jettHome,dialog,.jett-record-controls,#setup,#workspace,.topbar),dialog::backdrop {
+    scroll-behavior:auto!important; transition:none!important; animation:none!important
+  }
+  :is(#jettHome,dialog,.topbar,#workspace) :is(button,a):active {scale:none}
+  html body dialog[open]::backdrop {-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}

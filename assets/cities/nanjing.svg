@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 102" fill="none" color="#516d85" role="img" aria-label="南京城市天际线">
+<title>南京 · 紫峰大厦 / 阅江楼 / 南京长江大桥</title>
+<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 86V72h8v-9h12V49h7V37L47 34L52 37v15h13v25M91 53h11V30l10 6V49H125V35h8V55h10v-6h8v15M220 52V40h8v6h10V34h7v25" stroke-width="0.95" opacity="0.38" fill="currentColor" fill-opacity="0.13"/>
+<path d="M43 38v13m4-14v15m-12 1h8m-8 3h8M105 34V47m3-11v11M116 50v12m3-12v12M128 39v13m2-13v13M222 43v10m3-10v10M241 37v15" stroke-width="0.65" opacity="0.42"/>
+<path d="M268 59l17-8 10 2 18-7 15 2 14-7 15 5 8-2 21 8 10-2 10 9" stroke-width="0.95" opacity="0.38" fill="currentColor" fill-opacity="0.13"/>
+<path d="M277 60q22-9 31-6t22 0q15-9 28 0l9-2 20 5 8-2 9 4" stroke-width="0.95" opacity="0.58" fill="currentColor" fill-opacity="0.16"/>
+<g transform="translate(19 72)">
+<g opacity="0.78">
+<path d="M0 15V0L9.52 0 14 0V15" stroke-width="1" fill="currentColor" fill-opacity="0.04"/>
+<path d="M9.52 0L14 0V15H9.52Z" stroke="none" fill="currentColor" fill-opacity="0.17"/>
+<path d="M9.52 0V15" stroke-width="0.95" opacity="0.61"/>
+<path d="M1.4 2.5h6.92M1.4 5.75h6.92M1.4 9h6.92M1.4 12.25h6.92" stroke-width="0.65" opacity="0.62"/>
+</g>
+</g>
+<g transform="translate(35 60)">
+<g opacity="0.78">
+<path d="M0 27V0L8.84 0 13 0V27M2.21 0v-3h7.28v3" stroke-width="1" fill="currentColor" fill-opacity="0.04"/>
+<path d="M8.84 0L13 0V27H8.84Z" stroke="none" fill="currentColor" fill-opacity="0.17"/>
+<path d="M8.84 0V27" stroke-width="0.95" opacity="0.61"/>
+<path d="M2.5 2v25M5 2v25M7.5 2v25" stroke-width="0.65" opacity="0.68"/>
+</g>
+</g>
+<g transform="translate(50 48)">
+<g opacity="0.93">
+<path d="M0 39V0L9.52 -4 14 0V39" stroke-width="1" fill="currentColor" fill-opacity="0.04"/>
+<path d="M9.52 -4L14 0V39H9.52Z" stroke="none" fill="currentColor" fill-opacity="0.17"/>
+<path d="M9.52 -4V39" stroke-width="0.95" opacity="0.61"/>
+<path d="M1.4 2.5h6.92M1.4 5.75h6.92M1.4 9h6.92M1.4 12.25h6.92M1.4 15.5h6.92M1.4 18.75h6.92M1.4 22h6.92M1.4 25.25h6.92M1.4 28.5h6.92M1.4 31.75h6.92M1.4 35h6.92" stroke-width="0.65" opacity="0.62"/>
+</g>
+</g>
+<g transform="translate(94 53)">
+<g opacity="0.78">
+<path d="M0 34V0L8.84 0 13 0V34M2.21 0v-3h7.28v3" stroke-width="1" fill="currentColor" fill-opacity="0.04"/>
+<path d="M8.84 0L13 0V34H8.84Z" stroke="none" fill="currentColor" fill-opacity="0.17"/>
+<path d="M8.84 0V34" stroke-width="0.95" opacity="0.61"/>
+<path d="M2.5 2v32M5 2v32M7.5 2v32" stroke-width="0.65" opacity="0.68"/>
+</g>
+</g>
+<g transform="translate(109 63)">
+<g opacity="0.78">
+<path d="M0 21V0L8.16 0 12 0V21" stroke-width="1" fill="currentColor" fill-opacity="0.04"/>
+<path d="M8.16 0L12 0V21H8.16Z" stroke="none" fill="currentColor" fill-opacity="0.17"/>
+<path d="M8.16 0V21" stroke-width="0.95" opacity="0.61"/>
+<path d="M1.4 2.5h5.56M1.4 5.75h5.56M1.4 9h5.56M1.4 12.25h5.56M1.4 15.5h5.56" stroke-width="0.65" opacity="0.62"/>
+</g>
+</g>
+<g transform="translate(7 86) scale(0.82)">
+<path d="M0 0c-.8-2.4.8-3.7 2.6-3.6C3.2-7 7-7 8-5c2.5-1 4 .3 4 2.2C14-3 15-2 15 0" stroke-width="0.95" opacity="0.77" fill="currentColor" fill-opacity="0.14"/>
+<path d="M4-.6l1.6-1.3m.4.9 2.1-1.7M9-1l1-.8" stroke-width="0.65" opacity="0.64"/>
+</g>
+<g data-landmark="紫峰大厦">
+<g transform="translate(79 0)">
+<path d="M-12 87V37L-6.5 34V26L0 24V18L2 16H4V24L8 26V42L12 44V87"/>
+<path d="M1 24L8 26V42L12 44V87H1Z" stroke="none" fill="currentColor" fill-opacity="0.19"/>
+<path d="M-12 37L-6.5 34V87H-12Z" stroke="none" fill="currentColor" fill-opacity="0.16"/>
+<path d="M2.4 16V5M1 21V87M-6.5 34V87M-12 37L1 35M1 42l7 1M8 42V87M-6.5 26L1 24m0 8 7 2M-12 58l13-1 11 1M-12 60l13-1 11 1M-12 76L1 75l11 1" stroke-width="0.95"/>
+<path d="M-4.2 27V85M-2 26V86M3.2 26V86M5.5 26.8V86M9.8 45V85M-9.5 39V86M2.2 19V24" stroke-width="0.65" opacity="0.6"/>
+<path d="M-6 29L1 28 8 29M-6 32.3L1 31.3 8 32.3M-6 35.6L1 34.6 8 35.6M-12 38.9L1 37.9 8 38.9M-12 42.2L1 41.2 8 42.2M-12 45.5L1 44.5 12 45.5M-12 48.8L1 47.8 12 48.8M-12 52.1L1 51.1 12 52.1M-12 55.4L1 54.4 12 55.4M-12 62L1 61 12 62M-12 65.3L1 64.3 12 65.3M-12 68.6L1 67.6 12 68.6M-12 71.9L1 70.9 12 71.9M-12 78.5L1 77.5 12 78.5M-12 81.8L1 80.8 12 81.8M-12 85.1L1 84.1 12 85.1" stroke-width="0.65" opacity="0.6"/>
+</g>
+</g>
+<path d="M118 87l8-5 9-1 4-3 9-1h72l9-3 16 7h7l5 6" stroke-width="1.15" opacity="0.96" fill="currentColor" fill-opacity="0.12"/>
+<g transform="translate(120 84) scale(0.95)">
+<path d="M0 0c-.8-2.4.8-3.7 2.6-3.6C3.2-7 7-7 8-5c2.5-1 4 .3 4 2.2C14-3 15-2 15 0" stroke-width="0.95" opacity="0.77" fill="currentColor" fill-opacity="0.14"/>
+<path d="M4-.6l1.6-1.3m.4.9 2.1-1.7M9-1l1-.8" stroke-width="0.65" opacity="0.64"/>
+</g>
+<g transform="translate(132 81) scale(0.8)">
+<path d="M0 0c-.8-2.4.8-3.7 2.6-3.6C3.2-7 7-7 8-5c2.5-1 4 .3 4 2.2C14-3 15-2 15 0" stroke-width="0.95" opacity="0.77" fill="currentColor" fill-opacity="0.14"/>
+<path d="M4-.6l1.6-1.3m.4.9 2.1-1.7M9-1l1-.8" stroke-width="0.65" opacity="0.64"/>
+</g>
+<g transform="translate(228 78) scale(0.98)">
+<path d="M0 0c-.8-2.4.8-3.7 2.6-3.6C3.2-7 7-7 8-5c2.5-1 4 .3 4 2.2C14-3 15-2 15 0" stroke-width="0.95" opacity="0.77" fill="currentColor" fill-opacity="0.14"/>
+<path d="M4-.6l1.6-1.3m.4.9 2.1-1.7M9-1l1-.8" stroke-width="0.65" opacity="0.64"/>
+</g>
+<g transform="translate(239 82) scale(0.86)">
+<path d="M0 0c-.8-2.4.8-3.7 2.6-3.6C3.2-7 7-7 8-5c2.5-1 4 .3 4 2.2C14-3 15-2 15 0" stroke-width="0.95" opacity="0.77" fill="currentColor" fill-opacity="0.14"/>
+<path d="M4-.6l1.6-1.3m.4.9 2.1-1.7M9-1l1-.8" stroke-width="0.65" opacity="0.64"/>
+</g>
+<g data-landmark="阅江楼">
+<g transform="translate(182 0)">
+<g transform="scale(-1 1)">
+<path d="M20 76V56h10v5M23 62h15l5-2.5v4H22m2 1v8h16V64M40 74h3v3H20" stroke-width="1.08" fill="currentColor" fill-opacity="0.09"/>
+<path d="M27 55q3 2 6-3t6 1l4 3-3 2H27M27 58v3m11-3v3M26 68h12" stroke-width="0.95"/>
+<path d="M30 73v-8m3 0v8m3 0v-8M25 75.5h15" stroke-width="0.65" opacity="0.6"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M20 76V56h10v5M23 62h15l5-2.5v4H22m2 1v8h16V64M40 74h3v3H20" stroke-width="1.08" fill="currentColor" fill-opacity="0.09"/>
+<path d="M27 55q3 2 6-3t6 1l4 3-3 2H27M27 58v3m11-3v3M26 68h12" stroke-width="0.95"/>
+<path d="M30 73v-8m3 0v8m3 0v-8M25 75.5h15" stroke-width="0.65" opacity="0.6"/>
+</g>
+<g transform="translate(0 18)">
+<path d="M-10-6.6Q0-5.4 10-6.6Q13-.6 16-4L14-.5Q0 3.2 -14-.5L-16-4Q-13-.6 -10-6.6Z" stroke-width="1.19" fill="currentColor" fill-opacity="0.16"/>
+<path d="M-8.4-5.7L-11.09 -1.65M-6.05-5.7L-7.99 -1.24M-3.7-5.7L-4.88 -0.96M-1.35-5.7L-1.78 -0.82M1-5.7L1.32 -0.81M3.35-5.7L4.42 -0.93M5.7-5.7L7.52 -1.19M8.05-5.7L10.63 -1.58" stroke-width="0.65" opacity="0.63"/>
+<path d="M-14.8-2Q0 1.2 14.8-2" stroke-width="0.95"/>
+<path d="M-11.8 0Q0 2.6 11.8 0v2.1H-11.8Z" stroke="none" fill="currentColor" fill-opacity="0.31"/>
+<path d="M-11.8 .2v6m23.6 0v-6M-13.1 6H13.1" stroke-width="1"/>
+<path d="M-9 1.6v4M-6 1.6v4M-3 1.6v4M0 1.6v4M3 1.6v4M6 1.6v4M9 1.6v4" stroke-width="0.65" opacity="0.8"/>
+<path d="M-11.6-6.8v-2.6m23.2 0v2.6M-5 1.5h10V6H-5Z" stroke-width="0.95"/>
+</g>
+<g transform="translate(0 29)">
+<path d="M-12-6.6Q0-5.4 12-6.6Q16.5-.6 19.5-4L17.5-.5Q0 3.2 -17.5-.5L-19.5-4Q-16.5-.6 -12-6.6Z" stroke-width="1.19" fill="currentColor" fill-opacity="0.16"/>
+<path d="M-10.08-5.7L-14.03 -1.65M-7.26-5.7L-10.1 -1.24M-4.44-5.7L-6.18 -0.96M-1.62-5.7L-2.25 -0.82M1.2-5.7L1.67 -0.81M4.02-5.7L5.59 -0.93M6.84-5.7L9.52 -1.19M9.66-5.7L13.44 -1.58" stroke-width="0.65" opacity="0.63"/>
+<path d="M-18.3-2Q0 1.2 18.3-2" stroke-width="0.95"/>
+<path d="M-15.3 0Q0 2.6 15.3 0v2.1H-15.3Z" stroke="none" fill="currentColor" fill-opacity="0.31"/>
+<path d="M-15.3 .2v6m30.6 0v-6M-16.6 6H16.6" stroke-width="1"/>
+<path d="M-11 1.6v4M-7.33 1.6v4M-3.67 1.6v4M0 1.6v4M3.67 1.6v4M7.33 1.6v4M11 1.6v4" stroke-width="0.65" opacity="0.8"/>
+</g>
+<g transform="translate(0 40.1)">
+<path d="M-14.4-6.6Q0-5.4 14.4-6.6Q19.4-.6 22.4-4L20.4-.5Q0 3.2 -20.4-.5L-22.4-4Q-19.4-.6 -14.4-6.6Z" stroke-width="1.19" fill="currentColor" fill-opacity="0.16"/>
+<path d="M-12.1-5.7L-16.46 -1.65M-8.71-5.7L-11.86 -1.24M-5.33-5.7L-7.25 -0.96M-1.94-5.7L-2.65 -0.82M1.44-5.7L1.96 -0.81M4.82-5.7L6.57 -0.93M8.21-5.7L11.17 -1.19M11.59-5.7L15.78 -1.58" stroke-width="0.65" opacity="0.63"/>
+<path d="M-21.2-2Q0 1.2 21.2-2" stroke-width="0.95"/>
+<path d="M-18.2 0Q0 2.6 18.2 0v2.1H-18.2Z" stroke="none" fill="currentColor" fill-opacity="0.31"/>
+<path d="M-18.2 .2v6m36.4 0v-6M-19.5 6H19.5" stroke-width="1"/>
+<path d="M-13.4 1.6v4M-8.93 1.6v4M-4.47 1.6v4M0 1.6v4M4.47 1.6v4M8.93 1.6v4M13.4 1.6v4" stroke-width="0.65" opacity="0.8"/>
+</g>
+<g transform="translate(0 51.5)">
+<path d="M-16.5-6.6Q0-5.4 16.5-6.6Q22.7-.6 25.7-4L23.7-.5Q0 3.2 -23.7-.5L-25.7-4Q-22.7-.6 -16.5-6.6Z" stroke-width="1.19" fill="currentColor" fill-opacity="0.16"/>
+<path d="M-13.86-5.7L-19.24 -1.65M-9.98-5.7L-13.85 -1.24M-6.1-5.7L-8.47 -0.96M-2.23-5.7L-3.09 -0.82M1.65-5.7L2.29 -0.81M5.53-5.7L7.67 -0.93M9.4-5.7L13.05 -1.19M13.28-5.7L18.43 -1.58" stroke-width="0.65" opacity="0.63"/>
+<path d="M-24.5-2Q0 1.2 24.5-2" stroke-width="0.95"/>
+<path d="M-21.5 0Q0 2.6 21.5 0v2.1H-21.5Z" stroke="none" fill="currentColor" fill-opacity="0.31"/>
+<path d="M-21 0v22m42 0V0M-20 4h40M-20 11h40M-19 20V14m38 0v6M-14 3V0M14 3V0" stroke-width="1"/>
+<path d="M-16 5v5m32 0V5M-16 14v6m32-6v6" stroke-width="0.65" opacity="0.6"/>
+</g>
+<path d="M-16 60Q-7 60 0 52Q7 60 16 60l-4 2.7h-24ZM-15 63q15 3 30 0M-12 64v10h24V64M-6 74v-7H6v7" stroke-width="1.22" fill="currentColor" fill-opacity="0.12"/>
+<path d="M0 53v7m-4 .2 2-5m6 5-2-5M-9 65v9m18-9v9M0 68v5" stroke-width="0.65" opacity="0.6"/>
+<path d="M-23 75h46M-24 78h15L-17 87M24 78H9l8 9M-10 78l-10 9M10 78l10 9"/>
+<path d="M-9 80H9M-11 82h22M-13 84H13M-22 79v4m44-4v4M-16 79v3m32-3v3" stroke-width="0.65" opacity="0.6"/>
+</g>
+</g>
+<g data-landmark="南京长江大桥">
+<g transform="translate(271 61)">
+<path d="M0 0h130M0 10.5h130" stroke-width="1.25"/>
+<path d="M0 0h130v10.5H0z" stroke="none" fill="currentColor" fill-opacity="0.08"/>
+<path d="M0 .45L5.42 9.9 10.83 .45M10.83 .45L16.25 9.9 21.67 .45M21.67 .45L27.08 9.9 32.5 .45M32.5 .45L37.92 9.9 43.33 .45M43.33 .45L48.75 9.9 54.17 .45M54.17 .45L59.58 9.9 65 .45M65 .45L70.42 9.9 75.83 .45M75.83 .45L81.25 9.9 86.67 .45M86.67 .45L92.08 9.9 97.5 .45M97.5 .45L102.92 9.9 108.33 .45M108.33 .45L113.75 9.9 119.17 .45M119.17 .45L124.58 9.9 130 .45" stroke-width="1" opacity="0.96"/>
+<path d="M0 10L5.42 .5 10.83 10M10.83 10L16.25 .5 21.67 10M21.67 10L27.08 .5 32.5 10M32.5 10L37.92 .5 43.33 10M43.33 10L48.75 .5 54.17 10M54.17 10L59.58 .5 65 10M65 10L70.42 .5 75.83 10M75.83 10L81.25 .5 86.67 10M86.67 10L92.08 .5 97.5 10M97.5 10L102.92 .5 108.33 10M108.33 10L113.75 .5 119.17 10M119.17 10L124.58 .5 130 10" stroke-width="0.65" opacity="0.6"/>
+<path d="M0-1.8h130M0 8.8h130" stroke-width="0.95" opacity="0.77"/>
+<path d="M39.43 10.6l1.2 2v13.4M47.23 10.6l-1.2 2v13.4M82.77 10.6l1.2 2v13.4M90.57 10.6l-1.2 2v13.4" stroke-width="1.1" opacity="0.94"/>
+<path d="M40.73 12.5h5.2M43.33 12.5V25.7M84.07 12.5h5.2M86.67 12.5V25.7" stroke-width="0.95" opacity="0.76"/>
+<path d="M5.42 -1.5v-3.6m-1.1.4q1.1-1.7 2.2 0M27.08 -1.5v-3.6m-1.1.4q1.1-1.7 2.2 0M48.75 -1.5v-3.6m-1.1.4q1.1-1.7 2.2 0M70.42 -1.5v-3.6m-1.1.4q1.1-1.7 2.2 0M92.08 -1.5v-3.6m-1.1.4q1.1-1.7 2.2 0M113.75 -1.5v-3.6m-1.1.4q1.1-1.7 2.2 0" stroke-width="0.65" opacity="0.86"/>
+</g>
+<g transform="translate(260 0)">
+<path d="M-9 87V57L-12 55V50H-6V41h13v9h3v6H9V87"/>
+<path d="M-12 52h22M-12 55h22M-6 43H7M-7 41H8M-7 39H8v2H-7ZM-7 57H9M-7 70H9M-9 84H9M-6 61v6m3-6v6m3-6v6m3-6v6" stroke-width="0.95"/>
+<path d="M3 41H7V50H10V56H9V86H3Z" stroke="none" fill="currentColor" fill-opacity="0.22"/>
+<path d="M-4.3 44.3v4.8M-2 44.3v4.8M0.3 44.3v4.8M2.6 44.3v4.8M4.9 44.3v4.8M-5 72v10M-2 72v10M1 72v10M6 60v23" stroke-width="0.65" opacity="0.6"/>
+<path d="M-4 39v-9l4-1.9v9.4M0 35v-8l4-2v9.5M4 34v-6l4-2v10l-11 3Z" stroke-width="0.94" fill="currentColor" fill-opacity="0.23"/>
+<path d="M-6 39V29m9 0v-6m5 4v-3M-26 61h17M-26 59h17M-24 74V61m10 0v16M-24 72q5-17 10 0M-24 63h10" stroke-width="0.95" opacity="0.92"/>
+</g>
+<path d="M392 71.8V87M398 72V87M401 61h10m-10 10.5h10M403 62v8m3-8v8M398 83q5-19 10 0M408 61V87M410 72v15M401 59.2h9" stroke-width="0.95" opacity="0.85"/>
+</g>
+<g transform="translate(326 81.5)">
+<path d="M0 0H25l-3 2.1H2z" stroke-width="0.85" opacity="0.87" fill="currentColor" fill-opacity="0.12"/>
+<path d="M5 0v-2.8h13V0M9-3v-1.8h5v1.7" stroke-width="0.95" opacity="0.85"/>
+<path d="M8 -2v1.8M10.6 -2v1.8M13.2 -2v1.8M15.8 -2v1.8" stroke-width="0.65" opacity="0.6"/>
+</g>
+<path d="M7 87H413" stroke-width="1.15"/>
+<path d="M11 90h30M80 94h15M136 91h33M251 94h12M333 91h21M28 94h19M149 94h22M163 97h26" stroke-width="0.95" opacity="0.56"/>
+<path d="M46 90h13M60 90h37M99 90h30M178 91h25M205 91h15M241 91h34M291 90h32M304 93h18M359 90h18M388 91h17M50 94h16M63 97h23M173 94h20M198 94h11M369 94h28M395 95h18" stroke-width="0.65" opacity="0.54"/>
+</g>
+</svg>

@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jett Player Report</title>
+  <style>
+    :root {
+      --orange: #d07a3a;
+      --orange-2: #b86432;
+      --blue: #2b6f8f;
+      --blue-soft: #d8e4e8;
+      --ink: #080808;
+      --charcoal: #111111;
+      --muted: #616161;
+      --line: #1c1c1c;
+      --panel: #f3f0ea;
+      --soft: #dedad2;
+      --green: #1f8f4e;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      color: var(--ink);
+      background: #12171d;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+    .page {
+      width: 100vw;
+      height: 100vh;
+      padding: 10px;
+      background: #12171d;
+    }
+    .sheet {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 24px 28px 20px;
+      border-radius: 6px;
+      border: 2px solid #10151b;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(43,111,143,.16), transparent 24%),
+        linear-gradient(115deg, transparent 0 62%, rgba(208,122,58,.12) 62.2% 62.8%, transparent 63%),
+        linear-gradient(180deg, #f5f1e8 0%, #e7e0d4 100%);
+      overflow: hidden;
+      box-shadow: none;
+    }
+    .sheet:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image:
+        linear-gradient(120deg, transparent 0 57%, rgba(0,0,0,.13) 57.3% 57.6%, transparent 57.9%),
+        linear-gradient(36deg, transparent 0 66%, rgba(208,122,58,.14) 66.3% 66.7%, transparent 67%),
+        linear-gradient(145deg, transparent 0 78%, rgba(43,111,143,.16) 78.3% 79%, transparent 79.4%);
+      pointer-events: none;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      height: calc(100% - 34px);
+      display: grid;
+      grid-template-rows: 116px 388px 326px minmax(0, 360px);
+      gap: 12px;
+    }
+    .header {
+      display: grid;
+      grid-template-columns: 250px 1fr 250px;
+      align-items: center;
+      background:
+        linear-gradient(90deg, #10151b 0%, #141d25 62%, #182634 100%);
+      border: 2px solid var(--orange);
+      padding: 12px 18px;
+    }
+    .brand-logo {
+      min-width: 0;
+    }
+    .brand-logo img {
+      display: block;
+      width: 118px;
+      height: 58px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .brand {
+      color: var(--orange);
+      font-size: 54px;
+      font-weight: 950;
+      font-style: italic;
+      line-height: .86;
+      transform: skew(-10deg);
+    }
+    .brand-sub {
+      margin-top: 8px;
+      color: #f5f1e8;
+      font-size: 18px;
+      font-weight: 800;
+      font-style: italic;
+    }
+    .title {
+      text-align: center;
+      color: #f5f1e8;
+    }
+    .title h1 {
+      margin: 0;
+      font-family: "Arial Black", "Impact", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 52px;
+      line-height: .95;
+      font-weight: 950;
+      font-style: normal;
+    }
+    .title p {
+      margin: 8px 0 0;
+      color: #c9c5bd;
+      font-size: 17px;
+      font-weight: 850;
+    }
+    .header-spacer {
+      min-width: 0;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 30px;
+      border-bottom: 2px solid #162230;
+      padding-bottom: 18px;
+    }
+    .jersey-card {
+      position: relative;
+      width: 218px;
+      height: 320px;
+      align-self: center;
+      justify-self: center;
+      overflow: hidden;
+      clip-path: polygon(23% 0, 39% 10%, 61% 10%, 77% 0, 97% 19%, 84% 100%, 16% 100%, 3% 19%);
+      background:
+        radial-gradient(circle at 50% 26%, rgba(255,255,255,.08), transparent 22%),
+        linear-gradient(125deg, rgba(255,255,255,.08), transparent 26%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+        linear-gradient(180deg, #151d24, #06090c);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      filter: none;
+    }
+    .jersey-card:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .7;
+      background:
+        linear-gradient(90deg, var(--orange) 0 3px, transparent 3px calc(100% - 3px), var(--orange) calc(100% - 3px) 100%),
+        linear-gradient(180deg, rgba(244,241,235,.74) 0 3px, transparent 3px calc(100% - 2px), var(--orange) calc(100% - 2px) 100%),
+        linear-gradient(130deg, transparent 0 48%, rgba(255,255,255,.24) 48.4% 48.8%, transparent 49.2%);
+    }
+    .jersey-card:after {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      width: 64px;
+      height: 48px;
+      border: 8px solid #e8e4dc;
+      border-radius: 0 0 40px 40px;
+      transform: translateX(-50%);
+      background: #10151b;
+      opacity: .96;
+    }
+    .jersey-team {
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      color: var(--orange);
+      font-size: 20px;
+      font-weight: 950;
+      text-align: center;
+    }
+    .jersey-main {
+      position: relative;
+      z-index: 1;
+      width: 172px;
+      max-width: 172px;
+      padding: 0 10px;
+      text-align: center;
+      font-size: 86px;
+      font-weight: 950;
+      line-height: .92;
+      color: #f7f7f7;
+      text-shadow: none;
+      white-space: nowrap;
+      word-break: normal;
+      overflow: hidden;
+    }
+    .jersey-main.name {
+      font-size: 38px;
+      line-height: 1;
+    }
+    .jersey-role {
+      position: absolute;
+      bottom: 42px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #d9d5ce;
+      font-size: 18px;
+      font-weight: 750;
+    }
+    .hero-main {
+      display: grid;
+      grid-template-rows: 82px 76px 1fr;
+      min-width: 0;
+    }
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+    .player-name {
+      font-family: "Arial Black", "Impact", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 58px;
+      font-weight: 950;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge {
+      flex: none;
+      color: #10151b;
+      background: var(--orange);
+      border-radius: 2px;
+      padding: 8px 13px;
+      font-size: 18px;
+      font-weight: 950;
+    }
+    .match-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 26px;
+      align-content: start;
+      color: #2a2a2a;
+      font-size: 16px;
+      font-weight: 650;
+    }
+    .match-fields b { color: #10151b; font-weight: 950; }
+    .main-stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      background: linear-gradient(90deg, #10151b 0%, #141d25 100%);
+      border: 1px solid #10151b;
+    }
+    .main-stat {
+      text-align: center;
+      border-right: 1px solid #334252;
+      padding: 16px 4px 12px;
+    }
+    .main-stat:last-child { border-right: 0; }
+    .main-stat b {
+      display: block;
+      color: #f5f1e8;
+      font-family: "Arial Black", "Impact", Arial, sans-serif;
+      font-size: 62px;
+      font-weight: 950;
+      line-height: .9;
+    }
+    .main-stat:first-child b { color: var(--orange); }
+    .main-stat span {
+      display: block;
+      margin-top: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #cdd5d8;
+    }
+    .detail-stats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      padding-top: 10px;
+    }
+    .detail-stat {
+      text-align: center;
+      border-right: 1px solid #bcb7ae;
+      min-height: 78px;
+    }
+    .detail-stat:last-child { border-right: 0; }
+    .detail-stat .label {
+      font-size: 18px;
+      font-weight: 950;
+    }
+    .detail-stat .value {
+      margin-top: 5px;
+      font-family: "Arial Black", "Impact", Arial, sans-serif;
+      font-size: 30px;
+      font-weight: 950;
+    }
+    .detail-stat .pct {
+      margin-top: 3px;
+      color: #333;
+      font-size: 16px;
+    }
+    .detail-stat.positive .value { color: var(--green); }
+    .analytics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      border-bottom: 2px solid #162230;
+      padding-bottom: 18px;
+    }
+    .section-title {
+      color: var(--orange);
+      font-family: "Arial Black", "Impact", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 950;
+      margin: 0 0 12px;
+      border-left: 5px solid var(--orange);
+      padding-left: 10px;
+    }
+    .radar-panel, .bars-panel, .court-panel, .extra-panel, .heat-panel {
+      background: linear-gradient(180deg, rgba(247,245,239,.95), rgba(232,231,225,.92));
+      border: 1px solid #162230;
+      border-radius: 2px;
+      padding: 16px 20px;
+      min-width: 0;
+    }
+    .radar-wrap {
+      display: grid;
+      place-items: center;
+      height: 260px;
+    }
+    .radar { width: 260px; height: 260px; overflow: visible; }
+    .radar .grid { fill: none; stroke: rgba(0,0,0,.26); stroke-width: 1.2; }
+    .radar .axis { stroke: rgba(0,0,0,.32); stroke-width: 1.2; }
+    .radar .shape { fill: rgba(208,122,58,.34); stroke: var(--orange); stroke-width: 3; }
+    .radar .dot { fill: #111; }
+    .radar text { fill: #111; font-size: 13px; font-weight: 900; }
+    .ability-bars {
+      display: grid;
+      gap: 12px;
+      padding: 6px 8px 0;
+    }
+    .ability-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 42px;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 850;
+    }
+    .track {
+      height: 12px;
+      background: #cfd5d6;
+      border-radius: 0;
+      overflow: hidden;
+      border: 1px solid #aeb9bc;
+    }
+    .fill {
+      height: 100%;
+      width: var(--w);
+      background: var(--orange);
+      border-radius: 0;
+    }
+    .lower {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      border-bottom: 2px solid #162230;
+      padding-bottom: 14px;
+    }
+    .court {
+      position: relative;
+      width: min(100%, 240px);
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border: 1px solid #85919a;
+      border-radius: 2px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.16), rgba(174,192,202,.18)),
+        radial-gradient(circle at 78% 8%, rgba(255,255,255,.22), transparent 25%),
+        linear-gradient(180deg, #cfdce3, #bfcbd2);
+      overflow: hidden;
+      box-shadow: none;
+    }
+    .court:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      background:
+        linear-gradient(115deg, transparent 0 60%, rgba(255,255,255,.68) 60.3% 62%, transparent 62.4%),
+        linear-gradient(28deg, transparent 0 42%, rgba(255,255,255,.38) 42.3% 43.2%, transparent 43.5%);
+      pointer-events: none;
+    }
+    .court-svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 94%;
+      height: 94%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      overflow: visible;
+    }
+    .court-line, .shot-court-line {
+      fill: none;
+      stroke: rgba(255,255,255,.98);
+      stroke-width: 3.2;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 1px 1px rgba(55,72,82,.28));
+    }
+    .shot-court-line.hoop {
+      stroke: var(--orange);
+      stroke-width: 3.4;
+    }
+    .court-empty {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 2;
+      padding: 7px 10px;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,.68);
+      background: rgba(255,255,255,.74);
+      color: rgba(45,58,66,.92);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 850;
+      box-shadow: none;
+    }
+    .shot-marker {
+      fill: var(--orange);
+      stroke: #fff;
+      stroke-width: 2.6;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 4px 7px rgba(0,0,0,.20));
+    }
+    .shot-x {
+      stroke: #d63c30;
+      stroke-width: 3.2;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round;
+      filter: drop-shadow(0 1px 1px rgba(255,255,255,.72)) drop-shadow(0 3px 5px rgba(0,0,0,.28));
+    }
+    .shooting-summary {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .shooting-summary div {
+      border-radius: 2px;
+      border: 1px solid #c8c2ba;
+      background: #ebe7df;
+      padding: 7px 8px;
+      text-align: center;
+      font-weight: 850;
+    }
+    .shooting-summary b {
+      display: block;
+      color: var(--orange);
+      font-size: 18px;
+      line-height: 1.05;
+    }
+    .shooting-summary span {
+      display: block;
+      margin-top: 4px;
+      color: #4c4c4c;
+      font-size: 12px;
+      line-height: 1.15;
+    }
+    .extra-panel {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: 8px;
+    }
+    .analytics .extra-panel {
+      padding: 14px 16px;
+    }
+    .analytics .extra-panel .section-title {
+      margin-bottom: 0;
+    }
+    .analytics .extra-grid {
+      gap: 6px 8px;
+    }
+    .analytics .extra-item {
+      min-height: 34px;
+      grid-template-columns: 21px 1fr auto;
+      gap: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .analytics .extra-item .icon {
+      width: 20px;
+      height: 20px;
+      font-size: 9px;
+    }
+    .analytics .extra-item b {
+      font-size: 16px;
+    }
+    .analytics .impact-block {
+      padding: 7px 10px;
+    }
+    .analytics .impact-title {
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .analytics .impact-bars {
+      gap: 4px 10px;
+    }
+    .analytics .impact-row {
+      min-height: 27px;
+      padding-top: 4px;
+      font-size: 11px;
+    }
+    .analytics .impact-row b {
+      font-size: 14px;
+    }
+    .extra-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+    .extra-item {
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      border: 1px solid #162230;
+      border-radius: 2px;
+      background: #f4f1ea;
+      padding: 7px 10px;
+      font-size: 15px;
+      font-weight: 750;
+    }
+    .extra-item .icon {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #162230;
+      border-radius: 2px;
+      background: #162230;
+      color: #f5f1e8;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 950;
+    }
+    .extra-item b {
+      text-align: right;
+      font-family: "Arial Black", "Impact", Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 950;
+    }
+    .impact-block {
+      border: 1px solid #162230;
+      border-radius: 2px;
+      background: #f4f1ea;
+      padding: 10px 14px;
+      align-self: stretch;
+    }
+    .impact-title {
+      color: var(--orange);
+      font-family: "Arial Black", "Impact", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 950;
+      margin-bottom: 8px;
+    }
+    .impact-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .impact-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 850;
+      min-height: 43px;
+      border-top: 1px solid #c9c3ba;
+      padding-top: 7px;
+    }
+    .impact-row span {
+      color: #343434;
+      line-height: 1.15;
+    }
+    .impact-row b {
+      text-align: right;
+      font-family: "Arial Black", "Impact", Arial, sans-serif;
+      font-size: 19px;
+      font-weight: 950;
+    }
+    .heat-panel {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+    .heat-court {
+      min-height: 0;
+      display: grid;
+      place-items: center;
+    }
+    .heat-svg {
+      display: block;
+      width: min(100%, 264px);
+      height: min(100%, 264px);
+      overflow: visible;
+    }
+    .heat-zone-cell {
+      stroke: rgba(245,241,232,.94);
+      stroke-width: 1.2;
+      vector-effect: non-scaling-stroke;
+    }
+    .heat-court-line {
+      fill: none;
+      stroke: rgba(255,255,255,.86);
+      stroke-width: 1.55;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+    .heat-label {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 4px;
+      font-weight: 950;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+    .heat-label .rate {
+      font-family: "Arial Black", "Impact", Arial, sans-serif;
+      font-size: 5.2px;
+    }
+    .heat-label .attempts { font-size: 3.1px; font-weight: 850; }
+    .heat-label.corner .rate { font-size: 3.5px; }
+    .heat-label.corner .attempts { font-size: 2.4px; }
+    .heat-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #555;
+      font-size: 11px;
+      font-weight: 850;
+    }
+    .heat-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .heat-swatch { width: 12px; height: 8px; border-radius: 1px; }
+    .heat-swatch.cold { background: #3466d8; }
+    .heat-swatch.mid { background: #f3d3c4; }
+    .heat-swatch.hot { background: #ff5a1f; }
+    .footer {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 10px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #2d2d2d;
+      min-height: 0;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+    .footer span:last-child {
+      max-width: 46%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: right;
+    }
+  </style>
+<style>.jett-role{display:inline-block;flex:none;font:650 11px/1.3 -apple-system,"PingFang SC",sans-serif;border:1px solid currentColor;border-radius:3px;padding:2px 4px;margin-right:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}.player-row .jett-role{font-size:14px}</style></head>
+<body>
+  <main class="page">
+    <section class="sheet">
+      <div class="content">
+        <header class="header">
+          <div>
+            <div class="brand-logo" id="brand-logo"></div>
+          </div>
+          <div class="title">
+            <h1>球员战报</h1>
+            <p>JETT PLAYER REPORT</p>
+          </div>
+          <div class="header-spacer"></div>
+        </header>
+        <section class="hero">
+          <div class="jersey-card">
+            <div class="jersey-team" id="jersey-team"></div>
+            <div class="jersey-main" id="jersey-main"></div>
+            <div class="jersey-role" id="player-role"></div>
+          </div>
+          <div class="hero-main">
+            <div class="player-row">
+              <div class="player-name" id="player-name"></div>
+              <div class="badge" id="badge"></div>
+            </div>
+            <div class="match-fields">
+              <div>比赛名称：<b id="match-name"></b></div>
+              <div>比赛时间：<b id="match-date"></b></div>
+              <div>所属球队：<b id="match-team"></b></div>
+              <div>场地：<b id="match-venue"></b></div>
+            </div>
+            <div>
+              <div class="main-stats" id="main-stats"></div>
+              <div class="detail-stats" id="detail-stats"></div>
+            </div>
+          </div>
+        </section>
+        <section class="analytics">
+          <div class="radar-panel">
+            <h2 class="section-title">多维能力分析</h2>
+            <div class="radar-wrap"><svg class="radar" id="radar-svg" viewBox="-150 -140 300 280"></svg></div>
+          </div>
+          <div class="extra-panel advanced-panel">
+            <h2 class="section-title">高阶数据</h2>
+            <div class="extra-grid" id="extra-grid"></div>
+            <div class="impact-block">
+              <div class="impact-title">回合质量</div>
+              <div class="impact-bars" id="impact-bars"></div>
+            </div>
+          </div>
+        </section>
+        <section class="lower">
+          <div class="court-panel">
+            <h2 class="section-title">投篮表现</h2>
+            <div class="court" id="court"></div>
+            <div class="shooting-summary" id="shooting-summary"></div>
+          </div>
+          <div class="heat-panel">
+            <h2 class="section-title">投篮热区</h2>
+            <div class="heat-court" id="player-heat-chart"></div>
+            <div class="heat-legend">
+              <span><i class="heat-swatch cold"></i>低命中</span>
+              <span><i class="heat-swatch mid"></i>中等</span>
+              <span><i class="heat-swatch hot"></i>高命中</span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">
+        <span>数据由 JETT DATA 提供</span>
+        <span>公众号：JETT篮球</span>
+      </footer>
+    </section>
+  </main>
+  <script id="page-data" type="application/json">__DATA_JSON__</script>
+  <script>
+    const data = JSON.parse(document.getElementById("page-data").textContent);
+    const p = data.player;
+    const brandName = (data.brand && data.brand.name) ? data.brand.name : "Jett";
+    const game = data.game_info || {};
+    const currentTeam = (data.teams || []).find(team => team["球队名"] === p["球队名"]) || {};
+    const date = game.date || data.generated_at.slice(0, 10).replaceAll("-", ".");
+    const time = game.time || "";
+    const venue = game.venue || "Unknown Court";
+    const matchName = data.match_name || game.match_name || "-";
+
+    function num(value) { return Number(value) || 0; }
+    function pct(value) { return `${(num(value) * 100).toFixed(1)}%`; }
+    function rateText(row, rateKey, attemptKey) {
+      if (num(row[attemptKey]) <= 0) return "/";
+      return row[`${rateKey}文本`] || pct(row[rateKey]);
+    }
+    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+    function fitSingleLine(element, maxSize, minSize) {
+      let size = maxSize;
+      element.style.fontSize = `${size}px`;
+      while (element.scrollWidth > element.clientWidth && size > minSize) {
+        size -= 1;
+        element.style.fontSize = `${size}px`;
+      }
+    }
+    function ratioValue(value, total) { return num(total) > 0 ? num(value) / num(total) : 0; }
+    function shareText(value, total) { return `${Math.round(ratioValue(value, total) * 100)}%`; }
+    function astTurnoverText(ast, tov) {
+      if (num(ast) === 0 && num(tov) === 0) return "0/0";
+      if (num(tov) === 0) return `${num(ast).toFixed(0)}/0`;
+      return (num(ast) / num(tov)).toFixed(1);
+    }
+    function hasNumber(player) {
+      return player["号码"] !== undefined && String(player["号码"]).trim() !== "";
+    }
+    function jerseyText(player) {
+      return hasNumber(player) ? String(player["号码"]).trim() : String(player["球员名"]);
+    }
+    function renderBrandLogo() {
+      const logo = data.brand && data.brand.logo_uri;
+      if (logo) {
+        return `<img src="${logo}" alt="JETT" />`;
+      }
+      return '';
+    }
+    function abilityRows() {
+      const points = num(p["得分"]);
+      const reb = num(p["篮板"]);
+      const ast = num(p["助攻"]);
+      const stl = num(p["抢断"]);
+      const blk = num(p["盖帽"]);
+      const tov = num(p["失误"]);
+      const eff = num(p["效率值"] ?? p["EFF"]);
+      return [
+        ["得分能力", clamp(5.5 + points / 4, 4.8, 9.8)],
+        ["篮板能力", clamp(5.5 + reb / 2, 4.8, 9.8)],
+        ["组织能力", clamp(5.5 + ast / 2, 4.8, 9.8)],
+        ["防守能力", clamp(5.5 + (stl + blk) / 2, 4.8, 9.8)],
+        ["效率值", clamp(5.5 + eff / 5 - tov * .25, 4.8, 9.8)],
+      ];
+    }
+    function drawRadar(rows) {
+      const svg = document.getElementById("radar-svg");
+      const labels = rows.map(r => r[0].replace("能力", ""));
+      const values = rows.map(r => r[1] / 10);
+      const points = (scale) => labels.map((_, i) => {
+        const angle = -Math.PI / 2 + i * Math.PI * 2 / labels.length;
+        const radius = 102 * scale;
+        return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+      });
+      const poly = (pts) => pts.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+      const valuePts = labels.map((_, i) => {
+        const angle = -Math.PI / 2 + i * Math.PI * 2 / labels.length;
+        const radius = 102 * values[i];
+        return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+      });
+      svg.innerHTML = [1, .75, .5, .25].map(s => `<polygon class="grid" points="${poly(points(s))}"></polygon>`).join("")
+        + points(1).map(pt => `<line class="axis" x1="0" y1="0" x2="${pt[0]}" y2="${pt[1]}"></line>`).join("")
+        + `<polygon class="shape" points="${poly(valuePts)}"></polygon>`
+        + valuePts.map(pt => `<circle class="dot" cx="${pt[0]}" cy="${pt[1]}" r="3"></circle>`).join("")
+        + labels.map((label, i) => {
+          const pt = points(1.22)[i];
+          return `<text x="${pt[0]}" y="${pt[1]}" text-anchor="middle" dominant-baseline="middle">${label}<tspan x="${pt[0]}" dy="16">${rows[i][1].toFixed(1)}</tspan></text>`;
+        }).join("");
+    }
+    function drawShots() {
+      const court = document.getElementById("court");
+      const shots = Array.isArray(p["投篮点位"]) ? p["投篮点位"] : [];
+      const shotLayer = shots.map((shot, index) => {
+        const x = clamp(num(shot.x), 0, 100);
+        const y = clamp(num(shot.y), 0, 100);
+        if (shot.made) {
+          return `<circle class="shot-marker" cx="${x}" cy="${y}" r="2.1"><title>${shot.type || "SHOT"} ${shot.time || ""}</title></circle>`;
+        }
+        return `
+          <g>
+            <title>${shot.type || "SHOT"} ${shot.time || ""}</title>
+            <line class="shot-x" x1="${x - 2.05}" y1="${y - 2.05}" x2="${x + 2.05}" y2="${y + 2.05}"></line>
+            <line class="shot-x" x1="${x + 2.05}" y1="${y - 2.05}" x2="${x - 2.05}" y2="${y + 2.05}"></line>
+          </g>
+        `;
+      }).join("");
+      court.innerHTML = `
+        <svg class="court-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-label="投篮点位图">
+          <rect class="shot-court-line boundary" x="2" y="2" width="96" height="96"></rect>
+          <line class="shot-court-line three-point" x1="10" y1="2" x2="10" y2="31"></line>
+          <line class="shot-court-line three-point" x1="90" y1="2" x2="90" y2="31"></line>
+          <path class="shot-court-line three-point" d="M10 31 C14 74 86 74 90 31"></path>
+          <rect class="shot-court-line" x="32" y="2" width="36" height="38"></rect>
+          <rect class="shot-court-line" x="42" y="2" width="16" height="21"></rect>
+          <line class="shot-court-line hoop" x1="40" y1="11" x2="60" y2="11"></line>
+          <circle class="shot-court-line hoop" cx="50" cy="15" r="3.2"></circle>
+          ${shotLayer}
+        </svg>
+        ${shots.length ? "" : `<div class="court-empty">未记录坐标</div>`}
+      `;
+    }
+
+    function shotZoneDefinitions() {
+      return [
+        { name: "左侧底线两分", d: "M10 2H32V40H10Z", clip: "heat-inside-three", label: [21, 22], match: (x, y, shot) => !shotIsThree(shot, x, y) && y <= 40 && x < 32 },
+        { name: "篮下左侧", d: "M32 2H50V40H32Z", clip: "heat-inside-three", label: [41, 24], match: (x, y, shot) => !shotIsThree(shot, x, y) && y <= 40 && x < 50 },
+        { name: "篮下右侧", d: "M50 2H68V40H50Z", clip: "heat-inside-three", label: [59, 24], match: (x, y, shot) => !shotIsThree(shot, x, y) && y <= 40 && x <= 68 },
+        { name: "右侧底线两分", d: "M68 2H90V40H68Z", clip: "heat-inside-three", label: [79, 22], match: (x, y, shot) => !shotIsThree(shot, x, y) && y <= 40 },
+        { name: "左侧中距离", d: "M10 40H35V98H10Z", clip: "heat-inside-three", label: [25, 51], match: (x, y, shot) => !shotIsThree(shot, x, y) && x < 35 },
+        { name: "正面中距离", d: "M35 40H65V98H35Z", clip: "heat-inside-three", label: [50, 58], match: (x, y, shot) => !shotIsThree(shot, x, y) && x <= 65 },
+        { name: "右侧中距离", d: "M65 40H90V98H65Z", clip: "heat-inside-three", label: [75, 51], match: (x, y, shot) => !shotIsThree(shot, x, y) },
+        { name: "左侧底角三分", d: "M2 2H10V31H2Z", clip: "heat-outside-three", label: [6, 18], corner: true, match: (x, y, shot) => shotIsThree(shot, x, y) && x < 12 && y <= 35 },
+        { name: "右侧底角三分", d: "M90 2H98V31H90Z", clip: "heat-outside-three", label: [94, 18], corner: true, match: (x, y, shot) => shotIsThree(shot, x, y) && x > 88 && y <= 35 },
+        { name: "左翼三分", d: "M2 31H35V98H2Z", clip: "heat-outside-three", label: [18, 82], match: (x, y, shot) => shotIsThree(shot, x, y) && x < 35 },
+        { name: "弧顶三分", d: "M35 31H65V98H35Z", clip: "heat-outside-three", label: [50, 88], match: (x, y, shot) => shotIsThree(shot, x, y) && x <= 65 },
+        { name: "右翼三分", d: "M65 31H98V98H65Z", clip: "heat-outside-three", label: [82, 82], match: () => true },
+      ];
+    }
+    function shotIsThree(shot, x, y) {
+      const type = String(shot && shot.type || "").toUpperCase();
+      if (type.includes("3PT") || type.includes("3分")) return true;
+      if (type.includes("2PT") || type.includes("2分")) return false;
+      if ((x < 10 || x > 90) && y <= 31) return true;
+      const ellipse = Math.pow((x - 50) / 40, 2) + Math.pow((y - 15) / 48, 2);
+      return ellipse >= 1;
+    }
+    function shotZoneColor(made, attempts) {
+      if (!attempts) return "#e3e1dc";
+      const rate = made / attempts;
+      if (rate < .25) return "#3466d8";
+      if (rate < .4) return "#86a8dc";
+      if (rate < .5) return "#f3d3c4";
+      if (rate < .65) return "#ff986b";
+      return "#ff5a1f";
+    }
+    function shotZoneTextColor(made, attempts) {
+      if (!attempts) return "#77736d";
+      const rate = made / attempts;
+      return rate < .4 || rate >= .65 ? "#ffffff" : "#171717";
+    }
+    function drawShotZones() {
+      const target = document.getElementById("player-heat-chart");
+      if (!target) return;
+      const shots = Array.isArray(p["投篮点位"]) ? p["投篮点位"] : [];
+      const zones = shotZoneDefinitions().map(zone => ({ ...zone, made: 0, attempts: 0 }));
+      shots.forEach(shot => {
+        const x = clamp(num(shot.x), 0, 100);
+        const y = clamp(num(shot.y), 0, 100);
+        const zone = zones.find(item => item.match(x, y, shot));
+        if (!zone) return;
+        zone.attempts += 1;
+        if (shot.made) zone.made += 1;
+      });
+      const cells = zones.map(zone => {
+        const rate = zone.attempts ? Math.round(zone.made / zone.attempts * 100) : null;
+        const title = `${zone.name} ${zone.attempts ? `${zone.made}/${zone.attempts} · ${rate}%` : "无出手"}`;
+        const clip = zone.clip ? ` clip-path="url(#${zone.clip})"` : "";
+        return `<path class="heat-zone-cell" d="${zone.d}" fill="${shotZoneColor(zone.made, zone.attempts)}"${clip}><title>${title}</title></path>`;
+      }).join("");
+      const labels = zones.map(zone => {
+        const rate = zone.attempts ? Math.round(zone.made / zone.attempts * 100) : null;
+        return `
+          <text class="heat-label${zone.corner ? " corner" : ""}" x="${zone.label[0]}" y="${zone.label[1]}" fill="${shotZoneTextColor(zone.made, zone.attempts)}">
+            <tspan class="rate" x="${zone.label[0]}" dy="-1">${rate === null ? "/" : `${rate}%`}</tspan>
+            <tspan class="attempts" x="${zone.label[0]}" dy="5">${zone.attempts ? `${zone.made}/${zone.attempts}` : "0/0"}</tspan>
+          </text>
+        `;
+      }).join("");
+      target.innerHTML = `
+        <svg class="heat-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-label="球员投篮热区图">
+          <defs>
+            <clipPath id="heat-inside-three">
+              <path d="M10 2V31C14 74 86 74 90 31V2Z"></path>
+            </clipPath>
+            <clipPath id="heat-outside-three">
+              <path d="M2 2H98V98H2ZM10 2V31C14 74 86 74 90 31V2Z" clip-rule="evenodd" fill-rule="evenodd"></path>
+            </clipPath>
+          </defs>
+          ${cells}
+          <rect class="heat-court-line" x="2" y="2" width="96" height="96"></rect>
+          <line class="heat-court-line" x1="10" y1="2" x2="10" y2="31"></line>
+          <line class="heat-court-line" x1="90" y1="2" x2="90" y2="31"></line>
+          <path class="heat-court-line" d="M10 31 C14 74 86 74 90 31"></path>
+          <rect class="heat-court-line" x="32" y="2" width="36" height="38"></rect>
+          <rect class="heat-court-line" x="42" y="2" width="16" height="21"></rect>
+          <line class="heat-court-line" x1="40" y1="11" x2="60" y2="11"></line>
+          <circle class="heat-court-line" cx="50" cy="15" r="3.2"></circle>
+          ${labels}
+        </svg>
+      `;
+    }
+
+    const jersey = document.getElementById("jersey-main");
+    const jerseyValue = jerseyText(p);
+    jersey.textContent = jerseyValue;
+    jersey.classList.toggle("name", !hasNumber(p));
+    if (!hasNumber(p)) fitSingleLine(jersey, 38, 16);
+    document.getElementById("brand-logo").innerHTML = renderBrandLogo();
+    document.getElementById("jersey-team").textContent = p["球队名"];
+    document.getElementById("player-name").textContent = hasNumber(p) ? `球员${jerseyValue}号` : p["球员名"];
+    document.getElementById('player-role').textContent = p.player_position || '';
+    if(p.player_position){const role=document.createElement('span');role.className='jett-role';role.textContent=p.player_position;document.getElementById('player-name').before(role);}
+    document.getElementById("badge").textContent = (p["标签列表"] && p["标签列表"][0]) ? p["标签列表"][0] : "本场表现";
+    document.getElementById("match-date").textContent = date;
+    document.getElementById("match-name").textContent = matchName;
+    document.getElementById("match-team").textContent = p["球队名"] || "-";
+    document.getElementById("match-venue").textContent = venue;
+
+    const made = num(p["投篮命中"]);
+    const attempts = num(p["投篮出手"]);
+    const threeMade = num(p["3分命中"]);
+    const threeAttempts = num(p["3分出手"]);
+    const ftMade = num(p["罚球命中"]);
+    const ftAttempts = num(p["罚球出手"]);
+    const mvpScore = num(p["MVP Score"] ?? p["综合评分"]);
+    const eff = num(p["效率值"] ?? p["EFF"]);
+    const plusMinus = num(p["正负值"]);
+    const points = num(p["得分"]);
+    const rebounds = num(p["篮板"]);
+    const assists = num(p["助攻"]);
+    const steals = num(p["抢断"]);
+    const blocks = num(p["盖帽"]);
+    const turnovers = num(p["失误"]);
+    const fouls = num(p["犯规"]);
+    const blockedAgainst = num(p["被盖帽"]);
+    const strippedAgainst = num(p["被抢断"]);
+    const teamPoints = num(currentTeam["得分"]);
+    const teamRebounds = num(currentTeam["篮板"]);
+    const teamAssists = num(currentTeam["助攻"]);
+    const teamDefense = num(currentTeam["抢断"]) + num(currentTeam["盖帽"]);
+    const teamPossessionsUsed = num(currentTeam["投篮出手"])
+      + num(currentTeam["失误"])
+      + 0.44 * num(currentTeam["罚球出手"]);
+    const usage = teamPossessionsUsed > 0
+      ? clamp(Math.round(((attempts + turnovers + 0.44 * ftAttempts) / teamPossessionsUsed) * 100), 0, 45)
+      : 0;
+    const possessionsUsed = attempts + turnovers + 0.44 * ftAttempts;
+    const pointsPerShot = attempts > 0 ? points / attempts : 0;
+    const turnoverRate = attempts + assists + turnovers > 0
+      ? turnovers / (attempts + assists + turnovers)
+      : 0;
+    const createdPoints = points + assists * 2;
+    const trueShooting = attempts + ftAttempts > 0
+      ? points / (2 * (attempts + 0.44 * ftAttempts))
+      : 0;
+    const trueShootingText = attempts + ftAttempts > 0 ? pct(trueShooting) : "/";
+    const effectiveFg = attempts > 0 ? (made + 0.5 * threeMade) / attempts : 0;
+    const effectiveFgText = attempts > 0 ? pct(effectiveFg) : "/";
+
+    document.getElementById("main-stats").innerHTML = [
+      ["得分 PTS", p["得分"]],
+      ["篮板 REB", p["篮板"]],
+      ["助攻 AST", p["助攻"]],
+      ["抢断 STL", p["抢断"]],
+      ["盖帽 BLK", p["盖帽"]],
+    ].map(row => `<div class="main-stat"><b>${row[1]}</b><span>${row[0]}</span></div>`).join("");
+
+    document.getElementById("detail-stats").innerHTML = [
+      ["投篮", `${made}/${attempts}`, rateText(p, "投篮命中率", "投篮出手")],
+      ["三分", `${threeMade}/${threeAttempts}`, rateText(p, "三分命中率", "3分出手")],
+      ["罚球", `${ftMade}/${ftAttempts}`, rateText(p, "罚球命中率", "罚球出手")],
+      ["效率值", eff, "EFF"],
+      ["正负值", plusMinus > 0 ? `+${plusMinus}` : String(plusMinus), ""],
+      ["MVP SCORE", mvpScore.toFixed(1), ""],
+    ].map(row => `<div class="detail-stat ${row[3] || ""}"><div class="label">${row[0]}</div><div class="value">${row[1]}</div><div class="pct">${row[2] || "&nbsp;"}</div></div>`).join("");
+
+    const abilities = abilityRows();
+    drawRadar(abilities);
+    drawShots();
+    drawShotZones();
+    document.getElementById("shooting-summary").innerHTML = [
+      ["FG", `${made}/${attempts}`, rateText(p, "投篮命中率", "投篮出手")],
+      ["3PT", `${threeMade}/${threeAttempts}`, rateText(p, "三分命中率", "3分出手")],
+      ["FT", `${ftMade}/${ftAttempts}`, rateText(p, "罚球命中率", "罚球出手")],
+    ].map(row => `<div><b>${row[1]}</b><span>${row[0]} ${row[2]}</span></div>`).join("");
+
+    document.getElementById("extra-grid").innerHTML = [
+      ["T", "MVP SCORE", mvpScore.toFixed(1)],
+      ["P", "得分占比", shareText(points, teamPoints)],
+      ["TS", "真实命中", trueShootingText],
+      ["E", "有效命中", effectiveFgText],
+      ["A", "助攻失误", `${assists}/${turnovers}`],
+      ["U", "球权使用", `${usage}%`],
+    ].map(row => `<div class="extra-item"><span class="icon">${row[0]}</span><span>${row[1]}</span><b>${row[2]}</b></div>`).join("");
+
+    document.getElementById("impact-bars").innerHTML = [
+      ["每次出手得分", attempts > 0 ? pointsPerShot.toFixed(2) : "0.00"],
+      ["进攻回合", possessionsUsed.toFixed(1)],
+      ["贡献得分", createdPoints],
+      ["控失率", pct(turnoverRate)],
+      ["防守事件", steals + blocks],
+      ["受阻次数", blockedAgainst + strippedAgainst],
+    ].map(row => `
+      <div class="impact-row">
+        <span>${row[0]}</span>
+        <b>${row[1]}</b>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

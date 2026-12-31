@@ -1,0 +1,157 @@
+#jettSettingsButton{position:static;flex:0 0 auto;margin-left:auto;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;background:#fff;color:#102a43;font:600 14px/1.4 -apple-system,"PingFang SC",sans-serif;cursor:pointer;box-shadow:0 2px 10px #0f172a10}
+body:has(#jettDesktopToolbar){padding-top:0}
+#jettHomeHeader{display:flex;align-items:center;gap:16px;margin-bottom:22px}#jettHomeHeader h1{margin:0}
+#jettSettingsDialog{
+  --s-paper:var(--ui-paper,var(--jett-color-surface,#fff));
+  --s-ink:var(--ui-ink,var(--jett-color-surface-text,#18191c));
+  --s-accent:var(--ui-accent,var(--jett-color-accent,#245ef0));
+  --s-link:color-mix(in srgb,var(--s-accent) 80%,var(--s-ink));
+  --s-muted:var(--ui-muted,#686a73);
+  --s-side:var(--ui-soft,#f6f7f9);
+  --s-active:color-mix(in srgb,var(--s-accent) 10%,var(--s-paper));
+  --s-line:var(--ui-line,#e9e9ec);
+  --s-border:var(--ui-edge,#dfe0e5);
+  --s-gutter:30px;
+  width:min(max(856px,49.5em),calc(100vw - 32px));height:min(max(566px,33.5em),calc(100dvh - 40px));
+  max-height:100%;max-width:100%;box-sizing:border-box;margin:auto;padding:0;
+  border:1px solid var(--s-line);border-radius:18px;overflow:hidden;
+  background:var(--s-paper)!important;color:var(--s-ink)!important;
+  box-shadow:0 12px 45px #111b351c,0 3px 10px #121e3410;
+  font:400 calc(14px * var(--jett-font-scale,1))/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;
+  text-align:left;letter-spacing:normal;
+}
+html[data-jett-theme=dark] #jettSettingsDialog{
+  --s-link:color-mix(in srgb,var(--s-accent) 34%,var(--s-ink));
+  --s-active:color-mix(in srgb,var(--s-accent) 38%,var(--s-paper));
+}
+dialog#jettSettingsDialog[open]{display:grid;grid-template-columns:clamp(184px,12em,218px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+#jettSettingsDialog::backdrop{background:#0b192e61}
+#jettSettingsDialog *{box-sizing:border-box;min-width:0}
+#jettSettingsDialog [hidden]{display:none!important}
+#jettSettingsDialog :is(h2,h3,label,button,select,input,output){margin:0;font:inherit;letter-spacing:inherit;line-height:1.4}
+#jettSettingsDialog h2{font-size:1.56em;font-weight:640;letter-spacing:-.025em;padding:0 12px;overflow-wrap:anywhere}
+#jettSettingsDialog h3{font-size:1.14em;font-weight:600}
+#jettSettingsDialog label{display:block;overflow-wrap:anywhere;font-weight:500;margin-bottom:7px}
+#jettSettingsDialog button,#jettSettingsDialog select,#jettSettingsDialog input[type=number]{
+  min-height:38px;padding:7px 12px;border:1px solid;border-radius:9px;
+  background:var(--s-paper)!important;color:var(--s-ink)!important;border-color:var(--s-border)!important;
+  box-shadow:none;text-transform:none;
+}
+#jettSettingsDialog button{cursor:pointer;width:auto;height:auto;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+#jettSettingsDialog button:hover{background:var(--s-side)!important}
+#jettSettingsDialog :is(button,input,select):disabled{opacity:.6;cursor:default}
+#jettSettingsDialog :is(button,input,select):focus-visible{
+  outline:2px solid var(--s-link);outline-offset:2px;
+}
+#jettSettingsDialog :is(select,input[type=number]){width:100%;height:auto}
+#jettSettingsDialog select{
+  appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:30px;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23738295' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:16px!important;
+}
+#jettSettingsDialog .settings-sidebar{
+  grid-row:1/-1;display:flex;flex-direction:column;gap:24px;
+  padding:24px 14px 17px;background:var(--s-side);border-right:1px solid var(--s-line);overflow:auto;
+}
+#jettSettingsDialog [role=tablist]{display:flex;flex-direction:column;gap:3px}
+#jettSettingsDialog :is([role=tab],:where(#jettSettingsTeamLogo)){
+  display:flex;gap:12px;align-items:center;text-align:left;padding:9px 12px;min-height:40px;flex-shrink:0;
+  background:transparent!important;border:none;color:var(--s-ink)!important;
+}
+#jettSettingsDialog :is([role=tab],:where(#jettSettingsTeamLogo)):hover{background:var(--s-line)!important;color:var(--s-ink)!important}
+#jettSettingsDialog button[role=tab][aria-selected=true]{background:color-mix(in srgb,var(--s-ink) 8%,var(--s-side))!important;color:var(--s-ink)!important;font-weight:600}
+#jettSettingsDialog [role=tab] svg{
+  flex:none;width:1.32em;height:1.32em;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;
+}
+#jettSettingsDialog #jettSettingsTeamLogo{order:1;margin-top:auto;flex:none}
+#jettSettingsTeamLogo::before{
+  content:"";width:1.32em;height:1.32em;flex:none;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6 12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10z' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='m12 7 1.3 2.8 3 .3-2.3 2 .6 3-2.6-1.6-2.6 1.6.6-3-2.3-2 3-.3z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#jettSettingsTeamLogo::after{content:"";width:6px;height:6px;flex:none;margin-left:auto;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#jettSettingsDialog [role=tabpanel]{
+  grid-area:1/2;min-height:0;overflow:auto;overscroll-behavior:contain;padding:28px var(--s-gutter);
+}
+#jettSettingsDialog .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:end}
+#jettSettingsDialog :is(.font-control,#jettPlayerCustom){grid-column:1/-1}
+#jettSettingsDialog .font-control label{display:flex;align-items:center;justify-content:space-between}
+#jettFontSizeValue{color:var(--s-link);font-variant-numeric:tabular-nums}
+#jettSettingsDialog input[type=range]{display:block;width:100%;cursor:pointer;padding:0;accent-color:var(--s-accent);border:none;min-height:20px;height:38px;background:transparent!important}
+#jettSettingsDialog .settings-layout{padding-bottom:21px;margin-bottom:18px;border-bottom:1px solid var(--s-line)}
+#jettSettingsDialog .settings-heading{display:flex;overflow-wrap:anywhere;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+#jettSettingsDialog .settings-reset{
+  min-height:32px;padding:2px 0 2px 8px;text-align:right;font-size:.94em;
+  color:var(--s-link)!important;border:none;background:transparent!important;
+}
+#jettSettingsDialog .settings-reset:hover{text-decoration:underline;text-underline-offset:3px}
+#jettSettingsDialog .settings-help{margin:16px 0 0;font-size:.94em;color:var(--s-muted);line-height:1.6}
+#jettSettingsDialog .settings-actions{
+  grid-area:2/2;display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  padding:15px var(--s-gutter);border-top:1px solid var(--s-line);
+}
+#jettSettingsDialog .settings-actions button{padding-inline:18px}
+#jettSettingsDialog #jettSaveSettings{background:var(--s-accent)!important;color:var(--ui-on-accent,#fff)!important;border-color:transparent!important;box-shadow:inset 0 1px .5px #ffffff38,0 1px 3px #1b55d61a}
+#jettSettingsDialog #jettSaveSettings:hover{filter:brightness(1.1)}
+#jettSettingsMessage{margin-right:auto;overflow-wrap:anywhere;color:var(--s-muted);font-size:.94em;max-height:4.5em;overflow:auto}
+#jettSettingsMessage.error{color:#c93f38}
+html[data-jett-theme=dark] #jettSettingsMessage.error{color:#ff948e}
+#settingsControls .settings-heading{margin-bottom:0}
+#jettSettingsDialog #settingsControls .settings-help{margin:4px 0 14px}
+#jettSettingsDialog .binding-list{border:1px solid var(--s-border);border-radius:10px;overflow:hidden}
+#jettSettingsDialog #jettBindings{width:100%;margin:0;border:0;border-collapse:collapse;table-layout:fixed;font:inherit}
+#jettBindings :is(th,td){
+  padding:7px 12px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:.95em;
+  border:none;border-bottom:1px solid var(--s-line)!important;color:var(--s-ink)!important;
+}
+#jettBindings :is(th,.group-title td){background:var(--s-side)!important;color:var(--s-muted)!important;font-weight:600}
+#jettBindings :is(th,td):last-child:not([colspan]){width:23%;text-align:right}
+#jettBindings tr:last-child td{border:none!important}
+#jettSettingsDialog #jettBindings button{min-height:30px;padding:4px 8px}
+#jettBindings .binding-key{min-width:64px;background:var(--s-side)!important}
+#jettBindings td:last-child button{border:none;color:var(--s-link)!important;padding-inline:0}
+@media(max-width:810px){
+  #jettSettingsDialog{--s-gutter:20px}
+  dialog#jettSettingsDialog[open]{grid-template-columns:158px minmax(0,1fr)}
+  #jettSettingsDialog .settings-sidebar{padding-inline:9px}
+  #jettSettingsDialog h2{font-size:1.26em}
+  #jettSettingsDialog button[role=tab]{gap:7px;padding-inline:9px;font-size:.94em}
+}
+@media(max-width:680px){
+  #jettSettingsButton{right:12px;top:12px}
+  dialog#jettSettingsDialog[open]{width:calc(100vw - 20px);height:calc(100dvh - 24px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  #jettSettingsDialog .settings-sidebar{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;max-height:40dvh;border:0;border-bottom:1px solid var(--s-line);padding:10px 12px 6px}
+  #jettSettingsDialog h2{font-size:1.3em;padding:0 6px}
+  #jettSettingsDialog #jettSettingsTeamLogo{justify-self:end;order:0;min-height:34px;padding:5px;gap:6px}
+  #jettSettingsDialog [role=tablist]{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;gap:4px}
+  #jettSettingsDialog button[role=tab]{justify-content:center;text-align:center;padding:6px;min-height:36px;gap:6px}
+  #jettSettingsDialog [role=tabpanel]{grid-area:2/1;padding-block:20px}
+  #jettSettingsDialog .settings-actions{grid-area:3/1;padding-block:12px}
+  #jettSettingsDialog .settings-grid{gap:14px}
+}
+@media(max-width:500px){
+  #jettSettingsDialog{--s-gutter:16px}
+  #jettSettingsDialog [role=tab] svg{display:none}
+  #jettSettingsDialog [role=tablist]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #jettSettingsDialog .settings-grid{grid-template-columns:1fr}
+  #jettSettingsDialog .settings-actions{flex-wrap:wrap}
+  #jettSettingsMessage:not(:empty){flex-basis:100%}
+  #jettSettingsDialog .settings-actions button{padding-inline:12px}
+  #jettBindings :is(th,td){padding:7px 5px}
+}
+html[data-jett-settings-ready] [data-jett-font]{font-size:calc(var(--jett-base-font)*var(--jett-font-scale,1))!important}
+html[data-jett-theme=dark]{color-scheme:dark;--bg:#0b1220;--panel:#152235;--text:#e8eff8;--ink:#e8eff8;--muted:#a9b8cc;--line:#344761;--soft:#1d3048}
+html[data-jett-theme=dark] body{background:#0b1220!important;color:#e8eff8!important}
+html[data-jett-theme=dark] .panel,html[data-jett-theme=dark] .modal,html[data-jett-theme=dark] dialog:not(:where(#jettPreview,#jaDialog,#jaDialog dialog,#jacDialog)),html[data-jett-theme=dark] .team-section{background:#152235!important;color:#e8eff8!important;border-color:#344761!important}
+html[data-jett-theme=dark] input:not([type=checkbox]):not([type=range]):not(:where(#jettPreview *,.jett-record-controls *,#jaDialog *,#jacDialog *)),html[data-jett-theme=dark] :is(select,textarea):not(:where(#jettPreview *,.jett-record-controls *,#jaDialog *,#jacDialog *)){background:#101e30!important;color:#e8eff8!important;border-color:#425875!important}
+html[data-jett-theme=dark] :is(table,th,td):not(:where(#jettPreview *,#jaDialog *,#jacDialog *)){background:#152235!important;color:#e8eff8!important;border-color:#425875!important}
+html[data-jett-theme=dark] th:not(:where(#jettPreview *,#jaDialog *,#jacDialog *)){background:#233852!important}
+html[data-jett-theme=dark] button:not(.primary):not(.centered-button):not(:where(#jettPreview *,.jett-record-controls *,#jaDialog *,#jacDialog *)),html[data-jett-theme=dark] #jettSettingsButton:not(.jett-record-controls *){background:#233852!important;color:#e8eff8!important;border-color:#425875!important}
+html[data-jett-theme=dark] .badge,html[data-jett-theme=dark] .type-button.active{background:#173d47!important;color:#bcf2ec!important;border-color:#315b65!important}
+html[data-jett-theme=dark] :is(h1,h2,h3,label):not(:where(#jettPreview *,#jaDialog *,#jacDialog *)){color:#e8eff8!important}
+html[data-jett-theme=dark] .settings-help,html[data-jett-theme=dark] .desktop-panel-help{color:#a9b8cc!important}
+html[data-jett-theme=dark] .overlay{background:#000a!important}html[data-jett-theme=dark] .shot-chart-stage{background:#1d2b3f!important}
+
+html[data-jett-settings-ready] .centered-button::before{font-size:calc(10px * var(--jett-font-scale,1))!important}
+
+.jett-shot-preference{display:flex!important;align-items:center;gap:8px}.jett-shot-preference input{width:18px!important;height:18px;min-height:0;margin:0}

@@ -1,0 +1,85 @@
+{
+  "styles": [
+    {
+      "id": "classic",
+      "label": "经典战报",
+      "description": "保留现有 JETT 排版",
+      "palette": {
+        "page": "#f7f7f5",
+        "paper": "#ffffff",
+        "ink": "#111111",
+        "muted": "#777777",
+        "line": "#dddddd",
+        "accent": "#ff5a1f",
+        "secondary": "#3466d8",
+        "soft": "#fff0e9"
+      }
+    },
+    {
+      "id": "arena",
+      "label": "黑白竞技",
+      "description": "硬朗线条 · 斜切标题 · 黑白对比",
+      "palette": {
+        "page": "#f0f0ed",
+        "paper": "#ffffff",
+        "ink": "#111111",
+        "muted": "#56565a",
+        "line": "#252525",
+        "accent": "#111111",
+        "secondary": "#0875e8",
+        "soft": "#eeeeec"
+      }
+    },
+    {
+      "id": "candy",
+      "label": "紫色糖果",
+      "description": "粉紫格纹 · 圆润卡片 · 星星装饰",
+      "palette": {
+        "page": "#e9def7",
+        "paper": "#fffaff",
+        "ink": "#452863",
+        "muted": "#78618e",
+        "line": "#b5a0d0",
+        "accent": "#7850aa",
+        "secondary": "#bf418c",
+        "soft": "#f0e4fb"
+      }
+    },
+    {
+      "id": "neon",
+      "label": "深色霓虹",
+      "description": "深蓝网格 · 青色光线 · 高对比数据",
+      "palette": {
+        "page": "#080f1e",
+        "paper": "#111e32",
+        "ink": "#eefaff",
+        "muted": "#afc3d4",
+        "line": "#365369",
+        "accent": "#4ee8d1",
+        "secondary": "#ff81c5",
+        "soft": "#20334c"
+      }
+    },
+    {
+      "id": "clean",
+      "label": "清爽蓝白",
+      "description": "留白 · 细线 · 蓝色指标",
+      "palette": {
+        "page": "#edf4fc",
+        "paper": "#ffffff",
+        "ink": "#162f4b",
+        "muted": "#5a7290",
+        "line": "#bed3e9",
+        "accent": "#2465b5",
+        "secondary": "#7663b8",
+        "soft": "#e7f0fc"
+      }
+    }
+  ],
+  "kinds": {
+    "match_report": "全场数据表",
+    "team_report": "球队数据图",
+    "player_card": "球员数据卡",
+    "highlight_cover": "集锦封面"
+  }
+}

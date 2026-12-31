@@ -1,0 +1,28 @@
+#jettTeamLogoDialog{width:min(740px,calc(100vw - 36px));padding:26px;border:1px solid var(--border,#cfdbe2);border-radius:18px;background:var(--panel,#fff);color:var(--ink,#173047);font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;text-align:left;max-height:90vh;overflow:auto}#jettTeamLogoDialog::backdrop{background:#102a4366}#jettTeamLogoDialog h2{margin:0 0 6px;font-size:23px;color:inherit}#jettTeamLogoDialog p{font-size:13px;color:var(--muted,#6b7d8c)}#jettTeamLogoDialog label{display:block;margin:12px 0 5px;font-weight:650}#jettTeamLogoDialog button{padding:9px 14px;border:1px solid var(--border,#c9d6de);border-radius:8px;background:var(--panel,#fff);color:inherit;font:inherit;cursor:pointer}#jettTeamLogoDialog button.primary{background:var(--accent,#0f766e);color:#fff;border-color:transparent}#jettTeamLogoDialog button:disabled{opacity:.5;cursor:wait}#jettTeamLogoDialog select,#jettTeamLogoName{box-sizing:border-box;width:100%;padding:9px 12px;border:1px solid var(--border,#cbd7df);border-radius:8px;background:var(--panel,#fff);color:inherit;font:inherit}.jett-logo-header,.jett-logo-actions{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.jett-logo-editor{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin:18px 0}.jett-logo-preview{border:1px solid #cdd7df;border-radius:12px;background-color:#f6f7f7;background-image:conic-gradient(#e3e7e9 25%,transparent 0 50%,#e3e7e9 0 75%,transparent 0);background-size:18px 18px;height:200px;display:grid;place-items:center}.jett-logo-preview.dark{background-color:#16232e;background-image:none}.jett-logo-preview canvas{width:184px;height:184px;object-fit:contain}#jettLogoScale{width:100%;accent-color:var(--accent,#0f766e)}.jett-logo-library{border-top:1px solid var(--border,#dce4e9);margin-top:20px;padding-top:14px}.jett-logo-profile{display:flex;align-items:center;gap:12px;margin:8px 0;padding:8px 0;border-bottom:1px solid #a0acb522}.jett-logo-profile img{height:42px;width:42px;object-fit:contain}.jett-logo-profile span{flex:1;overflow-wrap:anywhere}#jettLogoFeedback{min-height:22px}.jett-logo-upload-badge{cursor:pointer!important;position:relative;overflow:hidden;padding:0!important}.jett-logo-upload-badge img{width:100%;height:100%;object-fit:contain;background:#fff}.jett-logo-upload-badge::after{content:'+';font:11px/15px sans-serif;position:absolute;right:0;bottom:0;color:white;background:#12364b;border-radius:4px;width:15px;height:15px}.jett-roster-heading .jett-logo-open{font-size:12px;padding:6px 9px;margin-left:auto;white-space:nowrap}#jettLogoLibrarySave{width:auto!important;margin-right:7px}@media(max-width:570px){.jett-logo-editor{grid-template-columns:1fr}.jett-logo-preview{width:200px;margin:auto}}
+
+/* Keep the transparent/dark logo proof independent of the window theme. */
+dialog#jettTeamLogoDialog {
+  --border:var(--ui-edge,#dfe0e5); --panel:var(--ui-paper,#fff); --ink:var(--ui-ink,#18191c);
+  --muted:var(--ui-muted,#686a73); --accent:var(--ui-accent,#245ef0);
+  box-sizing:border-box; margin:auto; padding:clamp(18px,2.2vw,28px); font-size:14px;
+  color:var(--ink)!important; background:var(--panel)!important; border-color:var(--ui-line,#e9e9ec)!important;
+}
+#jettTeamLogoDialog h2 {margin:0; font-size:22px; font-weight:640; letter-spacing:-.025em}
+#jettTeamLogoDialog :is(button,select,#jettTeamLogoName) {
+  border-radius:9px; min-height:36px; height:auto; padding:7px 12px; font-size:14px; line-height:1.4;
+  color:var(--ink)!important; background:var(--panel)!important; border-color:var(--border)!important;
+}
+#jettTeamLogoDialog button {width:auto; margin:0; font-weight:500}
+#jettTeamLogoDialog button:enabled:hover {background:var(--ui-soft,#f6f7f9)!important}
+#jettTeamLogoDialog button#jettLogoSave {background:var(--accent)!important; color:var(--ui-on-accent,#fff)!important; border-color:transparent!important}
+#jettTeamLogoDialog button#jettLogoSave:enabled:hover {filter:brightness(.96)}
+#jettTeamLogoDialog label {font-weight:500; line-height:1.45}
+#jettTeamLogoDialog .jett-logo-preview {border-color:var(--border)}
+#jettTeamLogoDialog .jett-logo-actions {margin-top:18px}
+#jettTeamLogoDialog .jett-logo-library {padding-top:16px; margin-top:16px}
+#jettTeamLogoDialog summary {cursor:pointer; font-weight:550}
+#jettTeamLogoDialog #jettLogoFeedback:empty {display:none}
+#jettTeamLogoDialog input {accent-color:var(--accent)}
+#jettTeamLogoDialog #jettLogoLibrarySave {vertical-align:middle; height:16px; min-height:0}
+#jettTeamLogoDialog #jettLogoScale {margin:6px 0 12px; padding:0; min-height:16px; display:block; background:transparent!important}
+#jettTeamLogoDialog .jett-logo-profile {flex-wrap:wrap}

@@ -1,0 +1,70 @@
+/* These overrides change the visual system while retaining every data module. */
+:root[data-report-style]{--page:var(--visual-page)!important;--paper:var(--visual-paper)!important;--paper-soft:var(--visual-soft)!important;--ink:var(--visual-ink)!important;--muted:var(--visual-muted)!important;--weak:var(--visual-muted)!important;--line:var(--visual-line)!important;--line-strong:var(--visual-line)!important;--orange:var(--visual-accent)!important;--orange-2:var(--visual-accent)!important;--orange-deep:var(--visual-accent)!important;--accent:var(--visual-accent)!important;--orange-soft:var(--visual-soft)!important;--panel:var(--visual-paper)!important;--soft:var(--visual-soft)!important;--charcoal:var(--visual-accent)!important;--blue:var(--visual-secondary)!important;--blue-soft:var(--visual-soft)!important;--home-color:var(--visual-accent)!important;--home-dark:var(--visual-accent)!important;--home-soft:var(--visual-soft)!important;--home-border:var(--visual-line)!important;--away-color:var(--visual-secondary)!important;--away-dark:var(--visual-secondary)!important;--away-soft:var(--visual-soft)!important;--away-border:var(--visual-line)!important;--opponent:var(--visual-secondary)!important;--opponent-soft:var(--visual-soft)!important}
+html[data-report-style] body,html[data-report-style] :is(.page,.sheet,.cover){background:var(--visual-page)!important;color:var(--visual-ink)!important}
+html[data-report-style] .sheet{background:var(--visual-paper)!important;border:2px solid var(--visual-line)!important;box-shadow:none!important}
+html[data-report-style] :is(.sheet:before,.sheet:after,.page:before,.cover:after){background:none!important}
+html[data-report-style] :is(.header,.report-header){background:var(--visual-accent)!important;color:var(--visual-paper)!important;border-color:var(--visual-accent)!important}
+html[data-report-style] :is(.title,.title h1,.brand-sub,.report-title h1,.report-title p,.brand-copy,.game-stamp){color:var(--visual-on-accent)!important}
+html[data-report-style] :is(.brand,.brand-fallback,.brand-logo-fallback){color:var(--visual-on-accent)!important}
+html[data-report-style] :is(.team-card,.quarter-cell,.main-stat,.detail-stat,.panel,.stat-tile,.rate-card,.leader-card,.radar-panel,.bars-panel,.court-panel,.extra-panel,.heat-panel,.team-radar-panel,.heat-zone-panel,.shot-panel,.run-summary-card,.run-team-card,.run-hero,.player-card,.extra-item,.glass-card,.data-bar,.box-score,.info-board,.summary-box){background:var(--visual-paper)!important;color:var(--visual-ink)!important;border-color:var(--visual-line)!important}
+html[data-report-style] :is(.main-stat,.stat-tile,.rate-card,.quarter-cell,.extra-item){background:var(--visual-soft)!important}
+html[data-report-style] :is(.box-head,.section-title,.module-title){border-color:var(--visual-line)!important;color:var(--visual-ink)!important}
+html[data-report-style] :is(.player-name,.value,.name,.jersey-role,.meta-value,.rating-number,.leader-value,.main-name,.score,.score-home,.score-away,.run-team-score,.run-score-value,.score-primary){color:var(--visual-ink)!important}
+html[data-report-style] :is(.label,.meta-label,.brand-copy small,.score-label,.story-line,.result-line,.meta-line,.rating-title,.rating-note,.leader-label,.leader-name,.run-meta,.run-kicker,.bar-text,.footer,.report-footer){color:var(--visual-muted)!important}
+html[data-report-style] table :is(th,td){border-color:var(--visual-line)!important;color:var(--visual-ink)!important;background:transparent!important}
+html[data-report-style] table th{background:var(--visual-soft)!important;color:var(--visual-accent)!important}
+html[data-report-style] :is(.total,.mvp-row){background:var(--visual-soft)!important}
+html[data-report-style] :is(.number-badge,.badge,.win-pill){background:var(--visual-accent)!important;color:var(--visual-on-accent)!important;border-color:var(--visual-accent)!important}
+html[data-report-style] :is(.court-line,.shot-court-line,.heat-court-line,.trend-grid,.grid,.axis){stroke:var(--visual-line)!important}
+html[data-report-style] .shape{fill:var(--visual-accent)!important;fill-opacity:.2;stroke:var(--visual-accent)!important}
+html[data-report-style] .fill{background:var(--visual-accent)!important}
+html[data-report-style] .track{background:var(--visual-soft)!important}
+html[data-report-style] .cover-bg{filter:saturate(.6);opacity:.14}
+html[data-report-style] .cover-mask{background:var(--visual-page)!important;opacity:.88}
+html[data-report-style] .shot-watermark{color:var(--visual-secondary)!important;opacity:.3;filter:none}
+html[data-report-style] .jersey-card{background:var(--visual-accent)!important;color:var(--visual-on-accent)!important}
+/* A: black / white racing-poster language. */
+html[data-report-style=arena] :is(.sheet,.team-card,.quarter-cell,.main-stat,.detail-stat,.panel,.leader-card,.box-score,.run-team-card,.glass-card,.data-bar){border-radius:0!important}
+html[data-report-style=arena] :is(.page,.cover){background:repeating-linear-gradient(122deg,#f4f4f1 0 5px,#ebebe8 5px 6px)!important}
+html[data-report-style=arena] :is(.header,.report-header){box-shadow:7px 7px 0 #c9c9c4}
+html[data-report-style=arena] :is(.report-title h1,.title h1,.main-name,.run-title){font-weight:950;font-style:italic;letter-spacing:1px}
+html[data-report-style=arena] :is(.box-head,.section-title){border-top:3px solid #111;border-bottom:1px solid #111;padding-top:8px}
+html[data-report-style=arena] :is(.main-stat,.stat-tile){border-left:5px solid #111!important}
+/* B: lavender sticker / candy language, with original abstract decorations. */
+html[data-report-style=candy] :is(.page,.cover){background:repeating-linear-gradient(90deg,#e5d5f4 0 24px,#eee1fa 24px 48px)!important}
+html[data-report-style=candy] .sheet{border:6px double #a98bc8!important;border-radius:32px!important}
+html[data-report-style=candy] :is(.header,.report-header){border-radius:32px;background:linear-gradient(100deg,#7750a3,#b271b4)!important}
+html[data-report-style=candy] :is(.main-stat,.detail-stat,.quarter-cell,.stat-tile,.rate-card,.leader-card,.player-card,.glass-card,.data-bar){border:3px double #b69bd0!important;border-radius:30px!important}
+html[data-report-style=candy] :is(.main-name,.player-name,.report-title h1,.title h1,.score,.run-score-value){font-style:normal!important;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff}
+html[data-report-style=candy] .sheet:before{content:'✦  ♡';inset:8px 20px auto auto;opacity:1;background:none!important;color:#d58fb9;font-size:24px;z-index:4}
+html[data-report-style=candy] :is(.box-head,.section-title){border-bottom:3px double #b398cd!important}
+html[data-report-style=candy] .cover:after{content:'✦  ♡  ✧';inset:26px 40px auto auto;color:#c37daa;font-size:55px;z-index:4}
+/* C: cyan / pink illuminated court grid. */
+html[data-report-style=neon] :is(.page,.cover){background:linear-gradient(#4ee8d112 1px,transparent 1px),linear-gradient(90deg,#4ee8d112 1px,transparent 1px),#080f1e!important;background-size:32px 32px!important}
+html[data-report-style=neon] :is(.sheet,.panel,.glass-card){box-shadow:0 0 28px #4ee8d112!important}
+html[data-report-style=neon] :is(.header,.report-header){background:#152e3c!important;border:2px solid #4ee8d1!important}
+html[data-report-style=neon] :is(.title,.title h1,.brand-sub,.report-title h1,.report-title p,.brand-copy,.game-stamp,.brand,.brand-fallback,.brand-logo-fallback){color:#4ee8d1!important}
+html[data-report-style=neon] :is(.score,.run-score-value,.rating-number){color:#4ee8d1!important}
+/* D: white space and a restrained blue editorial grid. */
+html[data-report-style=clean] :is(.sheet,.main-stat,.panel,.box-score,.leader-card,.glass-card){border-radius:12px!important}
+html[data-report-style=clean] :is(.header,.report-header){background:#edf4fc!important;color:#2465b5!important;border-bottom:3px solid #2465b5!important}
+html[data-report-style=clean] :is(.title,.title h1,.brand-sub,.report-title h1,.report-title p,.brand-copy,.game-stamp,.brand,.brand-fallback,.brand-logo-fallback){color:#2465b5!important}
+html[data-report-style=clean] :is(.title h1,.report-title h1,.main-name){font-style:normal!important;letter-spacing:0}
+/* Keep text contrast explicit for the templates that originally used dark tiles. */
+html[data-report-style] .sheet::before,html[data-report-style] .sheet::after,html[data-report-style] .page::before,html[data-report-style] .cover::after{background:none!important}
+html[data-report-style] .sheet::after{display:none!important}
+html[data-report-style] :is(.main-stats,.run-stat,.impact-block,.shooting-summary>div,.trend-chart,.trend-summary-item,.shot-kpi){background:var(--visual-soft)!important;color:var(--visual-ink)!important;border-color:var(--visual-line)!important}
+html[data-report-style] :is(.main-stat b,.run-stat b,.detail-stat b,.match-fields,.match-fields b,.summary-copy,.run-team-name){color:var(--visual-ink)!important}
+html[data-report-style] :is(.main-stat span,.run-stat span,.detail-stat span){color:var(--visual-muted)!important}
+html[data-report-style] .main-stat:first-child b{color:var(--visual-accent)!important}
+html[data-report-style] .jersey-card :is(.name,.jersey-main,.jersey-team,.jersey-role){color:var(--visual-on-accent)!important;text-shadow:none!important}
+html[data-report-style] :is(.radar text,.team-radar text,.trend-svg text){fill:var(--visual-ink)!important}
+html[data-report-style] .box-head{background:var(--visual-soft)!important}
+html[data-report-style=candy] :is(.title h1,.report-title h1){text-shadow:none!important}
+html[data-report-style=neon] .trend-label{fill:var(--visual-ink)!important}
+html[data-report-style] :is(.run-team-sub,.trend-summary-title,.trend-summary-sub,.trend-summary-item .trend-summary-value,.heat-legend,.radar-metric,.summary-copy strong){color:var(--visual-ink)!important}
+html[data-report-style] .cover :is(.brand-copy,.brand-copy strong,.brand-copy span,.score-sep,.performers-title,.performers-title strong,.bar-stat b,.bar-stat strong){color:var(--visual-ink)!important}
+html[data-report-style] .cover :is(.performers-title span,.bar-stat span,.bar-stat small){color:var(--visual-muted)!important}
+html[data-report-style] .main-name{text-shadow:none!important}
+html[data-report-style] .watermark-line{stroke:var(--visual-muted)!important}
+html[data-report-style=neon] :is(.detail-stat,.impact-block,.shooting-summary) *{color:var(--visual-ink)!important}

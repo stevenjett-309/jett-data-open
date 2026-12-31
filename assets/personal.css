@@ -1,0 +1,33 @@
+.personal-system .team-container,.personal-system .jett-roster-column,.personal-system #scoreOverlay,.personal-system #centeredButton8{display:none!important}
+#jettPersonalIdentity{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0;padding:18px 22px;border:1px solid #cadbe3;border-radius:12px;background:var(--jett-color-surface,#fff);color:var(--jett-color-surface-text,#183347);text-align:left}
+.jett-personal-identity-value{flex:1;font-size:20px;font-weight:750;overflow-wrap:anywhere}#jettPersonalIdentity button{padding:8px 14px;border:1px solid #acbdca;border-radius:8px;background:#fff;color:#183347;cursor:pointer;font:inherit}#jettPersonalIdentity .jett-personal-legacy{display:flex;align-items:center;gap:8px}#jettPersonalIdentity .jett-personal-legacy[hidden]{display:none}
+/* A passive score strip, visually distinct from the action keys. */
+.personal-system .jett-player-hud{width:max-content;max-width:94%;gap:5px}
+#jettPersonalStats{width:auto;max-width:100%;padding:5px 9px;border:1px solid #ffffff24;border-radius:4px;background:#07111bbd;backdrop-filter:blur(8px)}
+#jettPersonalStats .jett-personal-metrics{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 0}
+.jett-personal-metrics>div{display:flex;align-items:center;justify-content:center;min-width:0;flex-direction:row;gap:5px;min-height:16px;padding:0 8px;border:0;border-right:1px solid #ffffff28;border-radius:0;background:transparent!important;backdrop-filter:none;white-space:nowrap}
+.jett-personal-metrics>div:last-child{border-right:0}
+#jettPersonalStats .jett-personal-metrics span{font-size:calc(10px * var(--jett-font-scale,1))!important;color:#bbc8d3}
+#jettPersonalStats .jett-personal-metrics strong{font:650 calc(13px * var(--jett-font-scale,1))/1.2 -apple-system,"PingFang SC",sans-serif!important;font-variant-numeric:tabular-nums;color:#fff}
+.jett-personal-metrics [data-stat=points]{background:transparent;border-color:#ffffff28}
+#jettPersonalStats [data-stat=points] strong{color:#8fe0ce}
+@media(max-width:750px){#jettPersonalStats{width:360px;max-width:100%;padding:5px 3px}#jettPersonalStats .jett-personal-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.jett-personal-metrics>div{flex:0 0 20%;box-sizing:border-box;padding:0 4px}.jett-personal-metrics>div:nth-child(5n){border-right:0}}
+
+#jettPersonalStats{box-sizing:border-box;pointer-events:none;text-align:center;color:#fff;margin:0}
+.jett-personal-stats-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.personal-system .jett-player-stage[data-entry-hidden=true] #jettPersonalStats{display:none}
+.personal-system .jett-player-stage .center-button-container,.personal-system .jett-player-stage .info-button-container,.personal-system .jett-player-stage .highlight-button-container{left:4%;right:4%}
+
+#jettPersonalIdentity {
+  margin:18px calc(var(--rec-pad) - 20px);padding:16px 18px;
+  border:1px solid var(--rec-edge);border-radius:14px;color:var(--rec-ink);background:var(--rec-paper);
+  font:500 var(--rec-size)/1.45 var(--rec-font)
+}
+#jettPersonalIdentity>strong {font-size:var(--rec-small);font-weight:500;color:var(--rec-muted)}
+#jettPersonalIdentity .jett-personal-identity-value {font-weight:610;font-size:calc(18px * var(--jett-font-scale,1));letter-spacing:-.02em}
+#jettPersonalIdentity :is(select,button) {
+  margin:0;padding:7px 11px;border-radius:8px;border:1px solid var(--rec-edge)!important;
+  background:var(--rec-paper)!important;color:var(--rec-ink)!important;font-size:var(--rec-small);
+}
+#jettPersonalIdentity button:hover {background:var(--rec-quiet)!important}
+#jettPersonalStats {border-radius:7px;background:#15161bbd}

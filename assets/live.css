@@ -1,0 +1,70 @@
+#jettLiveDialog,#jettLiveBar,#jettLiveOpen,#liveFeedback {
+  --live-bg:var(--ui-paper,var(--rec-paper,#fff)); --live-text:var(--ui-ink,var(--rec-ink,#18191c));
+  --live-muted:var(--ui-muted,var(--rec-muted,#686a73)); --live-line:var(--ui-edge,var(--rec-edge,#e0e1e6));
+  --live-accent:var(--ui-accent,var(--rec-accent,#245ef0)); --live-blue:var(--rec-link,var(--live-accent));
+  --live-soft:var(--ui-soft,var(--rec-quiet,#f6f7f9));
+  --live-red:var(--rec-alert,#b42318); --live-font:var(--rec-small,calc(13px * var(--jett-font-scale,1)));
+  font:500 var(--live-font)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  color:var(--live-text); text-align:left;
+}
+#jettLiveDialog [hidden],#jettLiveOpen[hidden],#jettLiveBar[hidden],#liveFeedback:empty,#jettVideoSource:has(#jettLiveBar:not([hidden])) #jettDesktopUseVideo {display:none!important}
+#jettLiveDialog,#jettLiveDialog *,#jettLiveBar * {box-sizing:border-box}
+#jettLiveDialog {
+  position:fixed; inset:0; margin:auto; width:min(480px,calc(100vw - 32px)); max-height:90vh; overflow:auto;
+  background:var(--live-bg)!important; border:1px solid var(--live-line)!important; border-radius:17px; padding:24px;
+  box-shadow:0 18px 54px #10141d21,0 3px 10px #121e3410;
+}
+#jettLiveDialog::backdrop {background:#171a2638}
+#jettLiveDialog h2 {font-size:1.46em; font-weight:610; letter-spacing:-.02em; margin:0 0 18px; color:inherit; text-align:left}
+#jettLiveDialog label {display:block; margin:14px 0; color:inherit; font:inherit}
+#jettLiveDialog :is(select,input) {font:inherit; background:var(--live-bg)!important; color:var(--live-text)!important; display:block; width:100%; margin:5px 0 0; min-height:38px; padding:8px; border-radius:8px; border:1px solid var(--live-line)}
+#jettLiveDialog p {font:inherit; color:var(--live-muted); margin:16px 0 0}
+#jettLiveDialog #liveError,#liveFeedback[data-error=true] {color:var(--live-red)}
+#jettLiveDialog p:empty {display:none}
+#jettLiveDialog footer,.live-tabs,#jettLiveBar {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+#jettLiveDialog footer {margin-top:24px; justify-content:flex-end}
+#jettLiveDialog button,#jettLiveBar button,#jettVideoSource #jettLiveOpen,.video-panel #jettLiveOpen {
+  font:inherit; font-size:var(--live-font)!important; line-height:1.4; color:var(--live-text);
+  cursor:pointer; white-space:nowrap; width:auto; min-height:36px; padding:7px 12px;
+  border-radius:8px; border:1px solid var(--live-line); background:var(--live-bg); margin:0;
+}
+#jettLiveDialog button:hover,#jettLiveBar button:hover,#jettVideoSource #jettLiveOpen:hover {border-color:var(--live-blue)}
+#jettVideoSource #jettLiveOpen,.video-panel #jettLiveOpen,#jettLiveBar #liveEdge {
+  color:var(--live-blue); background:var(--live-soft); font-weight:600;
+}
+#jettLiveDialog #liveRefresh {border:0; padding:0; color:var(--live-blue); min-height:24px}
+#jettLiveDialog #liveStart {color:var(--ui-on-accent,var(--rec-fg,#fff))!important; background:var(--live-accent)!important; border-color:transparent!important}
+#jettLiveDialog button:disabled {opacity:.5; cursor:default}
+#jettLiveBar {font-variant-numeric:tabular-nums; flex:1 1 auto}
+#jettLiveBar strong {display:inline-flex; gap:6px; align-items:center}
+#jettLiveBar strong::before {content:""; width:8px; height:8px; border-radius:50%; background:#e04137}
+#jettLiveBar #liveStop {color:var(--live-red); border-color:transparent}
+#liveFeedback {order:4; flex-basis:100%; overflow-wrap:anywhere; color:var(--live-muted)}
+#jettVideoSource:has(#jettLiveBar:not([hidden])) {max-width:none; flex-basis:540px}
+.video-panel #jettLiveBar,.video-panel #liveFeedback {margin:12px 0}
+#jettLiveDialog .live-tabs {gap:3px; padding:3px; background:var(--live-soft); border-radius:10px}
+#jettLiveDialog .live-tabs button {
+  flex:1 1 auto; min-height:32px; max-width:100%; padding:6px 10px; white-space:normal;
+  border:0; background:transparent!important; color:var(--live-muted)!important; font-weight:500;
+}
+#jettLiveDialog .live-tabs button:hover {color:var(--live-text)!important}
+#jettLiveDialog .live-tabs [aria-pressed=true] {
+  background:var(--live-bg)!important; color:var(--live-text)!important; font-weight:600;
+  box-shadow:0 1px 3px #0002,0 0 0 1px #00000008;
+}
+#jettLiveDialog #liveError {overflow-wrap:anywhere}
+#jettLiveDialog #liveCancel {color:var(--live-text)!important;background:var(--live-bg)!important}
+#jettLiveDialog #liveCancel:hover {background:var(--live-soft)!important}
+@media(prefers-reduced-motion:no-preference) {
+  #jettLiveDialog[open] :is(#liveAddress,#remoteSetup,#liveCamera):not([hidden]) {
+    animation:live-in .19s var(--ui-ease,ease-out);
+  }
+}
+@keyframes live-in {from{opacity:.16;transform:translateY(-3px)}}
+#jettLiveDialog #remoteSetup p {color:var(--live-text);line-height:1.7}
+#jettLiveDialog #remotePair {text-align:center;margin:18px 0 0}
+#jettLiveDialog #remoteQR {display:block;margin:0 auto 12px;width:min(232px,42vh,100%);height:auto;border-radius:8px}
+#jettLiveDialog #remoteState {font-weight:600;font-variant-numeric:tabular-nums}
+#jettLiveDialog #remoteLink {display:flex;align-items:center;gap:10px;margin:16px 0 0}
+#jettLiveDialog #remoteURL {min-width:0;margin:0;direction:ltr;color:var(--live-muted);text-overflow:ellipsis}
+#jettLiveDialog #remoteCopy {color:var(--live-blue);background:var(--live-soft);font-weight:600}

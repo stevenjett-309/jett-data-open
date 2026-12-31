@@ -1,0 +1,32 @@
+{
+  "brand": {
+    "name": "JUSHOOP",
+    "primary_color": "#ff7a00",
+    "theme": "dark"
+  },
+  "game": {
+    "clock_mode": "countdown",
+    "period_duration_seconds": {
+      "1": 600,
+      "2": 600,
+      "3": 600,
+      "4": 600
+    },
+    "period_to_video": {
+      "1": "1.mov",
+      "2": "2.mov",
+      "3": "3.mov",
+      "4": "4.mov"
+    }
+  },
+  "rules": {
+    "steal_causes_turnover": true,
+    "block_causes_turnover": false,
+    "assist_counts_field_goal": true
+  },
+  "output": {
+    "generate_excel": true,
+    "generate_images": false,
+    "generate_video": false
+  }
+}

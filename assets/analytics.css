@@ -1,0 +1,371 @@
+/* Tactical workspace uses the match library's palette. */
+#jaDialog {
+  --ja-warning:#ad441d;--ja-rule:var(--jh-line);--ja-accent:var(--jh-accent);--ja-dim:var(--jh-muted);
+  width:min(1500px,96vw);height:fit-content;max-width:none;max-height:96dvh;
+  padding:0;margin:2dvh auto auto;border:1px solid var(--ja-rule);border-radius:18px;
+  background:var(--jh-paper);color:var(--jh-ink);box-shadow:0 18px 75px #09182a3d;
+  font:14px/1.5 var(--ui-font);
+  font-variant-numeric:tabular-nums;overscroll-behavior:contain;text-align:left;
+}
+#jaDialog::backdrop{background:#0c1a2d7a;backdrop-filter:blur(4px)}
+#jaDialog,#jaDialog *{box-sizing:border-box}
+#jaDialog :is(button,input,select){font:inherit;min-width:0;margin:0;line-height:1.3;color:inherit;letter-spacing:normal}
+#jaDialog :is(button,select,input:where([type=number])){
+  border:1px solid var(--ja-rule);border-radius:8px;background:var(--jh-paper);width:auto;
+  height:35px;min-height:0;box-shadow:0 1px 2px #20233805;padding:0 12px;font-weight:500;
+}
+#jaDialog select{appearance:auto;padding:0 8px;text-overflow:ellipsis;max-width:300px}
+#jaDialog :is(button,select){cursor:pointer}
+#jaDialog button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#jaDialog button:hover:enabled{background:var(--jh-soft);color:var(--ja-accent)}
+#jaDialog :disabled{opacity:.5;cursor:default}
+#jaDialog :focus-visible{outline:2px solid #719dff;outline-offset:2px}
+#jaDialog svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#jaDialog :is(.ja-main,#jaPlay){background:var(--ja-accent);color:var(--jh-on-accent);border:none}
+#jaDialog :is(.ja-main,#jaPlay):hover{filter:brightness(1.1)}
+#jaDialog :where(.ja-head h2,.ja-sources,.ja-row,.ja-bar,.ja-transport,.ja-foot,label,#jaTracks){display:flex;align-items:center;gap:10px}
+#jaDialog .ja-space{flex:1}
+#jaDialog .ja-head{display:grid;align-items:center;gap:10px;grid-template-columns:1fr auto 1fr;padding:0 24px;min-height:64px;border-bottom:1px solid var(--ui-line)}
+#jaDialog h2{font-size:19px;letter-spacing:.1px;margin:0;color:inherit;white-space:nowrap}
+#jaDialog h2 img{width:31px}
+#jaDialog button.ja-icon{justify-self:end;border:0;padding:0;width:34px;box-shadow:none;background:transparent}
+#jaDialog .ja-icon svg{width:21px;height:21px}
+#jaDialog .ja-body{padding:16px 24px}
+#jaDialog .ja-sources{flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#jaDialog #jaProject{font-weight:600;max-width:27vw}
+#jaDialog #jaSource{max-width:21vw}
+#jaDialog #jaSaved{max-width:22vw}
+#jaDialog #jaNotice{color:var(--ja-dim);margin:0 0 12px;overflow-wrap:anywhere}
+#jaDialog #jaNotice.ja-error,#jaDialog .ja-dirty{color:var(--ja-warning)}
+#jaDialog .ja-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:clamp(300px,min(50vh,31vw),515px)}
+#jaDialog .ja-demo .ja-stage{grid-template-columns:clamp(205px,21%,275px) minmax(0,1fr);height:clamp(380px,min(62vh,40vw),585px)}
+#jaDialog .ja-view{border-radius:12px;display:grid;grid-template-rows:44px minmax(0,1fr);background:#101d30;overflow:hidden;color:#f2f5fd;min-height:0}
+#jaDialog .ja-bar{padding:0 14px;gap:6px;overflow:auto;white-space:nowrap;scrollbar-width:thin;color:#b6c7de;font-size:13px;border-bottom:1px solid #ffffff14}
+#jaDialog .ja-bar strong{color:#f4f7ff;font-size:14px;margin-right:6px}
+#jaDialog .ja-bar button{box-shadow:none;flex:none;background:transparent;border:0;color:inherit;border-radius:6px;height:27px;padding:0 9px}
+#jaDialog .ja-bar button:is(:hover,[aria-pressed=true]){color:white;background:#344964}
+#jaDialog .ja-bar button:is(#jaMinus,#jaPlus){font-size:18px}
+#jaDialog #jaMedia{background:#080e17;display:flex;min-height:0}
+#jaDialog video{width:100%;height:100%;object-fit:contain;max-height:none;display:block}
+#jaDialog .ja-court{position:relative;min-height:0}
+#jaDialog canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+#jaDialog #jaHint:not(:empty){position:absolute;max-width:96%;overflow:hidden;text-overflow:ellipsis;bottom:9px;left:50%;transform:translateX(-50%);pointer-events:none;background:#101d30eb;color:#e7efff;border-radius:6px;padding:4px 10px;font-size:12px;white-space:nowrap}
+#jaDialog #jaDemo{padding:18px 16px;display:flex;flex-direction:column;background:var(--jh-side);border-radius:12px;min-height:0;overflow:auto}
+#jaDialog #jaDemo strong{font-size:18px}
+#jaDialog #jaDemo small{font-size:13px;color:var(--ja-dim)}
+#jaDialog #jaSteps{display:grid;gap:3px;margin:16px 0}
+#jaDialog #jaSteps button{background:none;justify-content:start;border:0;gap:14px;padding:0 9px;height:36px;box-shadow:none}
+#jaDialog #jaSteps button:is(:hover,.ja-on){color:var(--ui-ink);background:var(--ui-paper);box-shadow:0 1px 4px #191a220e}
+#jaDialog .ja-transport{height:64px;border-bottom:1px solid var(--ja-rule);gap:8px}
+#jaDialog .ja-transport button{box-shadow:none;border:none;padding:0;width:30px}
+#jaDialog #jaPlay{width:38px;height:38px;border-radius:50%;margin-right:5px}
+#jaDialog #jaPlay svg{width:20px;height:20px;stroke-width:2.5;fill:currentColor}
+#jaDialog output{min-width:76px;text-align:center;font-size:13px;font-weight:500}
+#jaDialog #jaDuration{color:var(--ja-dim)}
+#jaDialog .ja-slider{position:relative;flex:1;min-width:40px;height:20px;margin:0 7px}
+#jaDialog #jaSeek{padding:0;display:block;width:100%;height:20px;cursor:pointer;accent-color:var(--ja-accent);border:0;box-shadow:none}
+#jaDialog #jaTicks{position:absolute;top:19px;left:7px;right:7px}
+#jaDialog #jaTicks button{position:absolute;transform:translateX(-50%);height:14px;width:12px;background:none}
+#jaDialog #jaTicks button::before{content:"";width:3px;height:8px;background:var(--ja-dim);border-radius:3px}
+#jaDialog #jaTicks button:is(.ja-on,:hover)::before{background:var(--ja-accent);height:12px}
+#jaDialog .ja-row{flex-wrap:wrap;gap:8px;margin:12px 0}
+#jaDialog #jaTracks{gap:6px;flex-wrap:wrap;color:var(--ja-dim)}
+#jaDialog #jaTracks button{height:32px;max-width:156px;padding:0 9px;color:var(--jh-ink);overflow:hidden}
+#jaDialog #jaTracks button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ja-dot);flex:none}
+#jaDialog #jaTracks button[aria-pressed=true]{border-color:var(--ja-accent);color:var(--ja-accent);background:var(--jh-soft)}
+#jaDialog label{gap:6px;margin:0 3px;font-size:13px;color:var(--ja-dim);white-space:nowrap}
+#jaDialog input[type=checkbox]{height:16px;width:16px;accent-color:var(--ja-accent)}
+#jaDialog input[type=number]{width:98px;padding:0 6px}
+#jaDialog #jaRange{font-size:13px;color:var(--ja-dim)}
+#jaDialog #jaEvents{max-width:65%;min-width:215px}
+#jaDialog :is(#jaSummary,#jaTools){padding:12px 16px;background:var(--jh-side);border-radius:10px}
+#jaDialog #jaTools .ja-row{margin:0}
+#jaDialog #jaTools .ja-row+.ja-row{margin-top:10px}
+#jaDialog #jaSummary{max-height:260px;overflow:auto}
+#jaDialog table{margin-top:8px;width:100%;font-size:13px;border-collapse:collapse}
+#jaDialog :is(th,td){border:0;border-bottom:1px solid var(--ja-rule);padding:6px 0;text-align:left;background:none}
+#jaDialog td button{padding:0;height:auto;border:0;background:none;color:var(--ja-accent)}
+#jaDialog .ja-foot{margin-top:13px;color:var(--ja-dim);justify-content:space-between;font-size:12px}
+@media(max-width:900px){
+  #jaDialog :is(.ja-head,.ja-body){padding-inline:14px}
+  #jaDialog .ja-stage{gap:6px;height:295px}
+  #jaDialog .ja-bar{padding:0 6px;gap:2px}
+  #jaDialog .ja-bar button{padding:0 6px}
+  #jaDialog .ja-sources .ja-space{display:none}
+}
+@media(max-width:720px){
+  #jaDialog .ja-head{grid-template-columns:1fr auto;gap:6px;padding-block:8px}
+  #jaDialog nav{grid-column:1/-1;grid-row:2;width:100%;height:38px}
+  #jaDialog :is(#jaSource,#jaSaved,#jaProject){max-width:45%}
+  #jaDialog #jaWork .ja-stage{display:flex;flex-direction:column;height:auto}
+  #jaDialog .ja-view{height:clamp(230px,56vw,340px)}
+  #jaDialog #jaDemo{order:2;padding:7px}
+  #jaDialog #jaDemo :is(span,strong,small){display:none}
+  #jaDialog #jaSteps{margin:0;display:flex;overflow:auto}
+  #jaDialog .ja-transport{height:auto;flex-wrap:wrap;gap:4px;padding:12px 0}
+  #jaDialog .ja-slider{flex:1 0 92%;order:1;margin-bottom:10px}
+  #jaDialog #jaRate{margin-left:auto;height:30px;padding-inline:6px}
+  #jaDialog #jaDuration{padding-left:4px;border-left:1px solid var(--ja-rule)}
+  #jaDialog #jaEvents{max-width:100%}
+}
+#jaDialog .ja-question{color:var(--jh-ink);background:var(--jh-paper);border:1px solid var(--ja-rule);border-radius:12px;width:min(380px,91vw);margin:auto;padding:22px;text-align:right;box-shadow:0 15px 40px #0b193030}
+#jaDialog .ja-question p{margin:0 0 20px;text-align:left}
+#jaDialog .ja-question button+button{margin-left:10px}
+#jaDialog .ja-question::backdrop{background:#101d3055}
+#jaDialog .ja-head{position:sticky;top:0;z-index:4;background:var(--jh-paper)}
+@media(min-width:901px) and (max-height:880px){
+  #jaDialog .ja-head{min-height:58px}
+  #jaDialog .ja-stage{height:clamp(245px,min(46vh,30vw),410px)}
+  #jaDialog #jaWork:has(#jaTools:not([hidden])):not(.ja-demo) .ja-stage{height:clamp(225px,calc(96vh - 535px),335px)}
+  #jaDialog .ja-demo .ja-stage{height:clamp(300px,calc(96vh - 294px),530px)}
+  #jaDialog .ja-transport{height:59px}
+  #jaDialog .ja-row{margin:8px 0}
+  #jaDialog .ja-body{padding:12px 18px}
+  #jaDialog #jaDemo{padding:12px}
+  #jaDialog #jaSteps{margin:9px 0}
+  #jaDialog #jaSteps button{height:31px}
+}
+
+/* Shared controls and neutral navigation; footage, markers and the tactical
+   canvas keep their own contrast and team colours. */
+dialog#jaDialog,dialog#jacDialog {
+  --jh-ink:var(--ui-ink); --jh-paper:var(--ui-paper); --jh-on-accent:var(--ui-on-accent);
+  --jh-line:var(--ui-edge); --jh-accent:var(--ui-accent); --jh-side:var(--ui-soft);
+  --jh-soft:color-mix(in srgb,var(--ui-ink) 8%,var(--ui-paper)); --jh-muted:var(--ui-muted);
+  color:var(--ui-ink)!important; background:var(--ui-paper)!important;
+  border-color:var(--ui-line)!important; box-shadow:var(--ui-shadow);
+}
+#jaDialog :is(.ja-head,.ja-transport,.ja-row,table th,table td) {border-color:var(--ui-line)}
+#jaDialog .ja-head h2 {font-weight:630; letter-spacing:-.02em}
+#jaDialog :is(.ja-main,#jaPlay),#jacDialog #jacApply {
+  background:var(--ui-accent)!important; color:var(--ui-on-accent)!important; border-color:transparent!important;
+}
+#jaDialog :is(#jaDemo,#jaSummary,#jaTools,#jaVision,.ja-view) {border-radius:14px}
+#jaDialog .ja-bar button {background:transparent!important; color:inherit!important}
+#jaDialog .ja-bar button:is(:hover,[aria-pressed=true]) {color:white!important; background:#ffffff25!important}
+#jaDialog .ja-view {background:#131820}
+#jaDialog .ja-bar {background:#181e27}
+#jaDialog #jaTracks button[aria-pressed=true] {background:var(--jh-soft)!important; color:var(--ui-ink)!important; border-color:var(--ui-muted)!important}
+#jaDialog .ja-question,#jaDialog #jxDialog {box-shadow:var(--ui-shadow)}
+
+/* One selection moves between views. Never animate the footage or its overlays. */
+#jaDialog nav {
+  display:grid; grid-template-columns:repeat(3,1fr); align-items:center; position:relative; isolation:isolate;
+  padding:3px; gap:0; border-radius:11px; background:var(--ui-soft);
+}
+#jaDialog nav::before {
+  content:""; position:absolute; z-index:-1; inset:3px auto 3px 3px;
+  width:calc((100% - 6px) / 3); border-radius:8px; background:var(--ui-paper);
+  box-shadow:0 1px 3px #14162912,0 0 0 1px var(--ui-line);
+  transform:translateX(200%);
+}
+#jaDialog[data-view=Capture] nav::before {transform:translateX(0)}
+#jaDialog[data-view=Results] nav::before {transform:translateX(100%)}
+#jaDialog nav button {
+  height:32px; font-size:13.5px; padding:0 16px; background:none; border:0;
+  color:var(--ja-dim); box-shadow:none; min-width:max-content; gap:7px;
+}
+#jaDialog nav button:is(:enabled:hover,[aria-pressed=true]) {color:var(--ui-ink); background:none}
+#jaDialog nav button[aria-pressed=true] {font-weight:600}
+#jaDialog nav svg {width:16px; height:16px; flex:none}
+#jaDialog .ja-sources select {height:35px}
+#jaDialog #jaProject {background-color:var(--ui-soft); border-color:transparent}
+#jaDialog .ja-sources select:enabled:hover {border-color:var(--ui-muted)}
+#jaDialog .ja-sources #jaSave {font-weight:570; padding-inline:17px}
+#jaDialog #jaEmpty {
+  display:grid; place-content:center; justify-items:center; gap:8px; min-height:clamp(240px,44vh,420px);
+  text-align:center; background:var(--ui-soft); border-radius:14px; color:var(--ui-muted)
+}
+#jaDialog #jaEmpty svg {width:36px; height:36px; stroke-width:1.45; margin-bottom:8px}
+#jaDialog #jaEmpty strong {font-weight:600; font-size:18px; color:var(--ui-ink)}
+#jaDialog #jaEmpty button {margin-top:12px}
+#jaDialog[data-empty] :is(#jaSave,#jaExport,#jaCopy) {display:none}
+#jaDialog[data-empty] nav::before {visibility:hidden}
+#jaDialog :is(#jaSummary,#jaTools,#jaVision) {background:var(--ui-soft)}
+#jaDialog #jaSummary :is(td,th) {padding:8px; font-variant-numeric:tabular-nums}
+#jaDialog #jaSummary th {font-weight:500; color:var(--ui-muted); white-space:nowrap}
+#jaDialog #jaSummary tbody tr:last-child td {border:0}
+#jaDialog #jaSummary tr:hover td {background:var(--ui-paper)}
+#jaDialog #jaSummary td button {font:inherit; color:var(--ui-ink); box-shadow:none}
+#jaDialog #jaSummary td button:hover {color:var(--ui-accent)}
+#jaDialog #jaSteps button.ja-on {font-weight:590}
+#jaDialog #jaSteps button small {font-variant-numeric:tabular-nums}
+#jaDialog #jaDemo :is(strong,small) {padding-inline:8px}
+#jaDialog .ja-view .ja-bar strong {flex-shrink:0}
+#jaDialog .ja-players {min-width:0}
+#jaDialog #jaTicks button {height:16px}
+#jaDialog .ja-foot {gap:6px 14px; flex-wrap:wrap}
+#jaDialog #jaState {margin-left:auto}
+#jaDialog .ja-row {min-width:0}
+#jaDialog .ja-row select {max-width:min(100%,340px)}
+#jaDialog #jaShot {font-size:13px; color:var(--ja-dim)}
+#jaDialog #jaSteps {align-content:start}
+#jaDialog #jaPlay {flex:none}
+#jaDialog #jaPlay:hover {filter:brightness(.95)}
+#jaDialog #jaPlay:active {scale:.94}
+#jaDialog #jaSeek {background:transparent}
+#jaDialog #jaTicks button:hover {background:transparent}
+#jaDialog #jaSteps button {flex:none}
+html[data-ui-contrast=light] :is(#jaDialog,#jacDialog) {--ja-warning:#ffae87}
+@media (prefers-reduced-motion:no-preference) {
+  #jaDialog nav::before {transition:transform .29s var(--ui-travel)}
+  #jaDialog :is(#jaRange,#jaTools,#jaVision,#jaReview,#jaSummary,#jaEmpty,#jaJob,#jxReview,#jxReport):not([hidden]) {
+    animation:ui-in .21s var(--ui-ease)
+  }
+}
+@media(max-width:1050px) {
+  #jaDialog nav button{padding-inline:10px;gap:5px}
+  #jaDialog .ja-head h2{gap:6px}
+  #jaDialog #jaProject{max-width:32vw}
+}
+@media(max-width:880px) {
+  #jaDialog nav svg {display:none}
+  #jaDialog .ja-head h2 img {display:none}
+}
+@media(max-width:720px) {
+  #jaDialog .ja-head h2 img {display:block}
+  #jaDialog nav button {padding-inline:3px;min-width:0}
+  #jaDialog nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #jaDialog .ja-sources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #jaDialog .ja-sources :is(select,button){width:100%;max-width:100%;padding-inline:6px}
+  #jaDialog :is(#jaProject,#jaSource,#jaSaved){max-width:100%}
+  #jaDialog #jaProject {grid-column:1/-1}
+  #jaDialog #jaSource:has(+#jaSaved[hidden]),#jaDialog #jaSource[hidden]+#jaSaved {grid-column:1/-1}
+  #jaDialog #jaCopy:not([hidden]) {grid-column:1/-1;grid-row:3}
+  #jaDialog #jaTracks {max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:3px}
+  #jaDialog #jaTracks button {flex:none}
+  #jaDialog .ja-row :is(select,input) {min-width:0}
+  #jaDialog #jaRange input {max-width:68px}
+  #jaDialog .ja-bar :is(strong,span) {font-size:12px}
+  #jaDialog #jaEvents {min-width:0;width:100%}
+  #jaDialog #jaTools {padding:10px}
+  #jaDialog #jaSummary {padding:10px;overflow:auto}
+  #jaDialog #jaSummary table {min-width:475px}
+  #jaDialog .ja-transport output {min-width:0}
+  #jaDialog .ja-transport .ja-slider {flex:1 0 95%}
+}
+@media(max-width:460px){
+  #jaDialog .ja-transport #jaDuration {order:2;width:100%;text-align:right;border:none;font-size:12px}
+  #jaDialog .ja-slider {margin-inline:0}
+  #jaDialog .ja-transport {padding-block:8px 4px}
+  #jaDialog .ja-transport #jaPlay {width:32px;height:32px}
+  #jaDialog #jaPlay svg {width:17px}
+  #jaDialog .ja-transport #jaRate {padding-inline:2px;max-width:72px}
+  #jaDialog #jaHint:not(:empty) {white-space:normal;width:max-content}
+}
+
+/* Keep the selected player visible beside the footage on wide windows. */
+#jaDialog[data-view=Results] #jaWork {
+  display:flex; flex-direction:column; min-width:0
+}
+#jaDialog #jaSummary {
+  order:-1; min-width:0; margin-bottom:12px; padding:12px; overflow:auto;
+  background:var(--ui-paper); border:1px solid var(--ui-line);
+}
+#jaDialog #jaSummary>strong {display:block;font-size:14px;font-weight:590;padding:4px}
+#jaDialog #jaSummary>p {color:var(--ui-muted);margin:6px 4px}
+#jaDialog #jaSummary :is(td,th) {
+  padding:10px 6px; text-align:right; font-size:13px; white-space:nowrap; background:none;
+}
+#jaDialog #jaSummary th {
+  position:sticky; top:-12px; background:var(--ui-soft); z-index:1; border:0;
+}
+#jaDialog #jaSummary :is(th,td):first-child {text-align:left;padding-left:10px}
+#jaDialog #jaSummary th:first-child {border-radius:7px 0 0 7px}
+#jaDialog #jaSummary :is(th,td):last-child {padding-right:10px}
+#jaDialog #jaSummary th:last-child {border-radius:0 7px 7px 0}
+#jaDialog #jaSummary tbody tr:is(:hover,:has([aria-pressed=true])) td {background:var(--ui-soft)}
+#jaDialog #jaSummary td button {
+  display:block; max-width:112px; text-align:left; background:transparent;
+  overflow:hidden; text-overflow:ellipsis;
+}
+#jaDialog #jaSummary td button::before {
+  content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+  margin-right:7px; vertical-align:1px; background:var(--ja-dot)
+}
+@media(min-width:1190px) {
+  #jaDialog[data-view=Results] #jaWork:has(#jaSummary table) {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(410px,34vw,520px);
+    column-gap:16px; align-content:start;
+  }
+  #jaDialog[data-view=Results] #jaSummary:has(table) {
+    grid-area:1 / 2 / 6 / 3; margin:0; max-height:clamp(370px,calc(96dvh - 182px),760px)
+  }
+  #jaDialog[data-view=Results] #jaWork>*:not(#jaSummary) {grid-column:1;min-width:0}
+  #jaDialog[data-view=Results] #jaWork.ja-demo .ja-stage {grid-template-columns:172px minmax(0,1fr);height:clamp(335px,49vh,498px)}
+  #jaDialog[data-view=Results] #jaWork:not(.ja-demo) .ja-stage {height:clamp(245px,23vw,375px)}
+  #jaDialog[data-view=Results] #jaWork .ja-bar {gap:3px;padding-inline:9px}
+  #jaDialog[data-view=Results] #jaSync {display:none}
+  #jaDialog[data-view=Results] #jaWork #jaDemo {padding-inline:10px}
+}
+@media(max-width:1189px){
+  #jaDialog[data-view=Results] #jaWork .ja-stage{height:clamp(265px,40vh,425px)}
+  #jaDialog[data-view=Results] #jaWork #jaSummary{max-height:clamp(150px,25vh,300px)}
+}
+@media(max-width:720px){
+  #jaDialog[data-view=Results] #jaWork .ja-stage{height:auto}
+}
+
+/* Keep the same media and canvas mounted when enlarging the replay. */
+#jaDialog #jaBoard {container:board / inline-size; min-width:0}
+#jaDialog #jaBoard .ja-bar {gap:4px; padding-inline:12px; color:#c2cdd9; scrollbar-width:none}
+#jaDialog #jaBoard .ja-bar button {height:28px; padding:0 8px; border-radius:7px; font-size:13px}
+#jaDialog #jaBoard .ja-bar :is(#jaPlus,#jaMinus) {width:29px; font-size:17px}
+#jaDialog .ja-views {display:flex; align-items:center; padding:3px; background:#0d131c; border-radius:9px}
+#jaDialog #jaBoard .ja-views button {height:24px; padding:0 11px; border-radius:6px}
+#jaDialog #jaBoard .ja-views button[aria-pressed=true] {background:#363e49!important; box-shadow:inset 0 1px #ffffff10,0 1px 3px #04090f36}
+#jaDialog #jaBoard :is(#jaFollow,#jaInset)[aria-pressed=true] {background:#4fe3b319!important; color:#69f0ce!important}
+#jaDialog #jaBoard [hidden] {display:none!important}
+@container board (max-width:480px) {
+  #jaDialog #jaBoard .ja-bar {gap:1px; padding-inline:6px}
+  #jaDialog #jaBoard .ja-bar button {padding-inline:5px}
+  #jaDialog #jaBoard .ja-views button {padding-inline:7px}
+  #jaDialog #jaFollow span {display:none}
+}
+@container board (max-width:330px) {
+  #jaDialog #jaBoard .ja-bar strong {display:none}
+}
+dialog#jaDialog[data-expanded] {
+  position:fixed; inset:0; margin:0; padding:0; width:100vw; height:100dvh; max-height:none;
+  border-radius:0; border:none; background:#0e161f!important; color:#e6eef8!important; overflow:hidden;
+}
+#jaDialog[data-expanded] :is(.ja-head,.ja-sources,#jaNotice,#jaJob,#jaDemo),
+#jaDialog[data-expanded] #jaWork>:not(.ja-stage,.ja-transport) {display:none!important}
+#jaDialog[data-expanded] .ja-body {padding:0; height:100%}
+#jaDialog[data-expanded] #jaWork {display:grid; height:100%; grid-template-rows:minmax(0,1fr) auto}
+#jaDialog[data-expanded] #jaWork .ja-stage {display:block; position:relative; height:100%; min-height:0}
+#jaDialog[data-expanded] #jaBoard {border-radius:0; height:100%; grid-template-rows:49px minmax(0,1fr)}
+#jaDialog[data-expanded] #jaBoard .ja-bar {padding-inline:16px; gap:5px}
+#jaDialog[data-expanded] #jaBoard strong {font-size:16px; font-weight:600}
+#jaDialog[data-expanded] #jaOriginal:not([hidden]) {
+  display:block; position:absolute; z-index:1; bottom:12px; right:12px;
+  width:min(22vw,36vh,355px); height:auto; aspect-ratio:16/9;
+  border:1px solid #ffffff4a; box-shadow:0 5px 26px #050a125c; border-radius:10px;
+}
+#jaDialog[data-expanded] #jaOriginal .ja-bar, #jaDialog[data-expanded][data-hide-inset] #jaOriginal {display:none!important}
+#jaDialog[data-expanded] #jaMedia {height:100%}
+#jaDialog[data-expanded] .ja-transport {
+  min-height:52px; height:auto; padding:6px 15px; gap:7px; background:#181e27; border:0; border-top:1px solid #ffffff14;
+}
+#jaDialog[data-expanded] .ja-transport :is(output,button) {color:#c1ccd9!important}
+#jaDialog[data-expanded] .ja-transport button {background:transparent!important; box-shadow:none}
+#jaDialog[data-expanded] .ja-transport button:hover {background:#ffffff12!important; color:white!important}
+#jaDialog[data-expanded] .ja-transport #jaPlay {color:#fff!important; border-radius:8px}
+#jaDialog[data-expanded] #jaRate {color:#f1f5fa!important; background:#ffffff12!important; border:none; color-scheme:dark; height:30px}
+#jaDialog[data-expanded] #jaSeek {accent-color:#4fe3b3; color-scheme:dark}
+#jaDialog[data-expanded] #jaTicks button {background:transparent!important}
+#jaDialog[data-expanded] #jaTicks button::before {background:#8091a5; height:5px}
+#jaDialog[data-expanded] #jaTicks button:is(.ja-on,:hover)::before {background:#63efca; height:8px}
+#jaDialog[data-ball-focus] #jaOriginal .ja-bar {position:relative; z-index:1}
+#jaDialog[data-ball-focus] #jaMedia {will-change:transform}
+@media (prefers-reduced-motion:no-preference){
+  #jaDialog[data-ball-focus] #jaMedia {transition:transform .15s ease-out}
+  #jaDialog #jaBoard button {transition:background-color .18s,color .18s,scale .16s}
+  #jaDialog #jaBoard button:active {scale:.94}
+  #jaDialog[data-expanded] #jaBoard {animation:ja-board-open .22s ease-out}
+  @keyframes ja-board-open {from{opacity:.64;transform:scale(.992)}to{opacity:1;transform:none}}
+}
+@media(max-width:510px){
+  #jaDialog[data-expanded] #jaBoard .ja-bar {padding-inline:6px;gap:1px}
+  #jaDialog[data-expanded] .ja-transport {padding-inline:6px}
+}

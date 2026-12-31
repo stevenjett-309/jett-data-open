@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JETT Highlight Cover</title>
+  <style>
+
+    :root {
+      --accent: #ff5a1f;
+      --ink: #f7f8fb;
+      --muted: rgba(247, 248, 251, .72);
+      --weak: rgba(247, 248, 251, .48);
+      --line: rgba(255, 255, 255, .16);
+      --panel: rgba(9, 16, 24, .54);
+      --ui-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      --number-font: "Arial Black", Impact, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #02070d;
+      color: var(--ink);
+      font-family: var(--ui-font);
+    }
+    .cover {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #02070d;
+      isolation: isolate;
+    }
+    .cover-bg {
+      position: absolute;
+      inset: -5.5%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(255, 255, 255, .08), transparent 26%),
+        linear-gradient(120deg, #0a1421, #02070d 62%, #0a1019);
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.10);
+      filter: saturate(.92) contrast(1.08);
+    }
+    .cover-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg,
+          rgba(2, 7, 13, .92) 0%,
+          rgba(2, 7, 13, .78) 35%,
+          rgba(2, 7, 13, .58) 60%,
+          rgba(2, 7, 13, .40) 100%),
+        linear-gradient(180deg,
+          rgba(2, 7, 13, .22) 0%,
+          rgba(2, 7, 13, .28) 48%,
+          rgba(2, 7, 13, .82) 100%);
+    }
+    .cover:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(255, 90, 31, .28), transparent 23%),
+        linear-gradient(180deg, rgba(0, 0, 0, .28), transparent 32%, rgba(0, 0, 0, .42));
+      pointer-events: none;
+      mix-blend-mode: normal;
+    }
+    .content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: 58px 66px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 440px;
+      grid-template-rows: 112px minmax(0, 1fr) 132px;
+      row-gap: 36px;
+      column-gap: 54px;
+    }
+    .shot-watermark {
+      position: absolute;
+      z-index: 0;
+      left: 51%;
+      top: 52%;
+      width: 620px;
+      height: 620px;
+      transform: translate(-50%, -50%);
+      opacity: .54;
+      pointer-events: none;
+      color: var(--accent);
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 4px 9px rgba(0,0,0,.36));
+    }
+    .shot-watermark svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .watermark-line {
+      fill: none;
+      stroke: rgba(255,255,255,.88);
+      stroke-width: 2.05;
+      vector-effect: non-scaling-stroke;
+    }
+    .watermark-made {
+      fill: #2f6bff;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 1.15;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.32));
+    }
+    .watermark-miss line {
+      stroke: #ff4050;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.32));
+    }
+    .brand-row {
+      grid-column: 1 / 2;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      min-width: 0;
+    }
+    .brand-logo {
+      flex: 0 0 auto;
+      width: 132px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border-right: 2px solid rgba(255, 255, 255, .30);
+      padding-right: 28px;
+    }
+    .brand-logo img {
+      display: block;
+      width: 96px;
+      height: 76px;
+      object-fit: contain;
+      object-position: left center;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .36));
+    }
+    .brand-fallback {
+      color: var(--ink);
+      font-family: var(--number-font);
+      font-size: 48px;
+      font-style: italic;
+      line-height: .86;
+      letter-spacing: -.02em;
+    }
+    .brand-copy {
+      min-width: 0;
+      display: grid;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+    .brand-copy strong {
+      color: rgba(255, 255, 255, .86);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: .05em;
+    }
+    .brand-copy span {
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 950;
+      letter-spacing: .07em;
+    }
+    .hero {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      width: min(980px, 100%);
+      padding-top: 10px;
+    }
+    .main-name {
+      margin: 0;
+      width: min(620px, 100%);
+      max-width: 620px;
+      color: #fff;
+      font-size: 104px;
+      line-height: .96;
+      font-weight: 950;
+      letter-spacing: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-shadow: 0 14px 34px rgba(0, 0, 0, .56);
+    }
+    .score-row {
+      margin-top: 30px;
+      display: inline-grid;
+      grid-template-columns: minmax(164px, max-content) 54px minmax(164px, max-content);
+      align-items: end;
+      column-gap: 26px;
+    }
+    .score-col {
+      display: grid;
+      justify-items: center;
+      align-items: end;
+      min-width: 164px;
+    }
+    .score {
+      font-family: var(--number-font);
+      font-size: clamp(84px, 7vw, 150px);
+      font-weight: 950;
+      line-height: .80;
+      letter-spacing: -.03em;
+      text-shadow: 0 10px 28px rgba(0, 0, 0, .42);
+    }
+    .score.primary { color: var(--accent); }
+    .score.secondary { color: rgba(255, 255, 255, .92); }
+    .score-sep {
+      color: rgba(255, 255, 255, .86);
+      font-size: 98px;
+      line-height: .78;
+      font-weight: 950;
+      transform: translateY(-8px);
+      text-align: center;
+    }
+    .score-label {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 25px;
+      line-height: 1.08;
+      font-weight: 850;
+      max-width: 210px;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .score-col:first-child .score-label { color: var(--accent); }
+    .result-line {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding-top: 22px;
+      width: 460px;
+      max-width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      color: rgba(255, 255, 255, .82);
+      font-size: 32px;
+      font-weight: 850;
+    }
+    .result-line b {
+      color: var(--accent);
+      font-size: 48px;
+      line-height: .9;
+      letter-spacing: .02em;
+    }
+    .result-line i {
+      width: 1px;
+      height: 28px;
+      background: rgba(255, 255, 255, .25);
+    }
+    .story-line {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 740px;
+      color: rgba(255, 255, 255, .74);
+      font-size: 26px;
+      font-weight: 760;
+      letter-spacing: .01em;
+    }
+    .story-line:before {
+      content: "☆";
+      color: var(--accent);
+      font-size: 28px;
+    }
+    .meta-line {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: rgba(255, 255, 255, .72);
+      font-size: 27px;
+      font-weight: 820;
+      letter-spacing: .02em;
+    }
+    .meta-line span + span:before {
+      content: "";
+      display: inline-block;
+      width: 1px;
+      height: 22px;
+      margin: 0 24px 0 0;
+      vertical-align: -4px;
+      background: rgba(255, 255, 255, .24);
+    }
+    .glass-card {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      align-self: center;
+      width: 100%;
+      max-width: 432px;
+      min-height: 598px;
+      padding: 42px 48px;
+      border: 1px solid rgba(255, 255, 255, .44);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(19, 27, 34, .70), rgba(8, 12, 17, .52)),
+        linear-gradient(90deg, rgba(255, 255, 255, .10), transparent);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .16);
+      backdrop-filter: blur(14px) saturate(130%);
+    }
+    .rating-title {
+      color: rgba(255, 255, 255, .82);
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .rating-number {
+      margin-top: 20px;
+      color: var(--accent);
+      font-family: var(--number-font);
+      font-size: 92px;
+      line-height: .85;
+      letter-spacing: -.02em;
+      font-weight: 950;
+    }
+    .rating-note {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 21px;
+      font-weight: 760;
+    }
+    .divider {
+      margin: 30px 0 28px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, .24), transparent);
+    }
+    .performers-title {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .performers-title strong {
+      color: #fff;
+      font-size: 31px;
+      font-weight: 860;
+    }
+    .performers-title span {
+      color: rgba(255, 255, 255, .62);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .leader-list { display: grid; gap: 0; }
+    .leader-row {
+      display: grid;
+      grid-template-columns: 34px 84px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 68px;
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+    }
+    .leader-row:last-child { border-bottom: 0; }
+    .leader-icon {
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .leader-label {
+      color: rgba(255, 255, 255, .70);
+      font-size: 20px;
+      font-weight: 780;
+      white-space: nowrap;
+    }
+    .leader-name {
+      min-width: 0;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 850;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .leader-value {
+      color: var(--accent);
+      font-family: var(--number-font);
+      font-size: 25px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+    .data-bar {
+      grid-column: 1 / 3;
+      grid-row: 3 / 4;
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-height: 112px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 18px;
+      background: rgba(5, 10, 16, .56);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+    .bar-stat {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, auto);
+      justify-content: center;
+      align-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-right: 1px solid rgba(255, 255, 255, .14);
+    }
+    .bar-stat:last-child { border-right: 0; }
+    .bar-icon {
+      width: 54px;
+      height: 54px;
+      border: 2px solid rgba(255, 90, 31, .82);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 25px;
+      font-weight: 950;
+    }
+    .bar-text b {
+      display: block;
+      color: #fff;
+      font-family: var(--number-font);
+      font-size: 48px;
+      line-height: .88;
+      letter-spacing: -.02em;
+    }
+    .bar-text span {
+      margin-top: 7px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 19px;
+      font-weight: 850;
+    }
+    .bar-text em {
+      color: rgba(255, 255, 255, .52);
+      font-style: normal;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <main class="cover">
+    <div class="cover-bg" id="cover-bg"></div>
+    <div class="cover-mask"></div>
+    <section class="content">
+      <div class="shot-watermark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+          <rect class="watermark-line" x="2" y="2" width="96" height="96"></rect>
+          <line class="watermark-line" x1="10" y1="2" x2="10" y2="31"></line>
+          <line class="watermark-line" x1="90" y1="2" x2="90" y2="31"></line>
+          <path class="watermark-line" d="M10 31 C14 74 86 74 90 31"></path>
+          <rect class="watermark-line" x="32" y="2" width="36" height="38"></rect>
+          <rect class="watermark-line" x="42" y="2" width="16" height="21"></rect>
+          <line class="watermark-line" x1="40" y1="11" x2="60" y2="11"></line>
+          <circle class="watermark-line" cx="50" cy="15" r="3.2"></circle>
+          <g id="shot-watermark-marks"></g>
+        </svg>
+      </div>
+      <header class="brand-row">
+        <div class="brand-logo" id="brand-logo"></div>
+        <div class="brand-copy" style="display:none">
+          <strong>JETT DATA REPORT</strong>
+          <span id="cover-kicker">TEAM HIGHLIGHTS</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1 class="main-name" id="main-name"></h1>
+        <div class="score-row">
+          <div class="score-col">
+            <span class="score primary" id="team-score"></span>
+            <span class="score-label" id="team-label"></span>
+          </div>
+          <span class="score-sep">:</span>
+          <div class="score-col">
+            <span class="score secondary" id="opponent-score"></span>
+            <span class="score-label" id="opponent-label"></span>
+          </div>
+        </div>
+        <div class="result-line">
+          <b id="result-word"></b>
+          <i></i>
+          <span id="match-type"></span>
+        </div>
+        <div class="story-line" id="story-line"></div>
+        <div class="meta-line">
+          <span id="match-date"></span>
+          <span id="match-venue"></span>
+        </div>
+      </section>
+
+      <aside class="glass-card">
+        <div class="rating-title" id="rating-title"></div>
+        <div class="rating-number" id="rating-number"></div>
+        <div class="rating-note" id="rating-note"></div>
+        <div class="divider"></div>
+        <div class="performers-title">
+          <strong id="performers-title"></strong>
+          <span id="performers-subtitle"></span>
+        </div>
+        <div class="leader-list" id="leader-list"></div>
+      </aside>
+
+      <section class="data-bar" id="data-bar"></section>
+    </section>
+  </main>
+
+  <script id="page-data" type="application/json">__DATA_JSON__</script>
+  <script>
+    const data = JSON.parse(document.getElementById("page-data").textContent);
+    const game = data.game_info || {};
+    const isTeam = data.cover_type === "team";
+    const source = isTeam ? (data.team || {}) : (data.player || {});
+    const allTeams = data.teams || [];
+    const allPlayers = data.players || [];
+
+    function clean(value, fallback = "") {
+      if (value === undefined || value === null) return fallback;
+      const text = String(value).trim();
+      return text || fallback;
+    }
+    function num(row, key) {
+      const value = Number(row && row[key]);
+      return Number.isFinite(value) ? value : 0;
+    }
+    function oneDecimal(value) {
+      return (Number(value) || 0).toFixed(1);
+    }
+    function intText(value) {
+      return String(Math.round(Number(value) || 0));
+    }
+    function fitSingleLine(element, maxSize, minSize) {
+      let size = maxSize;
+      element.style.fontSize = `${size}px`;
+      while (element.scrollWidth > element.clientWidth && size > minSize) {
+        size -= 2;
+        element.style.fontSize = `${size}px`;
+      }
+    }
+    function pctText(value) {
+      if (String(value).includes("%")) return String(value);
+      return `${(Number(value) || 0).toFixed(0)}%`;
+    }
+    function brandLogo() {
+      const logo = "__PROJECT_ROOT_URL__/assets/brand/jett-symbol.svg";
+      if (logo) return `<img src="${logo}" alt="JETT" />`;
+      return `<div class="brand-fallback">JETT</div>`;
+    }
+    function teamByName(name) {
+      return allTeams.find(team => clean(team["球队名"]) === clean(name)) || {};
+    }
+    function opponentFor(teamName) {
+      return data.opponent_team || allTeams.find(team => clean(team["球队名"]) !== clean(teamName)) || {};
+    }
+    function teamPlayers(teamName) {
+      return allPlayers.filter(player => clean(player["球队名"]) === clean(teamName));
+    }
+    function bestBy(players, field, tieFields = ["MVP Score", "效率值", "得分"]) {
+      return [...players].sort((a, b) => {
+        const keys = [field, ...tieFields.filter(key => key !== field)];
+        for (const key of keys) {
+          const diff = num(b, key) - num(a, key);
+          if (diff) return diff;
+        }
+        return clean(a["球员名"]).localeCompare(clean(b["球员名"]), "zh-Hans-CN");
+      })[0] || {};
+    }
+    function bestDefense(players) {
+      return [...players].sort((a, b) => {
+        const diff = (num(b, "抢断") + num(b, "盖帽")) - (num(a, "抢断") + num(a, "盖帽"));
+        if (diff) return diff;
+        return num(b, "效率值") - num(a, "效率值");
+      })[0] || {};
+    }
+    function metricValue(row, field, suffix) {
+      return `${intText(num(row, field))}${suffix}`;
+    }
+    function playerRating(row) {
+      const raw = num(row, "MVP Score") || num(row, "综合评分") || num(row, "效率值");
+      return oneDecimal(raw);
+    }
+    function playerStatRows(player) {
+      return [
+        { icon: "P", label: "得分", name: clean(player["球员名"]), value: metricValue(player, "得分", " PTS") },
+        { icon: "R", label: "篮板", name: clean(player["球队名"]), value: metricValue(player, "篮板", " REB") },
+        { icon: "A", label: "助攻", name: "个人组织", value: metricValue(player, "助攻", " AST") },
+        { icon: "D", label: "防守", name: "抢断 + 盖帽", value: `${intText(num(player, "抢断") + num(player, "盖帽"))}` },
+      ];
+    }
+    function teamLeaderRows(players) {
+      const scorer = bestBy(players, "得分");
+      const rebounder = bestBy(players, "篮板");
+      const passer = bestBy(players, "助攻");
+      const defender = bestDefense(players);
+      return [
+        { icon: "☆", label: "得分王", name: clean(scorer["球员名"], "-"), value: metricValue(scorer, "得分", " PTS") },
+        { icon: "▱", label: "篮板王", name: clean(rebounder["球员名"], "-"), value: metricValue(rebounder, "篮板", " REB") },
+        { icon: "↗", label: "助攻王", name: clean(passer["球员名"], "-"), value: metricValue(passer, "助攻", " AST") },
+        { icon: "◈", label: "最佳防守", name: clean(defender["球员名"], "-"), value: metricValue(defender, "抢断", " STL") },
+      ];
+    }
+    function regularMatchLabel() {
+      const type = clean(game.type, "");
+      const matchName = clean(game.match_name || data.match_name, "");
+      if (matchName) return matchName.replace(/_/g, " ");
+      if (/friendly/i.test(type)) return "友谊赛";
+      return type || "常规赛";
+    }
+    function storyLine(team, opponent, won) {
+      if (!isTeam) {
+        return "个人高光回合 · 真实比赛片段精选";
+      }
+      const teamScore = num(team, "得分");
+      const opponentScore = num(opponent, "得分");
+      const rebEdge = num(team, "篮板") - num(opponent, "篮板");
+      const astEdge = num(team, "助攻") - num(opponent, "助攻");
+      if (won && astEdge > 0) return "团队篮球制胜 · 传导和终结更稳定";
+      if (won && rebEdge > 0) return "篮板保护到位 · 攻防转换更坚决";
+      if (won) return `关键回合把握更好 · 最终赢下 ${Math.abs(teamScore - opponentScore)} 分`;
+      return "高光回合回顾 · 继续提升终结效率和防守连续性";
+    }
+    function renderDataBar(row) {
+      const stats = [
+        ["●", "得分", "PTS", num(row, "得分")],
+        ["▱", "篮板", "REB", num(row, "篮板")],
+        ["↗", "助攻", "AST", num(row, "助攻")],
+        ["✋", "抢断", "STL", num(row, "抢断")],
+        ["⬡", "盖帽", "BLK", num(row, "盖帽")],
+      ];
+      document.getElementById("data-bar").innerHTML = stats.map(item => `
+        <div class="bar-stat">
+          <div class="bar-icon">${item[0]}</div>
+          <div class="bar-text">
+            <b>${intText(item[3])}</b>
+            <span>${item[1]} <em>${item[2]}</em></span>
+          </div>
+        </div>
+      `).join("");
+    }
+    function renderShotWatermark() {
+      const shots = isTeam ? (data.team_shots || []) : (source["投篮点位"] || []);
+      const marks = shots.slice(0, 90).map(shot => {
+        const x = Math.max(0, Math.min(100, Number(shot.x) || 0));
+        const y = Math.max(0, Math.min(100, Number(shot.y) || 0));
+        if (shot.made) {
+          return `<circle class="watermark-made" cx="${x}" cy="${y}" r="2.05"></circle>`;
+        }
+        return `<g class="watermark-miss"><line x1="${x - 2.6}" y1="${y - 2.6}" x2="${x + 2.6}" y2="${y + 2.6}"></line><line x1="${x + 2.6}" y1="${y - 2.6}" x2="${x - 2.6}" y2="${y + 2.6}"></line><circle class="watermark-miss-center" cx="${x}" cy="${y}" r=".70"></circle></g>`;
+      }).join("");
+      document.getElementById("shot-watermark-marks").innerHTML = marks;
+    }
+    function renderLeaders(rows) {
+      document.getElementById("leader-list").innerHTML = rows.map(row => `
+        <div class="leader-row">
+          <div class="leader-icon">${row.icon}</div>
+          <div class="leader-label">${row.label}</div>
+          <div class="leader-name">${row.name}</div>
+          <div class="leader-value">${row.value}</div>
+        </div>
+      `).join("");
+    }
+
+    const teamName = clean(source["球队名"], clean(data.cover_subtitle, ""));
+    const team = teamByName(teamName);
+    const opponent = opponentFor(teamName);
+    const teamScore = num(team, "得分") || num(source, "得分");
+    const opponentScore = num(opponent, "得分");
+    const won = teamScore > opponentScore;
+    const draw = teamScore === opponentScore;
+    const accent = clean(team.color, clean(source.player_team_color, clean(data.brand && data.brand.primary_color, "#ff5a1f")));
+
+    document.documentElement.style.setProperty("--accent", accent);
+    document.getElementById("brand-logo").innerHTML = brandLogo();
+    document.getElementById("cover-kicker").textContent = isTeam ? "TEAM HIGHLIGHTS" : "PLAYER HIGHLIGHTS";
+    const mainName = document.getElementById("main-name");
+    mainName.textContent = isTeam ? teamName : clean(source["球员名"], teamName);
+    fitSingleLine(mainName, 104, 52);
+    document.getElementById("team-score").textContent = intText(teamScore);
+    document.getElementById("opponent-score").textContent = intText(opponentScore);
+    document.getElementById("team-label").textContent = teamName;
+    document.getElementById("opponent-label").textContent = clean(opponent["球队名"], "对手球队");
+    document.getElementById("result-word").textContent = draw ? "DRAW" : (won ? "WIN" : "LOSS");
+    document.getElementById("match-type").textContent = regularMatchLabel();
+    document.getElementById("story-line").textContent = storyLine(team, opponent, won);
+    document.getElementById("match-date").textContent = clean(game.date, "");
+    document.getElementById("match-venue").textContent = clean(game.venue, "Unknown Court");
+
+    const background = clean(data.cover_background_uri, "");
+    if (background) {
+      document.getElementById("cover-bg").style.backgroundImage = `url("${background}")`;
+    }
+
+    if (isTeam) {
+      const players = teamPlayers(teamName);
+      document.getElementById("rating-title").textContent = "JETT TEAM RATING";
+      document.getElementById("rating-number").textContent = oneDecimal(teamScore);
+      document.getElementById("rating-note").textContent = "球队综合评分";
+      document.getElementById("performers-title").textContent = "本场最佳球员";
+      document.getElementById("performers-subtitle").textContent = "TOP PERFORMERS";
+      renderLeaders(teamLeaderRows(players));
+      renderDataBar(team);
+    } else {
+      document.getElementById("rating-title").textContent = "JETT PLAYER RATING";
+      document.getElementById("rating-number").textContent = playerRating(source);
+      document.getElementById("rating-note").textContent = "球员综合评分";
+      document.getElementById("performers-title").textContent = "个人关键数据";
+      document.getElementById("performers-subtitle").textContent = "PLAYER SNAPSHOT";
+      renderLeaders(playerStatRows(source));
+      renderDataBar(source);
+    }
+    renderShotWatermark();
+  </script>
+</body>
+</html>

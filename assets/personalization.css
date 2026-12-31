@@ -1,0 +1,80 @@
+#jettSettingsDialog .jett-personalization{border-top:1px solid var(--s-line);margin-top:24px;padding-top:18px}
+#jettSettingsDialog .jett-palette-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#jettSettingsDialog .jett-style-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#jettSettingsDialog :is(.jett-palette-presets,.jett-style-gallery) button{
+  display:flex;flex-direction:column;gap:8px;padding:5px 5px 8px;align-items:center;justify-content:flex-start;
+  font-size:.94em;text-align:center;border-radius:10px;border-color:var(--s-line)!important;
+}
+#jettSettingsDialog :is(.jett-palette-presets,.jett-style-gallery) button:hover{border-color:var(--s-border)!important}
+#jettSettingsDialog :is(.jett-palette-presets,.jett-style-gallery) button[aria-pressed=true]{
+  border-color:var(--s-link)!important;background:var(--s-active)!important;
+  color:var(--s-link)!important;box-shadow:inset 0 0 0 .5px var(--s-link);
+}
+#jettSettingsDialog .jett-palette-presets svg{width:100%;height:auto;border:1px solid #14253a12;border-radius:6px}
+#jettSettingsDialog .jett-palette-presets text{font:600 9px system-ui,sans-serif;letter-spacing:0}
+#jettSettingsDialog .jett-palette-presets span{display:flex;align-items:center;gap:7px}
+#jettSettingsDialog .jett-palette-presets i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--swatch)}
+#jettSettingsDialog .jett-color-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;align-items:end}
+#jettSettingsDialog .jett-color-inputs label{margin:0;cursor:pointer}
+#jettSettingsDialog .jett-color-inputs span{
+  display:flex;gap:10px;align-items:center;min-height:40px;margin-top:7px;padding:7px 10px;
+  border-radius:8px;border:1px solid var(--s-border);
+}
+#jettSettingsDialog .jett-color-inputs span:hover{border-color:var(--s-muted)}
+#jettSettingsDialog input[type=color]{
+  flex:none;width:23px;height:23px;min-height:0;padding:0;cursor:pointer;border:none;border-radius:5px;
+}
+#jettSettingsDialog input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#jettSettingsDialog input[type=color]::-webkit-color-swatch{border:1px solid #6b798444;border-radius:5px}
+#jettSettingsDialog .jett-color-inputs output{font:500 .94em ui-monospace,Menlo,monospace;letter-spacing:.02em;overflow-wrap:normal}
+#jettSettingsDialog .style-mini{
+  width:100%;padding:9px 4px;border-radius:6px;color:var(--mini-ink);background:var(--mini-page);
+  font:700 17px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+#jettSettingsDialog .style-mini b{color:var(--mini-accent)}
+#jettSettingsDialog .mini-chart{display:flex;align-items:end;gap:4px;height:20px;margin:4px auto 0;max-width:72%}
+#jettSettingsDialog .mini-chart i{flex:1;background:var(--mini-accent);height:54%;border-radius:1px}
+#jettSettingsDialog .mini-chart i:nth-child(even){background:var(--mini-second);height:82%}
+#jettSettingsDialog .mini-chart i:nth-child(3){height:36%}
+#jettSettingsDialog .mini-chart i:nth-child(4){height:100%}
+#jettSettingsDialog .style-mini-arena{background:repeating-linear-gradient(120deg,#fff 0 5px,#f4f4f4 5px 9px);font-style:italic;box-shadow:inset 0 0 0 2px #222;border-radius:0}
+#jettSettingsDialog .style-mini-candy{background:repeating-linear-gradient(90deg,#fbf5ff66 0 6px,transparent 6px 12px),var(--mini-page);border-radius:12px}
+#jettSettingsDialog .style-mini-neon{background:linear-gradient(#40fff012 1px,transparent 1px),linear-gradient(90deg,#40fff012 1px,transparent 1px),var(--mini-page);background-size:9px 9px}
+#jettSettingsDialog #settingsCharts{padding-block:22px}
+#jettSettingsDialog .jett-style-overrides{row-gap:14px}
+#jettSettingsDialog .jett-city-settings{
+  display:grid;grid-template-columns:1fr 1.6fr;column-gap:20px;align-items:end;
+  margin:14px 0;padding:14px 0;border-block:1px solid var(--s-line);
+}
+#jettSettingsDialog .jett-city-preview{
+  display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;justify-items:center;
+  width:100%;padding:6px 12px;height:84px;background:#f7f9fb;color:#526177;border-radius:8px;border:1px solid #dde3ea;
+}
+#jettSettingsDialog .jett-city-preview-brand{width:36px}
+#jettSettingsDialog #jettCityPreview{width:100%;min-width:0;height:70px;object-fit:contain}
+#jettSettingsDialog #jettCityEmpty{text-align:center;font-size:.92em}
+#jettSettingsDialog #jettCityDetail{grid-column:1/-1;margin:8px 0 0}
+#jettSettingsDialog #jettCityDetail:empty{display:none}
+@media(max-width:810px){
+  #jettSettingsDialog :is(.jett-style-gallery,.jett-palette-presets,.jett-color-inputs){gap:8px}
+  #jettSettingsDialog .style-mini{font-size:14px}
+  #jettSettingsDialog .jett-color-inputs span{gap:7px;padding:7px}
+}
+@media(max-width:500px){
+  #jettSettingsDialog .jett-palette-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #jettSettingsDialog .jett-style-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #jettSettingsDialog .jett-color-inputs{grid-template-columns:1fr}
+  #jettSettingsDialog .jett-color-inputs label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #jettSettingsDialog .jett-color-inputs span{margin-top:0;width:48%}
+  #jettSettingsDialog .jett-city-settings{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+/* Page colors preserve the video and the recording selection layer. */
+html[data-jett-palette]:not([data-jett-palette=default]) body{background:var(--jett-color-background)!important;color:var(--jett-color-text)!important}
+html[data-jett-palette]:not([data-jett-palette=default]) :is(.desktop-panel,.form-card,.type-tabs,.type-panel,.match-card,#jettSettingsDialog,.jett-roster-team,.jett-roster-card){background:var(--jett-color-surface)!important;color:var(--jett-color-surface-text)!important;border-color:var(--jett-color-line)!important}
+html[data-jett-palette]:not([data-jett-palette=default]) :is(h1,h2,h3,h4,label):not(:where(#jaDialog *,#jacDialog *)){color:inherit!important}
+html[data-jett-palette]:not([data-jett-palette=default]) :is(input,select,textarea,td,th,button):not(.centered-button):not([data-chart-style]):not(:where(#jettPreview *,.jett-record-controls *,#jaDialog *,#jacDialog *)){background:var(--jett-color-surface)!important;color:var(--jett-color-surface-text)!important;border-color:var(--jett-color-line)!important}
+html[data-jett-palette]:not([data-jett-palette=default]) :is(button.primary,.type-button.active):not(:where(#jettPreview *,.jett-record-controls *,#jaDialog *,#jacDialog *)){background:var(--jett-color-accent)!important;color:var(--jett-color-accent-text)!important;border-color:var(--jett-color-accent)!important}
+html[data-jett-palette]:not([data-jett-palette=default]) #jettSettingsDialog .settings-actions{background:var(--jett-color-surface)!important}
+html[data-jett-palette]:not([data-jett-palette=default]){--bg:var(--jett-color-background);--panel:var(--jett-color-surface);--text:var(--jett-color-surface-text);--ink:var(--jett-color-surface-text);--accent:var(--jett-color-accent);--accent-strong:var(--jett-color-accent);--line:var(--jett-color-line)}
+html[data-jett-palette]:not([data-jett-palette=default]) :is(.panel,.modal,.team-section,.jett-roster-heading){background:var(--jett-color-surface)!important;color:var(--jett-color-surface-text)!important;border-color:var(--jett-color-line)!important}
+dialog:not([open]) *::before,dialog:not([open]) *::after{content:none!important}

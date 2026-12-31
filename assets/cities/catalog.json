@@ -1,0 +1,106 @@
+{
+  "basis": "2025年中国内地城市GDP总量",
+  "cities": [
+    {
+      "id": "shanghai",
+      "name": "上海",
+      "landmarks": [
+        "东方明珠",
+        "金茂大厦",
+        "上海中心",
+        "环球金融中心"
+      ],
+      "asset": "shanghai.svg"
+    },
+    {
+      "id": "beijing",
+      "name": "北京",
+      "landmarks": [
+        "天坛祈年殿",
+        "中国尊",
+        "央视总部大楼"
+      ],
+      "asset": "beijing.svg"
+    },
+    {
+      "id": "shenzhen",
+      "name": "深圳",
+      "landmarks": [
+        "平安金融中心",
+        "京基100",
+        "华润春笋"
+      ],
+      "asset": "shenzhen.svg"
+    },
+    {
+      "id": "chongqing",
+      "name": "重庆",
+      "landmarks": [
+        "洪崖洞",
+        "来福士",
+        "千厮门大桥"
+      ],
+      "asset": "chongqing.svg"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "landmarks": [
+        "广州塔",
+        "广州国际金融中心",
+        "广州周大福金融中心"
+      ],
+      "asset": "guangzhou.svg"
+    },
+    {
+      "id": "suzhou",
+      "name": "苏州",
+      "landmarks": [
+        "东方之门",
+        "虎丘塔",
+        "苏州国际金融中心"
+      ],
+      "asset": "suzhou.svg"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "landmarks": [
+        "安顺廊桥",
+        "交子之环",
+        "天府双塔"
+      ],
+      "asset": "chengdu.svg"
+    },
+    {
+      "id": "hangzhou",
+      "name": "杭州",
+      "landmarks": [
+        "雷峰塔",
+        "拱宸桥",
+        "杭州之门"
+      ],
+      "asset": "hangzhou.svg"
+    },
+    {
+      "id": "wuhan",
+      "name": "武汉",
+      "landmarks": [
+        "黄鹤楼",
+        "龟山电视塔",
+        "武汉长江大桥"
+      ],
+      "asset": "wuhan.svg"
+    },
+    {
+      "id": "nanjing",
+      "name": "南京",
+      "landmarks": [
+        "紫峰大厦",
+        "阅江楼",
+        "南京长江大桥"
+      ],
+      "asset": "nanjing.svg"
+    }
+  ]
+}

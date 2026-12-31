@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JETT Box Score</title>
+  <style>
+
+    :root {
+      --page: #f7f7f5;
+      --paper: #ffffff;
+      --paper-soft: #fbfbf9;
+      --ink: #111111;
+      --muted: #777777;
+      --weak: #a8a8a8;
+      --line: #e8e8e8;
+      --line-strong: #d7d7d3;
+      --orange: #ff5a1f;
+      --orange-deep: #f36a21;
+      --orange-soft: #fff0e9;
+      --opponent: #a8a8a8;
+      --opponent-soft: #f1f1ef;
+      --home-color: #ff5a1f;
+      --home-dark: #e74712;
+      --home-soft: #fff0ea;
+      --home-border: #ffc2ae;
+      --away-color: #3466d8;
+      --away-dark: #234daf;
+      --away-soft: #eef3ff;
+      --away-border: #bfd0ff;
+      --winner-dark: var(--home-dark);
+      --winner-soft: var(--home-soft);
+      --winner-border: var(--home-border);
+      --shadow: 0 18px 42px rgba(17, 17, 17, .08);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --font-display: "Arial Narrow", "Impact", "Arial Black", sans-serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      --space-1: 6px;
+      --space-2: 10px;
+      --space-3: 14px;
+      --space-4: 20px;
+      --space-5: 28px;
+      --space-6: 38px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--page);
+      font-family: var(--font-ui);
+      letter-spacing: 0;
+    }
+
+    .page {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 90, 31, .06), transparent 24%),
+        radial-gradient(circle at 90% 16%, rgba(17, 17, 17, .035), transparent 28%),
+        var(--page);
+    }
+    .page:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .32;
+      background:
+        linear-gradient(110deg, transparent 0 55%, rgba(17,17,17,.035) 55.2% 55.4%, transparent 55.7%),
+        radial-gradient(circle at 18% 24%, transparent 0 124px, rgba(17,17,17,.055) 125px 127px, transparent 128px),
+        radial-gradient(circle at 86% 18%, transparent 0 148px, rgba(17,17,17,.05) 149px 151px, transparent 152px);
+      pointer-events: none;
+    }
+
+    .sheet {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: grid;
+      grid-template-rows: 92px 208px 144px minmax(0, 1fr) minmax(0, 1fr) 34px;
+      gap: 12px;
+      padding: 26px 28px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .sheet:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(90deg, rgba(255,90,31,.12) 0 5px, transparent 5px),
+        linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.38));
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body.run .sheet {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 26px 28px 24px;
+    }
+
+    .report-header {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 0 2px 12px;
+    }
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-width: 0;
+    }
+    .brand-logo-img {
+      display: block;
+      width: 116px;
+      height: 52px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .brand-logo-fallback {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 50px;
+      line-height: .82;
+      color: var(--ink);
+      font-style: italic;
+      transform: skew(-10deg);
+    }
+    .brand-sub {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+    .report-title { text-align: center; }
+    .report-title h1 {
+      margin: 0;
+      color: #141414;
+      font-family: var(--font-ui);
+      font-size: 46px;
+      line-height: .94;
+      font-style: normal;
+      font-weight: 950;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .report-title p {
+      margin: 7px 0 0;
+      color: #717171;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 5px;
+    }
+    .report-title p:before,
+    .report-title p:after {
+      content: "/";
+      margin: 0 10px;
+      font-weight: 950;
+      color: var(--orange);
+    }
+    .game-stamp {
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.55;
+    }
+    .game-stamp strong {
+      display: block;
+      color: var(--ink);
+      font-size: 16px;
+      font-style: italic;
+      letter-spacing: 4px;
+    }
+
+    .score-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 26% 48% 26%;
+      align-items: stretch;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .score-hero:before {
+      content: none;
+    }
+    .score-ambience {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: block;
+    }
+    .score-ambience.home {
+      left: 0;
+      color: var(--home-color);
+      background: color-mix(in srgb, var(--home-color) 4%, transparent);
+    }
+    .score-ambience.away {
+      right: 0;
+      color: var(--away-color);
+      background: color-mix(in srgb, var(--away-color) 4%, transparent);
+    }
+    .score-ambience span {
+      display: block;
+      position: absolute;
+      top: 50%;
+      font-family: var(--font-display);
+      font-size: clamp(118px, 10vw, 210px);
+      line-height: .76;
+      font-weight: 950;
+      font-style: italic;
+      letter-spacing: -0.06em;
+      opacity: .045;
+      white-space: pre-line;
+      transform: translateY(-50%) skew(-8deg);
+      user-select: none;
+    }
+    .score-ambience.home span {
+      left: -64%;
+    }
+    .score-ambience.away span {
+      right: -64%;
+      text-align: right;
+    }
+    .score-ambience:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 230px;
+      height: 230px;
+      border: 4px solid currentColor;
+      border-radius: 50%;
+      opacity: .035;
+      transform: translateY(-50%);
+    }
+    .score-ambience.home:after {
+      right: -76px;
+    }
+    .score-ambience.away:after {
+      left: -76px;
+    }
+    .team-card {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      padding: 24px 30px;
+      min-width: 0;
+    }
+    .team-card.winner { border-left: 7px solid var(--home-color); }
+    .team-card.loser { border-right: 7px solid var(--away-color); text-align: right; color: #343434; }
+    .team-name {
+      margin-top: 9px;
+      min-width: 0;
+      font-size: 40px;
+      font-weight: 950;
+      line-height: 1.04;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .team-card.winner .team-name { color: var(--home-dark); }
+    .team-card.loser .team-name { color: var(--away-dark); opacity: .96; }
+    .team-card.winner .team-name:before,
+    .team-card.loser .team-name:after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 32px;
+      border-radius: 99px;
+      vertical-align: -5px;
+    }
+    .team-card.winner .team-name:before {
+      margin-right: 12px;
+      background: var(--home-color);
+    }
+    .team-card.loser .team-name:after {
+      margin-left: 12px;
+      background: var(--away-color);
+    }
+    .win-pill {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 4px 9px 3px;
+      border: 1px solid var(--winner-border);
+      border-radius: 4px;
+      background: var(--winner-soft);
+      color: var(--winner-dark);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 1px;
+      vertical-align: 7px;
+    }
+    .score-center {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: 1fr 46px;
+      align-items: center;
+      justify-items: center;
+      padding: 10px 0 14px;
+    }
+    .score-cluster {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      width: fit-content;
+      max-width: 410px;
+      white-space: nowrap;
+      margin: 0 auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .score {
+      display: block;
+      flex: 0 0 auto;
+      font-family: var(--font-display);
+      font-size: clamp(104px, 7vw, 136px);
+      line-height: .82;
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      text-align: center;
+    }
+    .score-home {
+      color: var(--home-color);
+      transform: translateX(3px);
+    }
+    .score-away {
+      color: var(--away-color);
+      transform: translateX(-7px);
+    }
+    .vs {
+      display: block;
+      flex: 0 0 auto;
+      color: #222;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1;
+      transform: translateY(3px);
+    }
+    .quarter-scoreline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      width: 92%;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .quarter-cell {
+      display: grid;
+      gap: 2px;
+      place-items: center;
+      padding-top: 7px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 950;
+    }
+    .quarter-label {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    .quarter-pair {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      color: var(--ink);
+      font: inherit;
+    }
+    .quarter-cell.final {
+      font-style: italic;
+    }
+    .quarter-home { color: var(--home-color); }
+    .quarter-away { color: var(--away-color); }
+    .quarter-sep { color: var(--ink); }
+
+    .info-board {
+      display: grid;
+      grid-template-columns: .94fr 1.05fr 1fr;
+      gap: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.78);
+      padding: 22px 28px;
+      min-height: 0;
+    }
+    .module-title {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: 3px;
+      font-style: italic;
+    }
+    .module-title small {
+      margin-left: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-style: normal;
+      letter-spacing: 0;
+    }
+    .game-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 22px;
+      align-content: center;
+      border-right: 1px solid var(--line);
+      padding-right: 24px;
+    }
+    .meta-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .meta-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+    .meta-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+    .meta-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .meta-value {
+      margin-top: 3px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .team-comparison {
+      border-right: 1px solid var(--line);
+      padding-right: 28px;
+    }
+    .compare-list {
+      display: grid;
+      gap: 8px;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 86px minmax(0, 1fr) 48px;
+      gap: 10px;
+      align-items: center;
+    }
+    .compare-value {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1;
+      font-style: italic;
+      color: var(--value-color, #8b8b8b);
+    }
+    .compare-value.left { text-align: right; }
+    .compare-label {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 950;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .compare-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: #e7e7e4;
+      overflow: hidden;
+    }
+    .compare-bar.left { transform: scaleX(-1); }
+    .compare-bar i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: inherit;
+      background: var(--c, #b7b7b7);
+    }
+    .game-summary {
+      display: grid;
+      align-content: center;
+    }
+    .summary-copy {
+      color: #191919;
+      font-size: 21px;
+      line-height: 1.62;
+      font-weight: 760;
+    }
+    .summary-copy strong { color: var(--orange); font-weight: 950; }
+
+    .box-score {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 42px minmax(0, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .box-score.winner { background: linear-gradient(90deg, var(--home-soft), #fff 42%); }
+    .box-score.loser { background: linear-gradient(90deg, var(--away-soft), #fff 42%); }
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250,250,248,.88);
+    }
+    .box-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      color: var(--ink);
+      font-size: 25px;
+      font-weight: 950;
+      font-style: italic;
+    }
+    .box-title:before {
+      content: "";
+      width: 6px;
+      height: 26px;
+      border-radius: 99px;
+      background: var(--team-color);
+      flex: 0 0 auto;
+    }
+    .box-title b {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .box-title .win-pill {
+      margin-left: 0;
+      vertical-align: 0;
+      font-style: normal;
+    }
+    .box-meta {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 2px;
+    }
+    .table-wrap { min-height: 0; overflow: hidden; }
+    table {
+      width: 100%;
+      height: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      border-bottom: 1px solid #ececea;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    td.pct-cell {
+      overflow: visible;
+      text-overflow: clip;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+    }
+    thead th {
+      height: 31px;
+      color: #4c4c4c;
+      background: #fafaf8;
+      font-size: 10px;
+      font-weight: 950;
+      line-height: 1.05;
+    }
+    tbody td {
+      height: 26px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 760;
+    }
+    tbody tr:nth-child(even) td { background: #fbfbfa; }
+    tbody tr.mvp-row td { background: var(--orange-soft); }
+    tbody tr.total td {
+      height: 28px;
+      background: #f3f3f1;
+      font-weight: 950;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 0;
+    }
+    th.player, td.player {
+      text-align: left;
+      padding-left: 12px;
+    }
+    td.player { font-weight: 900; }
+    .rank-col { width: 34px; }
+    .player-col { width: 170px; }
+    .min-col { width: 64px; }
+    .stat-col { width: 58px; }
+    .wide-col { width: 78px; }
+    .pct-col { width: 72px; }
+    .eff-col { width: 62px; }
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .number-badge {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      color: #fff;
+      background: #1a1a1a;
+      font-size: 11px;
+      font-weight: 950;
+      flex: 0 0 auto;
+    }
+    .player-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: visible;
+      white-space: nowrap;
+    }
+    .player-name-text {
+      display: block;
+      width: 100%;
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+      line-height: 1;
+    }
+    .mvp-word {
+      display: block;
+      margin-bottom: -1px;
+      color: var(--orange);
+      font-size: 10px;
+      font-family: var(--font-display);
+      font-style: italic;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .hi {
+      color: var(--team-color, var(--orange));
+      font-weight: 950;
+    }
+    .hi-bg {
+      background: color-mix(in srgb, var(--team-color, var(--orange)) 10%, #fff) !important;
+      color: var(--team-color, var(--orange));
+      font-weight: 950;
+    }
+    .muted-stat { color: #7b7b7b; }
+
+    .report-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 760;
+    }
+    .report-footer strong {
+      color: var(--orange);
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-style: italic;
+      margin-right: 14px;
+    }
+    .report-footer .right {
+      text-align: right;
+      color: var(--orange);
+      font-weight: 900;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    body.density-compact .sheet {
+      grid-template-rows: 66px 140px 150px minmax(0, 1fr) minmax(0, 1fr) 26px;
+      gap: 7px;
+      padding: 18px 22px 14px;
+    }
+    body.density-compact .report-header { padding-bottom: 10px; }
+    body.density-compact .report-title h1 { font-size: 42px; }
+    body.density-compact .report-title p { margin-top: 6px; font-size: 11px; letter-spacing: 5px; }
+    body.density-compact .brand-logo-img { width: 108px; height: 52px; }
+    body.density-compact .brand-logo-fallback { font-size: 40px; }
+    body.density-compact .brand-sub { margin-top: 5px; font-size: 11px; }
+    body.density-compact .game-stamp strong { font-size: 15px; }
+    body.density-compact .team-card { padding: 16px 26px; }
+    body.density-compact .score { font-size: 104px; }
+    body.density-compact .score-center { grid-template-rows: 1fr 34px; padding-bottom: 9px; }
+    body.density-compact .quarter-cell { padding-top: 5px; font-size: 13px; }
+    body.density-compact .team-name { font-size: 32px; }
+    body.density-compact .info-board { padding: 12px 22px; gap: 22px; }
+    body.density-compact .game-meta { gap: 12px 18px; padding-right: 20px; }
+    body.density-compact .meta-value { font-size: 14px; }
+    body.density-compact .module-title { margin-bottom: 8px; font-size: 12px; }
+    body.density-compact .compare-list { gap: 4px; }
+    body.density-compact .compare-row { gap: 7px; }
+    body.density-compact .compare-bar { height: 6px; }
+    body.density-compact .summary-copy { font-size: 18px; line-height: 1.42; }
+    body.density-compact tbody td { height: 20px; font-size: 11px; }
+    body.density-compact thead th { height: 23px; font-size: 8px; }
+    body.density-compact .box-head { height: 36px; }
+    body.density-compact .box-title { font-size: 22px; }
+    body.density-compact .number-badge { width: 21px; height: 21px; font-size: 10px; }
+    body.density-compact tbody tr.total td { height: 22px; }
+
+    body.social .page {
+      padding: 24px;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 90, 31, .085), transparent 28%),
+        var(--page);
+    }
+    body.social .sheet {
+      grid-template-rows: 94px 300px minmax(0, 1fr) 220px 96px;
+      gap: 18px;
+      padding: 28px;
+      border-radius: 28px;
+    }
+    body.social .report-header {
+      grid-template-columns: 190px 1fr 200px;
+      padding-bottom: 18px;
+    }
+    body.social .brand-logo-img { width: 118px; height: 58px; }
+    body.social .brand-logo-fallback { font-size: 48px; }
+    body.social .brand-sub { font-size: 11px; letter-spacing: 3px; }
+    body.social .report-title h1 { font-size: 50px; }
+    body.social .report-title p { font-size: 11px; letter-spacing: 4px; }
+    body.social .game-stamp strong { font-size: 14px; letter-spacing: 3px; }
+    body.social .game-stamp { font-size: 12px; letter-spacing: 2px; }
+    body.social .score-hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: 78px 130px 78px;
+      padding: 0;
+    }
+    body.social .team-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+    }
+    body.social .team-card.loser {
+      text-align: left;
+      border-right: 0;
+      border-left: 7px solid var(--away-color);
+    }
+    body.social .team-name { margin-top: 0; font-size: 32px; }
+    body.social .score-center { grid-template-rows: 1fr 42px; padding: 6px 0 12px; }
+    body.social .score-cluster { gap: 16px; }
+    body.social .score { font-size: 112px; }
+    body.social .quarter-scoreline { width: 90%; }
+    body.social .info-board {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 24px;
+      align-content: start;
+    }
+    body.social .game-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 18px;
+    }
+    body.social .team-comparison {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 18px;
+    }
+    body.social .compare-row {
+      grid-template-columns: 54px minmax(0, 1fr) 92px minmax(0, 1fr) 54px;
+      gap: 10px;
+    }
+    body.social .compare-bar { height: 9px; }
+    body.social .compare-value { font-size: 22px; }
+    body.social .compare-label { font-size: 13px; }
+    body.social .summary-copy { font-size: 26px; line-height: 1.58; }
+    body.social .desktop-only { display: none !important; }
+    body.social .social-only { display: block !important; }
+    body:not(.social) .social-only { display: none !important; }
+    body.social .social-leaders.social-only { display: grid !important; }
+    .desktop-only {
+      min-height: 0;
+      height: 100%;
+    }
+    .desktop-only .box-score {
+      height: 100%;
+    }
+    .social-leaders {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .leader-card {
+      min-height: 96px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .leader-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .leader-name {
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 25px;
+      font-weight: 950;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .leader-value {
+      margin-top: 6px;
+      color: var(--orange);
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-style: italic;
+      line-height: 1;
+    }
+    body.social .report-footer {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      text-align: center;
+      padding-top: 16px;
+      font-size: 15px;
+    }
+    body.social .report-footer .right { text-align: center; }
+
+    .run-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 14px;
+      min-height: 150px;
+    }
+    .run-summary-card,
+    .run-team-grid {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.9);
+      overflow: hidden;
+    }
+    .run-summary-card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .run-kicker {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .run-title {
+      margin-top: 8px;
+      color: #151515;
+      font-size: 42px;
+      line-height: 1.05;
+      font-weight: 950;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .run-meta {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+    .run-team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    .run-team-card {
+      padding: 18px 18px 16px;
+      border-right: 1px solid var(--line);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--team-color) 8%, #fff), #fff 72%);
+      min-width: 0;
+    }
+    .run-team-card:last-child { border-right: 0; }
+    .run-team-name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #151515;
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 950;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .run-team-name:before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--team-color);
+      flex: 0 0 auto;
+    }
+    .run-team-score {
+      margin-top: 12px;
+      color: var(--team-color);
+      font-family: var(--font-display);
+      font-size: 58px;
+      line-height: .9;
+      font-weight: 950;
+    }
+    .run-team-stats {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .run-team-stats b {
+      display: block;
+      color: #151515;
+      font-size: 17px;
+      line-height: 1.15;
+    }
+    .run-tables {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    body.run .box-score {
+      min-height: 0;
+      height: auto;
+    }
+    body.run .box-score.winner,
+    body.run .box-score.loser {
+      background: var(--paper);
+    }
+    body.run .table-wrap { overflow: hidden; }
+    body.run table { font-size: 11px; }
+    body.run thead th {
+      height: 34px;
+      font-size: 9px;
+    }
+    body.run tbody td {
+      height: 34px;
+      padding: 5px 6px;
+      font-size: 11px;
+    }
+    body.run .number-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 10px;
+    }
+  </style>
+<style>.jett-role{display:inline-block;flex:none;font:650 11px/1.3 -apple-system,"PingFang SC",sans-serif;border:1px solid currentColor;border-radius:3px;padding:2px 4px;margin-right:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}.player-row .jett-role{font-size:14px}</style></head>
+<body>
+  <main class="page">
+    <section class="sheet" id="report-root"></section>
+  </main>
+
+  <script id="page-data" type="application/json">__DATA_JSON__</script>
+  <script>
+    const data = JSON.parse(document.getElementById("page-data").textContent);
+    const variant = data.report_variant || "full";
+    const isRunMode = data.match_mode === "run" || variant === "run";
+    if (variant === "social") document.body.classList.add("social");
+    if (isRunMode) document.body.classList.add("run");
+
+    const teams = data.teams || [];
+    const players = data.players || [];
+    const game = data.game_info || {};
+    const brand = data.brand || {};
+    const reportRoot = document.getElementById("report-root");
+
+    const TEAM_STATS = [
+      ["得分", "PTS", "得分"],
+      ["篮板", "REB", "篮板"],
+      ["助攻", "AST", "助攻"],
+      ["抢断", "STL", "抢断"],
+      ["失误", "TOV", "失误"],
+    ];
+    const TABLE_COLUMNS = [
+      ["#", "#", "", "rank"],
+      ["PLAYER", "PLAYER", "球员", "player"],
+      ["MIN", "MIN", "时间", "min"],
+      ["PTS", "PTS", "得分", "stat"],
+      ["REB", "REB", "篮板", "stat"],
+      ["AST", "AST", "助攻", "stat"],
+      ["STL", "STL", "抢断", "stat"],
+      ["BLK", "BLK", "盖帽", "stat"],
+      ["TOV", "TOV", "失误", "stat"],
+      ["FGM-A", "FGM-A", "投篮", "wide"],
+      ["FG%", "FG%", "命中", "pct"],
+      ["3PM-A", "3PM-A", "三分", "wide"],
+      ["3P%", "3P%", "命中", "pct"],
+      ["FTM-A", "FTM-A", "罚球", "wide"],
+      ["FT%", "FT%", "命中", "pct"],
+      ["OREB", "OREB", "前板", "stat"],
+      ["DREB", "DREB", "后板", "stat"],
+      ["PF", "PF", "犯规", "stat"],
+      ["+/-", "+/-", "正负", "stat"],
+      ["EFF", "EFF", "效率", "eff"],
+    ];
+
+    const teamA = teams[0] || {};
+    const teamB = teams[1] || {};
+    const winnerTeam = score(teamA) >= score(teamB) ? teamA : teamB;
+    const loserTeam = score(teamA) >= score(teamB) ? teamB : teamA;
+    const winnerPlayers = teamPlayers(winnerTeam);
+    const loserPlayers = teamPlayers(loserTeam);
+    const maxTeamPlayerCount = isRunMode
+      ? Math.max(0, ...teams.map(team => teamPlayers(team).length))
+      : Math.max(winnerPlayers.length, loserPlayers.length);
+    if (maxTeamPlayerCount >= 8 && variant !== "social") document.body.classList.add("density-compact");
+
+    function num(value) { return Number(value) || 0; }
+    function score(team) { return num(team["得分"]); }
+    function text(value, fallback = "-") {
+      const next = value === undefined || value === null ? "" : String(value);
+      return next.trim() ? next : fallback;
+    }
+    function cssColor(value, fallback) {
+      const next = text(value, "");
+      return /^#[0-9a-f]{6}$/i.test(next) ? next : fallback;
+    }
+    function teamTokens(row, fallback) {
+      return {
+        color: cssColor(row.color, fallback.color),
+        darkColor: cssColor(row.darkColor, fallback.darkColor),
+        softColor: cssColor(row.softColor, fallback.softColor),
+        borderColor: cssColor(row.borderColor, fallback.borderColor),
+      };
+    }
+    function applyTeamTheme() {
+      const home = {
+        color: "#FF5A1F",
+        darkColor: "#E74712",
+        softColor: "#FFF0EA",
+        borderColor: "#FFC2AE",
+      };
+      const away = {
+        color: "#3466D8",
+        darkColor: "#234DAF",
+        softColor: "#EEF3FF",
+        borderColor: "#BFD0FF",
+      };
+      [
+        ["--home-color", home.color],
+        ["--home-dark", home.darkColor],
+        ["--home-soft", home.softColor],
+        ["--home-border", home.borderColor],
+        ["--away-color", away.color],
+        ["--away-dark", away.darkColor],
+        ["--away-soft", away.softColor],
+        ["--away-border", away.borderColor],
+        ["--winner-dark", home.darkColor],
+        ["--winner-soft", home.softColor],
+        ["--winner-border", home.borderColor],
+      ].forEach(([key, value]) => reportRoot.style.setProperty(key, value));
+      return { home, away };
+    }
+    function intText(value) { return String(Math.round(num(value))); }
+    function pct(value) { return `${(num(value) * 100).toFixed(1)}%`; }
+    function rateText(row, rateKey, attemptKey) {
+      if (num(row[attemptKey]) <= 0) return "/";
+      return text(row[`${rateKey}文本`], "") || pct(row[rateKey]);
+    }
+    function madeAttempt(row, made, attempts) { return `${intText(row[made])}/${intText(row[attempts])}`; }
+    function isWinner(team) { return !isRunMode && team && winnerTeam && team["球队名"] === winnerTeam["球队名"]; }
+    function matchName() { return text(data.match_name || game.match_name, "-"); }
+    function BrandLogo() {
+      const logo = text(brand.logo_uri, "");
+      if (logo) {
+        return `<img class="brand-logo-img" src="${logo}" alt="JETT" />`;
+      }
+      return '';
+    }
+    function jerseyText(player) {
+      const number = text(player["号码"] || player["Number"] || player["No"], "");
+      if (number) return number;
+      return Array.from(text(player["球员名"], ""))[0] || "-";
+    }
+    function teamPlayers(team) {
+      const teamName = team && team["球队名"];
+      return players
+        .filter(player => player["球队名"] === teamName)
+        .sort((a, b) =>
+          playerMvpScore(b) - playerMvpScore(a) ||
+          playerEff(b) - playerEff(a) ||
+          num(b["得分"]) - num(a["得分"]) ||
+          num(b["篮板"]) - num(a["篮板"]) ||
+          String(a["球员名"]).localeCompare(String(b["球员名"]))
+        );
+    }
+    function teamMax(team, metric) {
+      const rows = teamPlayers(team);
+      return Math.max(0, ...rows.map(row => num(row[metric])));
+    }
+    function gameMax(metric) { return Math.max(0, ...players.map(row => num(row[metric]))); }
+    function plusText(row) {
+      const raw = row["正负值"] ?? row["+/-"] ?? "";
+      if (raw === "" || raw === null || raw === undefined) return "-";
+      const value = num(raw);
+      return value > 0 ? `+${value}` : String(value);
+    }
+    function statValue(row, ...keys) {
+      for (const key of keys) {
+        if (row && row[key] !== undefined && row[key] !== null && row[key] !== "") return row[key];
+      }
+      return 0;
+    }
+    function playerEff(row) { return num(statValue(row, "效率值", "EFF", "综合评分")); }
+    function playerMvpScore(row) { return num(statValue(row, "MVP Score", "综合评分")); }
+    function isMvpPlayer(row) {
+      return String(row && row["本场标签"] || "").split("、").includes("MVP");
+    }
+    function bestPlayer() {
+      return [...players].sort((a, b) =>
+        playerMvpScore(b) - playerMvpScore(a) ||
+        num(b["得分"]) - num(a["得分"])
+      )[0] || {};
+    }
+    function leadersBy(metric, suffix) {
+      const max = gameMax(metric);
+      const rows = players.filter(row => max > 0 && num(row[metric]) === max);
+      return {
+        label: metric,
+        names: rows.map(row => row["球员名"]).join(" / ") || "-",
+        value: max > 0 ? `${intText(max)} ${suffix}` : "-",
+      };
+    }
+    function reportSummary(kind,values) {
+      const resources=data.report_localization||{};
+      const separator=/^(zh|ja)/.test(data.language||'zh')?'、':', ';
+      const list=items=>items.map(value=>resources.labels?.[value]||value).join(separator);
+      const mapped=Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?list(value):value]));
+      const pattern=resources.formats?.[kind];
+      return pattern?pattern.replace(/\{(\w+)\}/g,(_,key)=>mapped[key]??''):null;
+    }
+    function summaryText() {
+      const winner = text(winnerTeam["球队名"], "胜方");
+      const loser = text(loserTeam["球队名"], "对手");
+      const scoreText = `${score(winnerTeam)}-${score(loserTeam)}`;
+      const strengths = [];
+      const improvements = [];
+      if (num(winnerTeam["投篮命中率"]) > num(loserTeam["投篮命中率"]) + 0.03) strengths.push("终结效率更好");
+      if (num(winnerTeam["篮板"]) > num(loserTeam["篮板"])) strengths.push("篮板保护更稳");
+      if (num(winnerTeam["前板"]) > num(loserTeam["前板"])) strengths.push("前场篮板冲抢更积极");
+      if (num(winnerTeam["助攻"]) > num(loserTeam["助攻"])) strengths.push("转移球更流畅");
+      if (num(winnerTeam["失误"]) < num(loserTeam["失误"])) strengths.push("失误控制更成熟");
+      if (!strengths.length) strengths.push("关键回合执行更坚决");
+      if (num(loserTeam["投篮命中率"]) < num(winnerTeam["投篮命中率"])) improvements.push("提升出手选择和终结效率");
+      if (num(loserTeam["篮板"]) < num(winnerTeam["篮板"])) improvements.push("加强卡位与保护篮板");
+      if (num(loserTeam["前板"]) < num(winnerTeam["前板"])) improvements.push("提高二次进攻争抢强度");
+      if (num(loserTeam["失误"]) > num(winnerTeam["失误"])) improvements.push("减少无谓失误");
+      if (num(loserTeam["助攻"]) < num(winnerTeam["助攻"])) improvements.push("增加传导球");
+      if (!improvements.length) improvements.push("提高关键回合稳定性");
+      const localized=reportSummary('match_win',{winner:`<strong>${winner}</strong>`,score:`<strong>${scoreText}</strong>`,loser,strengths:strengths.slice(0,2),needs:improvements.slice(0,2)});
+      if(localized)return localized;
+      return `<strong>${winner}</strong> 以 <strong>${scoreText}</strong> 取胜，主要优势在于${strengths.slice(0, 2).join("、")}。` +
+        `${loser} 后续可重点${improvements.slice(0, 2).join("、")}。`;
+    }
+    function icon(name) {
+      const icons = {
+        type: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.4 2.3 3.6 5.3 3.6 9s-1.2 6.7-3.6 9M12 3c-2.4 2.3-3.6 5.3-3.6 9s1.2 6.7 3.6 9M3 12h18"/></svg>',
+        date: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+        venue: '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 0 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+        clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+      };
+      return icons[name] || icons.type;
+    }
+
+    function ReportHeader() {
+      return `
+        <header class="report-header">
+          <div class="brand-lockup">
+            ${BrandLogo()}
+          </div>
+          <div class="report-title">
+            <h1>${isRunMode ? "球局数据报告" : "赛后统计"}</h1>
+            <p>${isRunMode ? "JETT RUN DATA REPORT" : "JETT POSTGAME DATA REPORT"}</p>
+          </div>
+          <div class="game-stamp">
+            <strong>${text(game.venue, "Unknown Court")}</strong>
+            <span>${text(game.date, "")}</span>
+          </div>
+        </header>
+      `;
+    }
+    function ScoreHero() {
+      return `
+        <section class="score-hero">
+          <div class="score-ambience home" aria-hidden="true"><span>ALL<br>GAS</span></div>
+          <div class="score-ambience away" aria-hidden="true"><span>NO<br>BRAKES</span></div>
+          ${TeamScoreCard(winnerTeam, "winner")}
+          <div class="score-center">
+            <div class="score-cluster">
+              <span class="score score-home">${score(winnerTeam)}</span>
+              <span class="vs">VS</span>
+              <span class="score score-away">${score(loserTeam)}</span>
+            </div>
+            ${QuarterScoreline()}
+          </div>
+          ${TeamScoreCard(loserTeam, "loser")}
+        </section>
+      `;
+    }
+    function TeamScoreCard(team, state) {
+      const win = state === "winner";
+      return `
+        <div class="team-card ${state}">
+          <div>
+            <div class="team-name">${text(team["球队名"], "TEAM")}${win ? '<span class="win-pill">WIN</span>' : ""}</div>
+          </div>
+        </div>
+      `;
+    }
+    function QuarterScoreline() {
+      const periods = quarterPeriods();
+      return `
+        <div class="quarter-scoreline">
+          ${periods.map(period => {
+            const a = quarterScore(winnerTeam, period);
+            const b = quarterScore(loserTeam, period);
+            return `
+              <div class="quarter-cell">
+                <span class="quarter-label">Q${period}</span>
+                <div class="quarter-pair"><b class="quarter-home">${a}</b><b class="quarter-sep">-</b><b class="quarter-away">${b}</b></div>
+              </div>
+            `;
+          }).join("")}
+          <div class="quarter-cell final">
+            <span class="quarter-label">FINAL</span>
+            <div class="quarter-pair"><b class="quarter-home">${score(winnerTeam)}</b><b class="quarter-sep">-</b><b class="quarter-away">${score(loserTeam)}</b></div>
+          </div>
+        </div>
+      `;
+    }
+    function quarterPeriods() {
+      const scores = data.quarter_scores || [];
+      const set = new Set(["1", "2", "3", "4"]);
+      scores.forEach(team => (team.periods || []).forEach(p => set.add(String(p.period))));
+      return Array.from(set).sort((a, b) => Number(a) - Number(b)).slice(0, 4);
+    }
+    function quarterScore(team, period) {
+      const row = (data.quarter_scores || []).find(item => item.team === team["球队名"]);
+      const found = row && (row.periods || []).find(p => String(p.period) === String(period));
+      return found ? found.score : 0;
+    }
+    function InfoBoard() {
+      return `
+        <section class="info-board">
+          ${GameMeta()}
+          ${TeamComparison()}
+          ${GameSummary()}
+        </section>
+      `;
+    }
+    function GameMeta() {
+      const items = [
+        ["type", "比赛名称", matchName()],
+        ["date", "比赛日期", text(game.date, "-")],
+        ["venue", "比赛地点", text(game.venue, "Unknown Court")],
+        ["clock", "比赛时长", text(game.duration, "—")],
+      ];
+      return `<div class="game-meta">${items.map(item => `
+        <div class="meta-item">
+          <div class="meta-icon">${icon(item[0])}</div>
+          <div><div class="meta-label">${item[1]}</div><div class="meta-value">${item[2]}</div></div>
+        </div>
+      `).join("")}</div>`;
+    }
+    function TeamComparison() {
+      return `
+        <div class="team-comparison">
+          <h2 class="module-title">TEAM STATS <small>球队对比</small></h2>
+          <div class="compare-list">
+            ${TEAM_STATS.map(([metric, code, cn]) => CompareRow(metric, code, cn)).join("")}
+          </div>
+        </div>
+      `;
+    }
+    function CompareRow(metric, code, cn) {
+      const a = num(winnerTeam[metric]);
+      const b = num(loserTeam[metric]);
+      const max = Math.max(a, b, 1);
+      const aWidth = a <= 0 ? 0 : Math.max(5, a / max * 100);
+      const bWidth = b <= 0 ? 0 : Math.max(5, b / max * 100);
+      const lowerBetter = metric === "失误";
+      const aLeads = lowerBetter ? a < b : a > b;
+      const bLeads = lowerBetter ? b < a : b > a;
+      const aColor = aLeads ? "var(--home-color)" : "#b7b7b7";
+      const bColor = bLeads ? "var(--away-color)" : "#b7b7b7";
+      return `
+        <div class="compare-row">
+          <div class="compare-value left" style="--value-color:${aLeads ? "var(--home-color)" : "#8b8b8b"}">${intText(a)}</div>
+          <div class="compare-bar left"><i style="--w:${aWidth}%;--c:${aColor}"></i></div>
+          <div class="compare-label">${code} ${cn}</div>
+          <div class="compare-bar"><i style="--w:${bWidth}%;--c:${bColor}"></i></div>
+          <div class="compare-value" style="--value-color:${bLeads ? "var(--away-color)" : "#8b8b8b"}">${intText(b)}</div>
+        </div>
+      `;
+    }
+    function GameSummary() {
+      return `
+        <div class="game-summary">
+          <h2 class="module-title">GAME SUMMARY <small>本场总结</small></h2>
+          <div class="summary-copy">${summaryText()}</div>
+        </div>
+      `;
+    }
+    function SocialLeaders() {
+      const items = [
+        ["得分王", leadersBy("得分", "PTS")],
+        ["篮板王", leadersBy("篮板", "REB")],
+        ["助攻王", leadersBy("助攻", "AST")],
+        ["效率王", leadersBy("效率值", "EFF")],
+      ];
+      return `<section class="social-leaders social-only">${items.map(([label, item]) => `
+        <div class="leader-card">
+          <div class="leader-label">${label}</div>
+          <div class="leader-name">${item.names}</div>
+          <div class="leader-value">${item.value}</div>
+        </div>
+      `).join("")}</section>`;
+    }
+    function RunBoard() {
+      return `
+        <section class="run-board">
+          <div class="run-summary-card">
+            <div class="run-kicker">MULTI TEAM RUN</div>
+            <div class="run-title">${matchName()}</div>
+            <div class="run-meta">${text(game.date, "-")} · ${text(game.venue, "Unknown Court")} · ${teams.length} 支队伍</div>
+          </div>
+          <div class="run-team-grid">
+            ${teams.map(team => `
+              <div class="run-team-card" style="--team-color:${cssColor(team.color, "#FF5A1F")}">
+                <div class="run-team-name">${text(team["球队名"], "TEAM")}</div>
+                <div class="run-team-score">${intText(team["得分"])}</div>
+                <div class="run-team-stats">
+                  <span><b>${intText(team["篮板"])}</b>REB</span>
+                  <span><b>${intText(team["助攻"])}</b>AST</span>
+                  <span><b>${rateText(team, "投篮命中率", "投篮出手")}</b>FG%</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+    function TeamBoxScore(team) {
+      const win = isWinner(team);
+      const rows = teamPlayers(team);
+      const teamColor = isRunMode ? cssColor(team.color, "var(--home-color)") : (win ? "var(--home-color)" : "var(--away-color)");
+      return `
+        <section class="box-score ${win ? "winner" : "loser"}" style="--team-color:${teamColor}">
+          <div class="box-head">
+            <div class="box-title"><b>${text(team["球队名"], "TEAM")}</b>${win ? '<span class="win-pill">WIN</span>' : ""}</div>
+            <div class="box-meta">PLAYER BOX SCORE</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              ${TableColgroup()}
+              <thead>${TableHead()}</thead>
+              <tbody>
+                ${rows.map((player, index) => PlayerRow(player, team, index + 1)).join("")}
+                ${TeamTotalRow(team)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+    function TableColgroup() {
+      return `
+        <col class="rank-col"><col class="player-col"><col class="min-col">
+        <col class="stat-col"><col class="stat-col"><col class="stat-col"><col class="stat-col"><col class="stat-col"><col class="stat-col">
+        <col class="wide-col"><col class="pct-col"><col class="wide-col"><col class="pct-col"><col class="wide-col"><col class="pct-col">
+        <col class="stat-col"><col class="stat-col"><col class="stat-col"><col class="stat-col"><col class="eff-col">
+      `;
+    }
+    function TableHead() {
+      return `<tr>${TABLE_COLUMNS.map(([, en, cn, type]) => `<th class="${type === "player" ? "player" : ""}">${en}<br>${cn}</th>`).join("")}</tr>`;
+    }
+    function PlayerRow(player, team, index) {
+      const mvp = isMvpPlayer(player);
+      return `<tr class="${mvp ? "mvp-row" : ""}">${PlayerStatCells(player, team, index, false)}</tr>`;
+    }
+    function TeamTotalRow(team) {
+      return `<tr class="total">${PlayerStatCells(team, team, "T", true)}</tr>`;
+    }
+    function PlayerStatCells(row, team, index, total) {
+      const maxPts = teamMax(team, "得分");
+      const maxReb = teamMax(team, "篮板");
+      const maxAst = teamMax(team, "助攻");
+      const maxEff = gameMax("效率值");
+      const hi = (metric) => !total && num(row[metric]) > 0 && num(row[metric]) === teamMax(team, metric);
+      const bestEff = !total && playerEff(row) > 0 && playerEff(row) === maxEff;
+      const name = total ? "TEAM TOTAL" : text(row["球员名"], "-");
+      return `
+        <td>${index}</td>
+        <td class="player">
+          <div class="player-cell">
+            ${total ? "" : `<span class="number-badge">${jerseyText(row)}</span>`}
+            ${!total && row.player_position ? `<span class="jett-role">${text(row.player_position, "")}</span>` : ""}<span class="${total ? "team-total-label" : "player-name"}">${!total && isMvpPlayer(row) ? '<span class="mvp-word">MVP</span>' : ""}<span class="player-name-text">${name}</span></span>
+          </div>
+        </td>
+        <td>${total ? "-" : text(row["上场时间"], "-")}</td>
+        <td class="${hi("得分") || (total && isWinner(team)) ? "hi" : ""}">${intText(row["得分"])}</td>
+        <td class="${hi("篮板") ? "hi" : ""}">${intText(row["篮板"])}</td>
+        <td class="${hi("助攻") ? "hi" : ""}">${intText(row["助攻"])}</td>
+        <td>${intText(row["抢断"])}</td>
+        <td>${intText(row["盖帽"])}</td>
+        <td>${intText(row["失误"])}</td>
+        <td>${madeAttempt(row, "投篮命中", "投篮出手")}</td>
+        <td class="pct-cell">${rateText(row, "投篮命中率", "投篮出手")}</td>
+        <td>${madeAttempt(row, "3分命中", "3分出手")}</td>
+        <td class="pct-cell">${rateText(row, "三分命中率", "3分出手")}</td>
+        <td>${madeAttempt(row, "罚球命中", "罚球出手")}</td>
+        <td class="pct-cell">${rateText(row, "罚球命中率", "罚球出手")}</td>
+        <td class="muted-stat">${text(row["前板"], "-")}</td>
+        <td class="muted-stat">${text(row["后板"], "-")}</td>
+        <td>${intText(row["犯规"])}</td>
+        <td>${total || isRunMode ? "-" : plusText(row)}</td>
+        <td class="${bestEff ? "hi-bg" : ""}">${total ? "-" : intText(playerEff(row))}</td>
+      `;
+    }
+    function ReportFooter() {
+      return `
+        <footer class="report-footer">
+          <div><strong>JETT</strong>汗水有迹，热爱有数，努力有证。</div>
+          <div class="right">公众号：JETT篮球</div>
+        </footer>
+      `;
+    }
+    function FullReport() {
+      if (isRunMode) return RunReport();
+      return [
+        ReportHeader(),
+        ScoreHero(),
+        InfoBoard(),
+        `<div class="desktop-only">${TeamBoxScore(winnerTeam)}</div>`,
+        `<div class="desktop-only">${TeamBoxScore(loserTeam)}</div>`,
+        ReportFooter(),
+      ].join("");
+    }
+    function RunReport() {
+      return [
+        ReportHeader(),
+        RunBoard(),
+        `<div class="run-tables">${teams.map(team => TeamBoxScore(team)).join("")}</div>`,
+        ReportFooter(),
+      ].join("");
+    }
+    function SocialReport() {
+      return [
+        ReportHeader(),
+        ScoreHero(),
+        InfoBoard(),
+        SocialLeaders(),
+        ReportFooter(),
+      ].join("");
+    }
+
+    applyTeamTheme();
+    reportRoot.innerHTML = variant === "social" ? SocialReport() : FullReport();
+
+    function fitPlayerNames(root = document) {
+      root.querySelectorAll(".player-name-text").forEach(element => {
+        const available = element.parentElement.clientWidth;
+        let size = parseFloat(getComputedStyle(element).fontSize) || 13;
+        element.style.fontSize = `${size}px`;
+        while (size > 8 && element.scrollWidth > available + 0.5) {
+          size -= 0.25;
+          element.style.fontSize = `${size}px`;
+        }
+      });
+    }
+    fitPlayerNames(reportRoot);
+  </script>
+</body>
+</html>

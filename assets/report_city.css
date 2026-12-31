@@ -1,0 +1,11 @@
+/* An optional overlay keeps every existing report box at its original coordinates. */
+#jettReportCity{position:fixed;display:none;z-index:20;pointer-events:none;line-height:0;overflow:visible;color:#516d85}
+#jettReportCity.on-paper::before{
+  content:"";position:absolute;z-index:-1;inset:-2px -4px 0;
+  background:var(--visual-paper,var(--paper,#f5f1e8));
+  border-radius:10px 10px 0 0;
+}
+/* Let outlines, facade details and shadows scale together, as in Settings. */
+#jettReportCity svg{display:block;width:100%;height:100%;color:inherit;overflow:visible;shape-rendering:geometricPrecision}
+/* Reinforce subpixel strokes on small player cards without thickening their outlines. */
+#jettReportCity.compact svg{filter:drop-shadow(0 0 0 currentColor)}

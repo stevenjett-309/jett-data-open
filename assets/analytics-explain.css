@@ -1,0 +1,26 @@
+#jaDialog #jaExplain{color:var(--ja-accent);font-weight:600}
+#jaDialog #jaEventsRow{flex-wrap:wrap}
+#jaDialog #jxDialog{margin:auto;width:min(810px,93vw);max-width:none;max-height:90vh;border:1px solid var(--ja-rule);border-radius:16px;padding:22px;background:var(--jh-paper);color:var(--jh-ink);font:inherit;text-align:left;box-shadow:0 16px 72px #09182a42;overscroll-behavior:contain}
+#jxDialog::backdrop{background:#0a152577;backdrop-filter:blur(3px)}
+#jxDialog [hidden]{display:none!important}
+#jxDialog :is(header,footer){display:flex;align-items:center;gap:10px;justify-content:space-between;background:transparent;position:static;padding:0;margin:0;border:0}
+#jxDialog header h3{margin:0;font-size:19px;color:inherit}
+#jxDialog footer{justify-content:end;margin-top:18px}
+#jxDialog .jx-layout{display:grid;grid-template-columns:1.08fr 1fr;gap:22px;margin:16px 0}
+#jxDialog section{min-width:0;margin:0;padding:0;border:0;box-shadow:none;background:none}
+#jxDialog section:first-child{padding:14px;border-radius:10px;background:var(--jh-side)}
+#jxDialog :is(p,#jxStatus){margin:7px 0;color:var(--ja-dim);font-size:13px;overflow-wrap:anywhere}
+#jxDialog #jxStatus.ja-error{color:var(--ja-warning)}
+#jaDialog #jxDialog label{white-space:normal;align-items:start;margin:10px 0;line-height:1.5;color:inherit}
+#jaDialog #jxDialog input[type=checkbox]{flex-shrink:0;margin-top:2px}
+#jaDialog #jxDialog :is(select,input[type=password]){width:100%;max-width:none;height:36px;padding:0 9px;border:1px solid var(--ja-rule);border-radius:8px;background:var(--jh-paper);font-size:14px}
+#jxDialog #jxModel{display:block;margin:12px 0 0}
+#jaDialog #jxDialog #jxForget{padding:0;height:24px;border:0;background:none;color:var(--ja-dim);font-size:12px}
+#jaDialog #jxDialog #jxPreview{display:block;width:100%;height:auto;max-height:220px;background:#0b1724;margin-top:12px;border-radius:8px}
+#jxDialog summary{color:var(--ja-accent);cursor:pointer;font-size:13px}
+#jxDialog pre{max-height:180px;overflow:auto;white-space:pre-wrap;font-size:12px}
+#jxDialog :is(#jxConsent,#jxNames){border-top:1px solid var(--ja-rule);margin-top:14px;padding-top:8px}
+#jxDialog #jxReport{margin-top:18px}
+#jxDialog #jxFindings>div{display:grid;grid-template-columns:100px 40px 1fr;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--ja-rule);overflow-wrap:anywhere}
+#jaDialog #jxDialog #jxFindings button{font-size:13px;background:var(--jh-soft);color:var(--ja-accent);border:0;height:30px;padding:0 6px}
+@media(max-width:680px){#jxDialog .jx-layout{grid-template-columns:1fr;gap:8px}#jaDialog #jxDialog{padding:16px}}
