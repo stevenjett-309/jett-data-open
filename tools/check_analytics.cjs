@@ -84,7 +84,7 @@ with app.JettHTTPServer(("127.0.0.1",0),app.JettHandler) as server:
 async function check(){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'jett-sync-'));
   const support=path.join(root,'support'), games=path.join(root,'games');
-  const server=spawn(python,['-B','-u','-c',fixture],{cwd:path.join(__dirname,'..'),
+  const server=spawn(python,['-X','utf8','-B','-u','-c',fixture],{cwd:path.join(__dirname,'..'),
     env:{...process.env,JETT_DATA_ROOT:games,JETT_SUPPORT_ROOT:support,PYTHONUTF8:'1',TEST_TACTICS:tactics?'1':'0'},
     stdio:['ignore','pipe','inherit']});
   let browser;

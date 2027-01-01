@@ -28,5 +28,9 @@ and build-manifest.json. The build and installer scripts are in native/windows/.
 - The Windows installer bundles the .NET desktop runtime, WebView2 Runtime
   installer, embedded Python, Node.js, Playwright Chromium headless shell and
   FFmpeg. See DEPENDENCIES.txt and the included third-party license files.
-- The optional NanoDet model from OpenCV Zoo ships with its own Apache 2.0
-  license when installed. No API keys are supplied.
+- Windows 1.1.1 includes the unmodified NanoDet model from OpenCV Zoo
+  (revision 48b10fa505aeb51fbd127fc60a5c660040e823b7). See
+  runtime/analytics-runtime/LICENSE and NanoDet.md for the Apache 2.0 license
+  and model documentation. OpenCV, ONNX Runtime DirectML, the Microsoft
+  Visual C++ runtime and dependent libraries retain their own licenses.
+  Model inference runs locally. No API keys are supplied.

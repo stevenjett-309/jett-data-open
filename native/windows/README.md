@@ -6,7 +6,8 @@ A Windows job object supervises the Python service and its media-generation chil
 
 ## Build
 
-Use a Windows 11 x64 machine with .NET 10 SDK, Python 3.13.17, Node.js and Inno Setup 6.
+Use a Windows 11 x64 machine with .NET 10 SDK, CPython 3.13.17 x64, Node.js,
+Inno Setup 6 and Visual Studio with the x64 C++ toolchain and redistributable CRT.
 
 ```powershell
 python -m pip install -r requirements.txt Pillow
@@ -26,6 +27,20 @@ Outputs:
 - `build/windows/JETT DATA/build-manifest.json`: dependency/runtime versions.
 
 The installer and application are unsigned preview builds. Signing is a separate release step.
+
+## Offline video analysis
+
+Windows 1.1.1 ships NanoDet, OpenCV and ONNX Runtime DirectML for basketball,
+football and volleyball. The build host downloads and verifies the model and
+its license from the same revision used by the Mac installer. It installs
+the pinned Windows wheels under runtime/analytics-runtime. The embedded
+Python path is relative to the installed directory. No first-run pip step
+is needed. Keep matches, tracked clips, edits and the writable cache
+outside the application directory.
+
+Use Auto to try DirectML or select CPU. Tracking and tactical replay use the
+shared analysis code. Hardware acceleration is device-dependent. The optional
+cloud service still needs a separate key and explicit confirmation.
 
 ## Storage and compatibility
 

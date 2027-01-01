@@ -32,6 +32,52 @@ def run(*args,**kwargs):
     subprocess.run(list(map(str,args)),check=True,**kwargs)
 
 
+def bundle_vision(runtime, python):
+    # Reuse the same pinned NanoDet revision, licenses, digests and wheels as macOS.
+    # pip runs only on the build host. The embedded interpreter never needs pip.
+    sys.path.insert(0, str(ROOT))
+    from tools import setup_analytics
+    from src.analytics_vision import MODEL_HASH, RUNTIME_NAME
+    if RUNTIME_NAME != 'py3.13-amd64':
+        raise RuntimeError('Use CPython 3.13 x64 on Windows to match the bundled native wheels.')
+    vision = runtime / 'analytics-runtime'
+    setup_analytics.install(vision, cpu=False)
+
+    # The embeddable distribution ignores PYTHONPATH. Keep the isolated search
+    # list intact and add only the application-local, versioned wheel directory.
+    pth = next(python.glob('python*._pth'))
+    text = pth.read_text(encoding='utf-8')
+    pth.write_text(text.replace('import site\n', f'../analytics-runtime/{RUNTIME_NAME}\nimport site\n'),
+                   encoding='utf-8')
+
+    # Deploy the x64 Visual C++ CRT app-locally, without an admin install.
+    vswhere = Path(os.environ['ProgramFiles(x86)']) / 'Microsoft Visual Studio/Installer/vswhere.exe'
+    redists = subprocess.check_output([vswhere, '-latest', '-products', '*', '-requires',
+        'Microsoft.VisualStudio.Component.VC.Tools.x86.x64', '-property', 'installationPath',
+        '-utf8'], encoding='utf-8-sig').strip()
+    folders = (Path(redists) / 'VC/Redist/MSVC').glob('*/x64/Microsoft.VC*.CRT')
+    crt = max((d for d in folders if d.parents[1].name.replace('.', '').isdigit()),
+              key=lambda d: tuple(map(int, d.parents[1].name.split('.'))))
+    for library in crt.glob('*.dll'):
+        if not (python / library.name).exists():
+            shutil.copyfile(library, python / library.name)
+    if not (python / 'msvcp140.dll').is_file():
+        raise RuntimeError('Missing x64 Visual C++ runtime')
+    verify = """import sys, pathlib, cv2, onnxruntime as ort, numpy
+from src.analytics_vision import MODEL, RUNTIME_NAME, check_model
+root = pathlib.Path(sys.executable).resolve().parents[1] / 'analytics-runtime'
+check_model(root / MODEL)
+for module in (cv2, ort):
+    assert pathlib.Path(module.__file__).resolve().is_relative_to(root / RUNTIME_NAME)
+assert {'CPUExecutionProvider','DmlExecutionProvider'} <= set(ort.get_available_providers())
+print('Local vision ready', cv2.__version__, ort.__version__, ort.get_available_providers())
+"""
+    run(python / 'python.exe', '-B', '-X', 'utf8', '-c', verify)
+    return dict(model=setup_analytics.MODEL, sha256=MODEL_HASH,
+                opencv_zoo=setup_analytics.REVISION, wheels=setup_analytics.wheels(False),
+                vc_runtime=crt.parents[1].name)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'build/windows');parser.add_argument('--skip-installer',action='store_true');args=parser.parse_args()
     if sys.platform!='win32' or sys.maxsize<=2**32:raise SystemExit('Build on Windows x64 with 64-bit Python.')
@@ -51,6 +97,7 @@ def main():
     site=python/'Lib/site-packages';site.mkdir(parents=True)
     run(sys.executable,'-m','pip','install','--disable-pip-version-check','--no-compile','--only-binary=:all:','--target',site,'-r',ROOT/'requirements.txt')
     pth=next(python.glob('python*._pth'));short=''.join(PYTHON.split('.')[:2]);pth.write_text(f'python{short}.zip\n.\nLib/site-packages\n../../app\nimport site\n',encoding='utf-8')
+    vision = bundle_vision(runtime, python)
     node_zip=download(f'https://nodejs.org/dist/v{NODE}/node-v{NODE}-win-x64.zip',cache/'node.zip')
     sums=urllib.request.urlopen(f'https://nodejs.org/dist/v{NODE}/SHASUMS256.txt').read().decode()
     expected=next(line.split()[0] for line in sums.splitlines() if line.endswith(f'node-v{NODE}-win-x64.zip'))
@@ -75,14 +122,14 @@ def main():
             'ffmpeg':subprocess.check_output([bin_dir/'ffmpeg.exe','-version'],text=True).splitlines()[0],
             'node':subprocess.check_output([node,'--version'],text=True).strip()}
     if 'python_runtime_ok' not in checks['python']:raise ValueError('Packaged Python failed startup')
-    (bundle/'build-manifest.json').write_text(json.dumps({'python':PYTHON,'node':NODE,'ffmpeg':FFMPEG,'checks':checks,'revision':os.environ.get('GITHUB_SHA','local'), 'version':json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version']},indent=2),encoding='utf-8')
+    (bundle/'build-manifest.json').write_text(json.dumps({'python':PYTHON,'node':NODE,'ffmpeg':FFMPEG,'vision':vision,'checks':checks,'revision':os.environ.get('GITHUB_SHA','local'), 'version':json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version']},indent=2),encoding='utf-8')
     revision=os.environ.get('GITHUB_SHA')
     if revision:
         (bundle/'SOURCE.txt').write_text(
-            'JETT DATA 1.1.0 (GPL-3.0-only)\nhttps://github.com/stevenjett-309/jett-data-open/tree/'+revision+
+            'JETT DATA 1.1.1 (GPL-3.0-only)\nhttps://github.com/stevenjett-309/jett-data-open/tree/'+revision+
             '\nSee app/LICENSE, app/NOTICE.md and DEPENDENCIES.txt.\n',encoding='utf-8')
     # Include dependency licenses supplied by their distributions and retain FFmpeg source/license notices.
-    (bundle/'DEPENDENCIES.txt').write_text('JETT DATA Windows preview\nPython: https://www.python.org/\nNode.js: https://nodejs.org/\nFFmpeg GPL build and corresponding source: https://www.gyan.dev/ffmpeg/builds/ ; https://ffmpeg.org/download.html\nWebView2 Runtime: https://developer.microsoft.com/microsoft-edge/webview2/\nPython and npm package license files are included under runtime/.\n',encoding='utf-8')
+    (bundle/'DEPENDENCIES.txt').write_text('JETT DATA Windows preview\nPython: https://www.python.org/\nNode.js: https://nodejs.org/\nFFmpeg GPL build and corresponding source: https://www.gyan.dev/ffmpeg/builds/ ; https://ffmpeg.org/download.html\nWebView2 Runtime: https://developer.microsoft.com/microsoft-edge/webview2/\nNanoDet (Apache-2.0): runtime/analytics-runtime/LICENSE and NanoDet.md\nOpenCV, ONNX Runtime DirectML and vision wheels: runtime/analytics-runtime/py3.13-amd64/\nMicrosoft Visual C++ x64 runtime: https://visualstudio.microsoft.com/license-terms/\nPython and npm package license files are included under runtime/.\n',encoding='utf-8')
     (out/'bundle-path.txt').write_text(str(bundle),encoding='utf-8')
     if not args.skip_installer:
         iscc=shutil.which('ISCC') or str(Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Inno Setup 6/ISCC.exe')

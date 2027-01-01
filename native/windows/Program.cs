@@ -84,6 +84,9 @@ internal sealed class MainForm : Form
             start.Environment["JETT_DATA_ROOT"] = dataRoot; start.Environment["JETT_SUPPORT_ROOT"] = supportRoot;
             start.Environment["JETT_DIALOG_PIPE"] = pipe; start.Environment["JETT_DIALOG_TOKEN"] = dialogToken;
             start.Environment["PYTHONUTF8"] = "1"; start.Environment["PYTHONUNBUFFERED"] = "1"; start.Environment["PYTHONDONTWRITEBYTECODE"] = "1";
+            // Keep the read-only model separate from user data and the writable analysis cache.
+            if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("JETT_VISION_ROOT")))
+                start.Environment["JETT_VISION_ROOT"] = Path.Combine(root, "runtime", "analytics-runtime");
             start.Environment["JETT_NODE"] = Path.Combine(root, "runtime", "node", "node.exe");
             start.Environment["JETT_NODE_MODULES"] = Path.Combine(root, "runtime", "node", "node_modules");
             start.Environment["NODE_PATH"] = start.Environment["JETT_NODE_MODULES"];
@@ -144,7 +147,7 @@ internal sealed class MainForm : Form
             if (ready != "true") throw new IOException("Windows UI did not initialize: " + await web.ExecuteScriptAsync("({url:location.href,home:typeof window.JETTHome,icons:document.querySelectorAll('.jh-quick .jett-sport-mode-icon').length,errors:window.__jettErrors,text:document.body.innerText.slice(0,1000)})"));
             var start = new ProcessStartInfo(python) { WorkingDirectory = appRoot, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
             foreach (var pair in backend!.StartInfo.Environment) start.Environment[pair.Key] = pair.Value;
-            foreach (var arg in new[] { "-X", "utf8", "-c", "from src.windows_dialogs import choose; assert choose('logo','Windows Logo QA') is None; print('native_dialog_cancel_ok')" }) start.ArgumentList.Add(arg);
+            foreach (var arg in new[] { "-X", "utf8", "-c", "from src.analytics_vision import MODEL, check_model, runtime_path; from pathlib import Path; check_model(runtime_path(Path.cwd()) / MODEL); from src.windows_dialogs import choose; assert choose('logo','Windows Logo QA') is None; print('native_dialog_cancel_ok')" }) start.ArgumentList.Add(arg);
             using var test = Process.Start(start)!; var output = test.StandardOutput.ReadToEndAsync(); var errors = test.StandardError.ReadToEndAsync();
             await test.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(25));
             if (test.ExitCode != 0 || !(await output).Contains("native_dialog_cancel_ok")) throw new IOException(await errors);

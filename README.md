@@ -10,7 +10,7 @@
 
 ### Windows 11 x64 预览版
 
-下载并运行 JETT-DATA-1.1.0-Windows-x64-Setup.exe，按向导安装到当前用户目录。安装包内含 Python、Node.js、WebView2 和图表、视频工具，安装和基础功能可离线使用。本地录像识别组件未随包提供。
+下载并运行 JETT-DATA-1.1.0-Windows-x64-Setup.exe，按向导安装到当前用户目录。安装包内含 Python、Node.js、WebView2 和图表、视频工具，安装和基础功能可离线使用。Windows 1.1.0 未内置本地录像识别组件。1.1.1 安装包已包含该组件。
 
 程序未签名，Windows 可能提示未知发布者。在下载目录打开 PowerShell，运行以下命令，将结果与[发布页](https://github.com/stevenjett-309/jett-data-open/releases/tag/v1.1.0)的 Windows SHA-256 核对。
 
