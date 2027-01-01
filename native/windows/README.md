@@ -1,4 +1,4 @@
-# Windows x64 desktop preview
+# Windows 11 x64 desktop preview
 
 The Windows host uses the existing local Python service and interface inside WebView2.
 It includes native folder/video/logo selection over a current-user authenticated named pipe.
@@ -6,7 +6,7 @@ A Windows job object supervises the Python service and its media-generation chil
 
 ## Build
 
-Use a Windows x64 machine with .NET 10 SDK, Python 3.13.17, Node.js and Inno Setup 6.
+Use a Windows 11 x64 machine with .NET 10 SDK, Python 3.13.17, Node.js and Inno Setup 6.
 
 ```powershell
 python -m pip install -r requirements.txt Pillow
@@ -40,7 +40,7 @@ or automated smoke test does not certify all GPU/drivers or camera-media combina
 
 ## Verification
 
-The optional Windows verification workflow runs the full Python suite, creates the offline bundle and installer,
+The Windows verification workflow runs the Python suite, builds and installs the offline package,
 then opens the real WebView2 window and cancels a real native logo picker through the
 Python-to-desktop bridge. `--smoke-test` uses isolated temporary match/settings folders.
 The packaged Python/Node/FFmpeg tools also generate real PNG reports for all six sports,

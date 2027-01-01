@@ -75,7 +75,12 @@ def main():
             'ffmpeg':subprocess.check_output([bin_dir/'ffmpeg.exe','-version'],text=True).splitlines()[0],
             'node':subprocess.check_output([node,'--version'],text=True).strip()}
     if 'python_runtime_ok' not in checks['python']:raise ValueError('Packaged Python failed startup')
-    (bundle/'build-manifest.json').write_text(json.dumps({'python':PYTHON,'node':NODE,'ffmpeg':FFMPEG,'checks':checks,'revision':os.environ.get('GITHUB_SHA','local')},indent=2),encoding='utf-8')
+    (bundle/'build-manifest.json').write_text(json.dumps({'python':PYTHON,'node':NODE,'ffmpeg':FFMPEG,'checks':checks,'revision':os.environ.get('GITHUB_SHA','local'), 'version':json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version']},indent=2),encoding='utf-8')
+    revision=os.environ.get('GITHUB_SHA')
+    if revision:
+        (bundle/'SOURCE.txt').write_text(
+            'JETT DATA 1.1.0 (GPL-3.0-only)\nhttps://github.com/stevenjett-309/jett-data-open/tree/'+revision+
+            '\nSee app/LICENSE, app/NOTICE.md and DEPENDENCIES.txt.\n',encoding='utf-8')
     # Include dependency licenses supplied by their distributions and retain FFmpeg source/license notices.
     (bundle/'DEPENDENCIES.txt').write_text('JETT DATA Windows preview\nPython: https://www.python.org/\nNode.js: https://nodejs.org/\nFFmpeg GPL build and corresponding source: https://www.gyan.dev/ffmpeg/builds/ ; https://ffmpeg.org/download.html\nWebView2 Runtime: https://developer.microsoft.com/microsoft-edge/webview2/\nPython and npm package license files are included under runtime/.\n',encoding='utf-8')
     (out/'bundle-path.txt').write_text(str(bundle),encoding='utf-8')

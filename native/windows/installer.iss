@@ -4,8 +4,9 @@
 [Setup]
 AppId={{804B5BD6-596F-4C90-90C9-EF7A789BD2A1}
 AppName=JETT DATA
-AppVersion=1.0.0
-AppVerName=JETT DATA Windows Preview
+AppVersion=1.1.0
+AppVerName=JETT DATA 1.1.0 Windows Preview
+VersionInfoVersion=1.1.0.0
 AppPublisher=JETT
 DefaultDirName={localappdata}\Programs\JETT DATA
 DefaultGroupName=JETT DATA

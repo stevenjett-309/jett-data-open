@@ -1,11 +1,14 @@
 name: Windows desktop preview
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-desktop.yml', 'native/windows/**']
 permissions:
   contents: read
 jobs:
   windows:
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 40
     env:
       PYTHONUTF8: '1'
@@ -17,6 +20,8 @@ jobs:
           "JETT_DATA_ROOT=$env:RUNNER_TEMP\JETT-QA\matches" >> $env:GITHUB_ENV
           "JETT_SUPPORT_ROOT=$env:RUNNER_TEMP\JETT-QA\support" >> $env:GITHUB_ENV
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13.17'
@@ -26,6 +31,15 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - name: Locate Inno Setup 6
+        shell: pwsh
+        run: |
+          $dir = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Inno Setup 6'
+          if (!(Test-Path "$dir\ISCC.exe")) {
+            choco install innosetup --version=6.4.3 --yes --no-progress --allow-downgrade
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup 6 not available' }
+          }
+          $dir >> $env:GITHUB_PATH
       - name: Prepare build dependencies
         run: python -m pip install -r requirements.txt Pillow
       - name: Core tests on Windows
@@ -33,45 +47,125 @@ jobs:
       - name: Build offline desktop and installer
         id: bundle
         run: python native/windows/build.py
-      - name: Native WebView2 and file-dialog smoke test
+      - name: Install the EXE into an isolated directory
         shell: pwsh
         run: |
-          $bundle = Get-Content build/windows/bundle-path.txt
-          $proc = Start-Process -FilePath "$bundle\JETT DATA.exe" -ArgumentList '--smoke-test' -PassThru
-          if (-not $proc.WaitForExit(90000)) { $proc.Kill(); throw 'Native smoke timed out' }
-          if ($proc.ExitCode -ne 0) { Get-Content "$bundle\windows-smoke-error.txt" -ErrorAction SilentlyContinue; throw 'Native smoke failed' }
-          Get-Content "$bundle\windows-smoke.json"
-      - name: Verify packaged offline charts and media exports
-        if: always() && steps.bundle.outcome == 'success'
+          $setup = Resolve-Path 'build/windows/JETT-DATA-Windows-x64-Setup.exe'
+          $dir = Join-Path $env:RUNNER_TEMP 'JETT DATA'
+          $p = Start-Process -FilePath $setup.Path -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=""$dir"" /LOG=""$env:RUNNER_TEMP\install.log""" -Wait -PassThru
+          if ($p.ExitCode -ne 0) {
+            Get-Content "$env:RUNNER_TEMP\install.log" -Tail 30
+            throw "Installation failed with code $($p.ExitCode)"
+          }
+          $manifest = Get-Content "$dir\build-manifest.json" -Raw | ConvertFrom-Json
+          if ($manifest.version -ne '1.1.0' -or $manifest.revision -ne $env:GITHUB_SHA) { throw 'Unexpected installed version' }
+          if (!(Test-Path "$dir\JETT DATA.exe")) { throw 'Application not installed' }
+          "INSTALLED=$dir" >> $env:GITHUB_ENV
+          Get-Content "$dir\build-manifest.json"
+      - name: Check installed WebView2 window and native file picker
         shell: pwsh
         run: |
-          $bundle = Get-Content build/windows/bundle-path.txt
-          & "$bundle\runtime\python\python.exe" -X utf8 native/windows/verify_bundle.py --bundle "$bundle" --workdir build/windows/qa-outputs
+          $proc = Start-Process -FilePath "$env:INSTALLED\JETT DATA.exe" -ArgumentList '--smoke-test' -PassThru
+          if (!$proc.WaitForExit(120000)) { $proc.Kill(); throw 'Native smoke timed out' }
+          if ($proc.ExitCode -ne 0) {
+            Get-Content "$env:INSTALLED\windows-smoke-error.txt" -ErrorAction SilentlyContinue
+            throw "Native smoke failed with code $($proc.ExitCode)"
+          }
+          Get-Content "$env:INSTALLED\windows-smoke.json"
+      - name: Verify installed offline charts and media exports
+        if: always() && env.INSTALLED != ''
+        shell: pwsh
+        run: |
+          & "$env:INSTALLED\runtime\python\python.exe" -X utf8 native/windows/verify_bundle.py --bundle "$env:INSTALLED" --workdir build/windows/qa-outputs
           if ($LASTEXITCODE -ne 0) { throw 'Packaged media verification failed' }
-      - name: Hash installer
-        if: always() && steps.bundle.outcome == 'success'
+      - name: Collect installation test evidence
+        if: always() && env.INSTALLED != ''
         shell: pwsh
-        run: Get-FileHash build/windows/JETT-DATA-Windows-x64-Setup.exe -Algorithm SHA256 | Format-List | Out-File build/windows/SHA256.txt
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: JETT-DATA-Windows-x64-preview
-          path: |
-            build/windows/*Setup.exe
-            build/windows/SHA256.txt
-          if-no-files-found: error
-          retention-days: 7
-          compression-level: 0
+        run: |
+          New-Item -ItemType Directory -Force build/windows/evidence
+          Copy-Item "$env:INSTALLED\windows-*","$env:INSTALLED\build-manifest.json" -Destination build/windows/evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Windows-verification
           path: |
-            build/windows/JETT DATA/build-manifest.json
-            build/windows/JETT DATA/windows-smoke*.json
-            build/windows/JETT DATA/windows-smoke-error.txt
-            build/windows/JETT DATA/windows-ui.png
+            build/windows/evidence/
             build/windows/qa-outputs/bundle-verification.json
             build/windows/qa-outputs/**/*.png
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
+      - name: Hash verified Windows installer
+        shell: pwsh
+        run: |
+          $name = 'JETT-DATA-1.1.0-Windows-x64-Setup.exe'
+          New-Item -ItemType Directory -Force build/dist
+          Move-Item build/windows/JETT-DATA-Windows-x64-Setup.exe "build/dist/$name"
+          $digest = (Get-FileHash "build/dist/$name" -Algorithm SHA256).Hash.ToLower()
+          "$digest  $name" | Set-Content -Encoding ascii "build/dist/$name.sha256"
+          Write-Host "$digest  $name"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: build/dist/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+
+  publish:
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'stevenjett-309/jett-data-open' && github.actor == 'stevenjett-309' &&
+      startsWith(github.event.head_commit.message, 'Release Windows 1.1.0:')
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+      - name: Append verified Windows downloads to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe=JETT-DATA-1.1.0-Windows-x64-Setup.exe
+          mac=JETT-DATA-1.1.0-macOS-AppleSilicon.dmg
+          tag=v1.1.0
+          sha256sum -c "$exe.sha256"
+          digest=$(sha256sum "$exe" | cut -d' ' -f1)
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = dd93ddec068ebb27215b2db4e63a2778ed078f9a
+          api="repos/$GH_REPO/releases/tags/$tag"
+          gh api "$api" > before.json
+          jq -e --arg mac "$mac" '.tag_name=="v1.1.0" and .draft==false and .prerelease==false and (.assets | any(.name==$mac and .digest=="sha256:9458382d1dcbf8064eb5acf6d62a49acdf9a8b71e62c85dbfdda4dc1f6c51a05"))' before.json
+          for file in "$exe" "$exe.sha256"; do
+            if jq -e --arg f "$file" '.assets | any(.name==$f)' before.json >/dev/null; then
+              jq -e --arg f "$file" --arg hash "sha256:$(sha256sum "$file" | cut -d' ' -f1)" '.assets | any(.name==$f and .digest==$hash)' before.json
+            else
+              gh release upload "$tag" "$file"
+            fi
+          done
+          mkdir check
+          gh release download "$tag" -D check -p "$exe" -p "$exe.sha256"
+          cmp "$exe" "check/$exe"
+          cmp "$exe.sha256" "check/$exe.sha256"
+          (cd check && sha256sum -c "$exe.sha256")
+          gh api "$api" > uploaded.json
+          jq -e --arg exe "$exe" --arg hash "sha256:$digest" '.assets | any(.name==$exe and .digest==$hash)' uploaded.json
+          jq -e --slurpfile original before.json '.body==$original[0].body and .name==$original[0].name and ([.assets[]|{id,name,digest}] | contains([$original[0].assets[]|{id,name,digest}]))' uploaded.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path("uploaded.json").read_text())
+          src = "https://github.com/" + os.environ["GH_REPO"] + "/tree/" + os.environ["GITHUB_SHA"]
+          win = "Windows 11 x64 预览版请下载 **JETT-DATA-1.1.0-Windows-x64-Setup.exe** 并运行。安装包内含桌面运行环境，支持离线安装。程序未签名，Windows 可能提示未知发布者。可选的本地录像识别组件未包含在内。"
+          body = r["body"].replace("## 安装 JETT DATA", "## 安装 JETT DATA\n\n"+win, 1)
+          body = body.replace("Windows 预览版仅提供源码。", f"[Windows 对应源码与打包脚本]({src})。").replace("[完整对应源码]", "[macOS 对应源码]")
+          assert win in body and src in body
+          Path("notes.md").write_text(body.rstrip()+"\n\nWindows SHA-256\n~~~text\n"+Path("JETT-DATA-1.1.0-Windows-x64-Setup.exe.sha256").read_text().split()[0]+"\n~~~\n")
+          PY
+          gh release edit "$tag" --title 'JETT DATA 1.1.0 · macOS Apple Silicon / Windows x64' --notes-file notes.md
+          echo "Windows release verified: $digest (source $GITHUB_SHA)"
