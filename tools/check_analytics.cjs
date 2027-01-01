@@ -18,6 +18,8 @@ const fixture=`
 import os, subprocess, json, imageio_ffmpeg
 from pathlib import Path
 import desktop_app as app
+if os.environ.get("JETT_TEST_APP"):
+    assert Path(app.__file__).resolve().parent == Path(os.environ["JETT_TEST_APP"]).resolve()
 
 root = app.STATE.data_root / "synthetic"
 videos = root / "videos"
@@ -84,7 +86,7 @@ with app.JettHTTPServer(("127.0.0.1",0),app.JettHandler) as server:
 async function check(){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'jett-sync-'));
   const support=path.join(root,'support'), games=path.join(root,'games');
-  const server=spawn(python,['-X','utf8','-B','-u','-c',fixture],{cwd:path.join(__dirname,'..'),
+  const server=spawn(python,['-X','utf8','-B','-u','-c',fixture],{cwd:process.env.JETT_TEST_APP||path.join(__dirname,'..'),
     env:{...process.env,JETT_DATA_ROOT:games,JETT_SUPPORT_ROOT:support,PYTHONUTF8:'1',TEST_TACTICS:tactics?'1':'0'},
     stdio:['ignore','pipe','inherit']});
   let browser;
@@ -109,11 +111,24 @@ async function check(){
     });
     const ui=name=>page.locator('#ja'+name);
     const click=name=>ui(name).click();
+    async function selectProject(folder){
+      // Node and Python can report different spellings for Windows short paths.
+      // Select the actual option only when it points at the same fixture directory.
+      const options=await ui('Project').locator('option').evaluateAll(nodes=>nodes.map(o=>o.value));
+      const canonical=p=>process.platform==='win32'?fs.realpathSync.native(p).toLowerCase():fs.realpathSync(p);
+      const selected=options.filter(value=>path.isAbsolute(value)&&fs.existsSync(value)&&canonical(value)===canonical(folder));
+      assert.equal(selected.length,1,JSON.stringify({folder,options}));
+      await ui('Project').selectOption(selected[0]);
+    }
     const open=async()=>{
       await page.goto(origin);
+      // The picker snapshots the library at open time. Wait for the application
+      // to render every fixture instead of assuming page navigation loaded it.
+      await page.waitForFunction(n=>document.querySelectorAll('#jettHome [data-project-path]').length>=n,
+        tactics?3:1,{timeout:30000});
       await page.locator('#jhAnalytics').click();
       await ui('Canvas').waitFor();
-      await ui('Project').selectOption(fs.realpathSync(match));
+      await selectProject(match);
       await page.locator('#jaMedia video').waitFor();
     };
     const sync=(source,clip)=>page.waitForFunction(([source,clip])=>{
@@ -163,7 +178,7 @@ async function check(){
       await click('Accept');
       const detected=await action('save',()=>click('Save'));
       await click('Close');await open();
-      if(project)await ui('Project').selectOption(project);
+      if(project)await selectProject(project);
       const stored=await action('load',()=>ui('Saved').selectOption(detected.id));
       assert.equal(stored.sport,sport);
       assert(stored.analysis.samples>0 && stored.calibration.length===4);
@@ -221,7 +236,7 @@ async function check(){
         assert.match(position,/X .* Y /);
         const edited=await action('save',()=>click('Save'));
         assert.notEqual(edited.id,detected.id);
-        await click('Close');await open();await ui('Project').selectOption(project);
+        await click('Close');await open();await selectProject(project);
         const reopened=await action('load',()=>ui('Saved').selectOption(edited.id));
         const points=reopened.tracks.find(t=>t.kind==='ball').points;
         assert.deepEqual(points.filter(p=>p.source==='manual').map(p=>p.t),[gap,corrected]);
@@ -341,7 +356,7 @@ async function check(){
       for(const sport of ['football','volleyball']){
         const fixture=fs.realpathSync(path.join(games,sport));
         const source=path.join(fixture,'sport_state.json'), old=fs.readFileSync(source);
-        await ui('Project').selectOption(fixture);
+        await selectProject(fixture);
         await page.waitForFunction(s=>document.querySelector('#jaCanvas').ariaLabel.startsWith(s),sport==='football'?'足球':'排球');
         await ui('Events').selectOption('0');await sync(17.25,5);
         assert.match(await ui('Shot').innerText(),sport==='football'?/射门起点/:/回合落点/);
@@ -351,7 +366,7 @@ async function check(){
         await ui('Canvas').click();await shots(sport);
         const savedSport=await action('save',()=>click('Save'));
         await click('Close');await open();
-        await ui('Project').selectOption(fixture);
+        await selectProject(fixture);
         await ui('Saved').selectOption(savedSport.id);await sync(17.25,5);
         assert.match(await ui('Tracks').innerText(),/球员甲/);
         if(vision)await checkTracking(sport,fixture);

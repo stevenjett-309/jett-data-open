@@ -1,9 +1,6 @@
 name: Windows desktop preview
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/windows-desktop.yml', 'native/windows/**']
 permissions:
   contents: read
 jobs:
@@ -175,60 +172,6 @@ jobs:
           $env:JETT_FFMPEG = "$base\ffmpeg\bin\ffmpeg.exe"
           $env:JETT_FFPROBE = "$base\ffmpeg\bin\ffprobe.exe"
           $env:IMAGEIO_FFMPEG_EXE = $env:JETT_FFMPEG
-          & $env:JETT_NODE "$env:INSTALLED\app\tools\check_analytics.cjs" --tactics --vision
+          $env:JETT_TEST_APP = "$env:INSTALLED\app"
+          & $env:JETT_NODE "tools/check_analytics.cjs" --tactics --vision
           if ($LASTEXITCODE -ne 0) { throw 'Installed UI vision test failed' }
-
-  publish:
-    if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.repository == 'stevenjett-309/jett-data-open' && github.actor == 'stevenjett-309' &&
-      startsWith(github.event.head_commit.message, 'Release Windows 1.1.1:')
-    needs: [windows, upgrade]
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: windows-installer
-      - name: Release Windows 1.1.1 with local vision and verify the public download
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          exe=JETT-DATA-1.1.1-Windows-x64-Setup.exe
-          tag=v1.1.1
-          sha256sum -c "$exe.sha256"
-          digest=$(sha256sum "$exe" | cut -d' ' -f1)
-          gh api "repos/$GH_REPO/releases/tags/v1.1.0" > previous.json
-          jq -e '.assets | any(.digest=="sha256:10d7878440be4a2b80f25552f8f53ac427fdb1d2eda5c43acb2e5a271f2c39bf") and any(.digest=="sha256:9458382d1dcbf8064eb5acf6d62a49acdf9a8b71e62c85dbfdda4dc1f6c51a05")' previous.json
-          cat > notes.md <<END
-          ## Windows 11 x64 · 本地 AI 录像识别
-
-          下载 **$exe** 并运行。已有 1.1.0 的用户请先退出 JETT DATA，安装到原目录即可。安装包未签名，Windows 可能提示未知发布者。
-
-          - 内置与 Mac 版相同的 NanoDet 模型、OpenCV 和 ONNX Runtime。安装后可离线识别，无需另装 Python、下载模型或填写密钥。
-          - 打开「AI 数据分析」，选择已关联录像的篮球、足球或排球比赛。截取固定机位片段，校准场地后开始识别。追踪球时可勾选「追踪球」。篮球的运球和传球推断需用原片复核，不计入正式统计。
-          - 自动模式优先尝试 DirectML，设备不支持时可使用 CPU。云端解读仍需单独配置和确认。
-          - 已验证全新安装及从 1.1.0 升级。测试使用合成录像，实际效果受拍摄角度、清晰度和遮挡影响。
-
-          [Windows 对应源码](https://github.com/$GH_REPO/tree/$tag) · [Windows 安装及测试记录](https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID) · [Mac 版和旧版 Windows](https://github.com/$GH_REPO/releases/tag/v1.1.0)
-
-          SHA-256
-          ~~~text
-          $digest
-          ~~~
-          END
-          gh release create "$tag" "$exe" "$exe.sha256" --target "$GITHUB_SHA" --title 'JETT DATA 1.1.1 · Windows x64 本地 AI 录像识别' --notes-file notes.md --latest
-          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
-          mkdir check
-          gh release download "$tag" -D check -p "$exe" -p "$exe.sha256"
-          cmp "$exe" "check/$exe"
-          cmp "$exe.sha256" "check/$exe.sha256"
-          (cd check && sha256sum -c "$exe.sha256")
-          gh api "repos/$GH_REPO/releases/tags/$tag" > uploaded.json
-          jq -e --arg exe "$exe" --arg hash "sha256:$digest" '.draft==false and (.assets | any(.name==$exe and .digest==$hash))' uploaded.json
-          echo "Windows release verified: $digest (source $GITHUB_SHA)"
