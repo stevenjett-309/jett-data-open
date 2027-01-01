@@ -2,9 +2,23 @@
 
 可离线使用的多运动比赛记录与数据生成桌面软件。支持篮球、足球、排球、羽毛球、乒乓球和网球，提供比赛预览、专项统计图表、报告和视频集锦。篮球保留个人记录、双队对抗和多队轮转。
 
-**[下载 macOS 安装包](https://github.com/stevenjett-309/jett-data-open/releases/latest) · [录像追踪与战术复盘](docs/analytics-ball-tracking.md) · [六项运动的记录方式](docs/multisport.md)**
+**[下载 Windows 11 x64 预览版](https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.0/JETT-DATA-1.1.0-Windows-x64-Setup.exe) · [下载 macOS Apple 芯片版](https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.0/JETT-DATA-1.1.0-macOS-AppleSilicon.dmg)**
+
+[录像追踪与战术复盘](docs/analytics-ball-tracking.md) · [六项运动的记录方式](docs/multisport.md)
 
 ## 安装
+
+### Windows 11 x64 预览版
+
+下载并运行 JETT-DATA-1.1.0-Windows-x64-Setup.exe，按向导安装到当前用户目录。安装包内含 Python、Node.js、WebView2 和图表、视频工具，安装和基础功能可离线使用。本地录像识别组件未随包提供。
+
+程序未签名，Windows 可能提示未知发布者。在下载目录打开 PowerShell，运行以下命令，将结果与[发布页](https://github.com/stevenjett-309/jett-data-open/releases/tag/v1.1.0)的 Windows SHA-256 核对。
+
+~~~powershell
+Get-FileHash .\JETT-DATA-1.1.0-Windows-x64-Setup.exe -Algorithm SHA256
+~~~
+
+### macOS
 
 1. 使用 Apple 芯片 Mac，推荐 macOS 14 或更新版本。在发布页下载文件名以 `.dmg` 结尾的安装包。
 2. 打开磁盘映像，把 JETT DATA 拖入 Applications。完成后推出磁盘映像，从“应用程序”启动。
@@ -15,7 +29,7 @@
 
 ## 录像分析
 
-本地追踪为可选组件。建议使用 macOS 14 或更新版本，需 Python 3.12 和 NumPy 2。首次启动完成后，在终端执行以下命令。
+本地追踪为可选组件。以下命令适用于 macOS 14 及以上，需 Python 3.12 和 NumPy 2。首次启动完成后，在终端执行以下命令。
 
 ```sh
 "$HOME/Library/Application Support/JETT篮球桌面软件/runtime/python/bin/python3" "/Applications/JETT DATA.app/Contents/Resources/JETTApp/tools/setup_analytics.py"
@@ -105,7 +119,7 @@ python3 native/macos/build_dmg.py
 
 输出位于 `build/macOS/`，包括应用压缩包、磁盘映像和 SHA-256 校验文件。脚本不会安装应用或覆盖已有构建产物。
 
-Windows x64 为开发预览，构建与验收方式见 [Windows 说明](native/windows/README.md)。本次发布的安装包只适用于 Apple 芯片 Mac。
+Windows 11 x64 安装包的构建和测试方法见 [Windows 说明](native/windows/README.md)。[Windows 1.1.0 对应源码](https://github.com/stevenjett-309/jett-data-open/tree/f7a04269558a2fd0208fe7947c9c34bb9bea63c6)包含此次发布使用的构建脚本。
 
 ## 开源许可
 
