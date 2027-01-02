@@ -1,90 +1,32 @@
-name: Verify Windows vision upgrade
+name: Publish verified Windows vision release
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/windows-vision-release.yml', 'tools/check_analytics.cjs']
+    paths: ['.github/workflows/windows-vision-release.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
-  upgrade:
-    runs-on: windows-2025
-    timeout-minutes: 25
-    env:
-      PYTHONUTF8: '1'
-      PYTHONDONTWRITEBYTECODE: '1'
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: windows-installer
-          run-id: 53107365016
-          github-token: ${{ github.token }}
-          path: build/dist
-      - name: Upgrade v1.1.0 in place and check synthetic matches, preferences and video
-        shell: pwsh
-        run: |
-          $dir = Join-Path $env:RUNNER_TEMP 'JETT upgrade'
-          $old = Join-Path $env:RUNNER_TEMP 'old.exe'
-          curl.exe -fLsS --retry 3 -o $old 'https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.0/JETT-DATA-1.1.0-Windows-x64-Setup.exe'
-          if ((Get-FileHash $old).Hash -ne '10d7878440be4a2b80f25552f8f53ac427fdb1d2eda5c43acb2e5a271f2c39bf') { throw 'Old release digest mismatch' }
-          function Install-JettPackage($path, $version) {
-            $p = Start-Process -FilePath $path -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=""$dir""" -Wait -PassThru
-            if ($p.ExitCode -ne 0) { throw "Installation failed: $($p.ExitCode)" }
-            $manifest = Get-Content "$dir\build-manifest.json" -Raw | ConvertFrom-Json
-            if ($version -eq '1.1.1' -and $manifest.revision -ne '31c91775e66386cc81a82d2d88274d36d4d40934') { throw 'Unexpected source revision' }
-            if ($manifest.version -ne $version) { throw "Expected $version" }
-          }
-          Install-JettPackage $old '1.1.0'
-          $game = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'JETT比赛数据\升级验证'
-          $support = Join-Path $env:LOCALAPPDATA 'JETT DATA'
-          New-Item -ItemType Directory -Force "$game\videos","$support\analytics-v1"
-          Copy-Item examples/demo_report/* -Destination $game
-          '{"language":"zh","theme":"dark"}' | Set-Content "$support\preferences.json"
-          '{"preserve":true}' | Set-Content "$support\analytics-v1\test.json"
-          & "$dir\runtime\ffmpeg\bin\ffmpeg.exe" -v error -f lavfi -i testsrc2=size=320x180:rate=24 -t 1 -c:v libx264 "$game\videos\测试.mp4"
-          if ($LASTEXITCODE -ne 0) { throw 'Fixture creation failed' }
-          $before = Get-ChildItem $game,$support -Recurse -File | Get-FileHash
-          if ($before.Count -lt 5) { throw 'Missing upgrade fixtures' }
-          $new = (Resolve-Path 'build/dist/JETT-DATA-1.1.1-Windows-x64-Setup.exe').Path
-          if ((Get-FileHash $new).Hash -ne ((Get-Content "$new.sha256" -Raw) -split ' ')[0]) { throw 'Wrong installer' }
-          if ((Get-FileHash $new).Hash -ne '7b88649db474fd4ea0cb53b09820921feb9dfbc18f92041e225f7486eb439823') { throw 'Installer differs from clean install' }
-          Install-JettPackage $new '1.1.1'
-          foreach ($hash in $before) {
-            if ((Get-FileHash -LiteralPath $hash.Path).Hash -ne $hash.Hash) { throw "Changed $($hash.Path)" }
-          }
-          Write-Host "Upgrade OK. $($before.Count) protected fixture files unchanged."
-          "INSTALLED=$dir" >> $env:GITHUB_ENV
-      - name: Verify offline analysis, calibration, save, reopen, cache and tactical replay
-        shell: pwsh
-        run: |
-          $base = "$env:INSTALLED\runtime"
-          $env:JETT_PYTHON = "$base\python\python.exe"
-          $env:JETT_NODE = "$base\node\node.exe"
-          $env:JETT_NODE_MODULES = "$base\node\node_modules"
-          $env:NODE_PATH = $env:JETT_NODE_MODULES
-          $env:JETT_VISION_ROOT = "$base\analytics-runtime"
-          $env:JETT_FFMPEG = "$base\ffmpeg\bin\ffmpeg.exe"
-          $env:JETT_FFPROBE = "$base\ffmpeg\bin\ffprobe.exe"
-          $env:IMAGEIO_FFMPEG_EXE = $env:JETT_FFMPEG
-          $env:JETT_TEST_APP = "$env:INSTALLED\app"
-          & $env:JETT_NODE "tools/check_analytics.cjs" --tactics --vision
-          if ($LASTEXITCODE -ne 0) { throw 'Installed UI vision test failed' }
-
   publish:
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.repository == 'stevenjett-309/jett-data-open' && github.actor == 'stevenjett-309' &&
       startsWith(github.event.head_commit.message, 'Release Windows 1.1.1:')
-    needs: upgrade
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
       actions: read
     steps:
+      - name: Check tag and successful Windows install, offline recognition and upgrade jobs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/commits/v1.1.1" --jq .sha)" = 31c91775e66386cc81a82d2d88274d36d4d40934
+          gh api "repos/$GH_REPO/actions/jobs/164453424816" | jq -e '.conclusion=="success" and .name=="windows" and .run_id==53107365016'
+          gh api "repos/$GH_REPO/actions/jobs/164457195544" | jq -e '.conclusion=="success" and .name=="upgrade" and .run_id==53108581607'
       - uses: actions/download-artifact@v4
         with:
           name: windows-installer
@@ -114,15 +56,15 @@ jobs:
           - 自动模式优先尝试 DirectML，设备不支持时可使用 CPU。云端解读仍需单独配置和确认。
           - 已验证全新安装及从 1.1.0 升级。测试使用合成录像，实际效果受拍摄角度、清晰度和遮挡影响。
 
-          [Windows 对应源码](https://github.com/$GH_REPO/tree/$tag) · [全新安装](https://github.com/$GH_REPO/actions/runs/53107365016/job/164453424816) · [升级与识别测试](https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID) · [Mac 版和旧版 Windows](https://github.com/$GH_REPO/releases/tag/v1.1.0)
+          [Windows 对应源码](https://github.com/$GH_REPO/tree/$tag) · [全新安装](https://github.com/$GH_REPO/actions/runs/53107365016/job/164453424816) · [升级与识别测试](https://github.com/$GH_REPO/actions/runs/53108581607/job/164457195544) · [Mac 版和旧版 Windows](https://github.com/$GH_REPO/releases/tag/v1.1.0)
 
           SHA-256
           ~~~text
           $digest
           ~~~
           END
-          gh release create "$tag" "$exe" "$exe.sha256" --target "31c91775e66386cc81a82d2d88274d36d4d40934" --title 'JETT DATA 1.1.1 · Windows x64 本地 AI 录像识别' --notes-file notes.md --latest
-          test "$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)" = "31c91775e66386cc81a82d2d88274d36d4d40934"
+          gh release create "$tag" "$exe" "$exe.sha256" --verify-tag --title 'JETT DATA 1.1.1 · Windows x64 本地 AI 录像识别' --notes-file notes.md --latest
+          test "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" = "31c91775e66386cc81a82d2d88274d36d4d40934"
           mkdir check
           gh release download "$tag" -D check -p "$exe" -p "$exe.sha256"
           cmp "$exe" "check/$exe"
