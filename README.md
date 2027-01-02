@@ -2,7 +2,7 @@
 
 可离线使用的多运动比赛记录与数据生成桌面软件。支持篮球、足球、排球、羽毛球、乒乓球和网球，提供比赛预览、专项统计图表、报告和视频集锦。篮球保留个人记录、双队对抗和多队轮转。
 
-**[下载 Windows 11 x64 预览版（含本地 AI）](https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.1/JETT-DATA-1.1.1-Windows-x64-Setup.exe) · [下载 macOS Apple 芯片版](https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.0/JETT-DATA-1.1.0-macOS-AppleSilicon.dmg)**
+**[下载 Windows 11 x64 预览版（含本地 AI）](https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.1/JETT-DATA-1.1.1-Windows-x64-Setup.exe) · [下载 macOS Apple 芯片版（含本地 AI）](https://github.com/stevenjett-309/jett-data-open/releases/download/v1.1.2/JETT-DATA-1.1.2-macOS-AppleSilicon.dmg)**
 
 [录像追踪与战术复盘](docs/analytics-ball-tracking.md) · [六项运动的记录方式](docs/multisport.md)
 
