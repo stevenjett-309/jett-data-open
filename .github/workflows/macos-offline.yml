@@ -1,0 +1,84 @@
+name: macOS offline desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'native/macos/**'
+      - '.github/workflows/macos-offline.yml'
+permissions:
+  contents: read
+jobs:
+  dmg:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build signed Apple Silicon application and disk image
+        run: |
+          test "$(uname -m)" = arm64
+          python3 native/macos/build_dmg.py
+      - name: Test offline extraction, upgrade, local service, AI inference and exports
+        run: python3 native/macos/verify_dmg.py build/macOS/JETT-DATA-1.1.2-macOS-AppleSilicon.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-macos
+          path: build/macOS/*.dmg*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+  publish:
+    needs: dmg
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'stevenjett-309/jett-data-open' &&
+      github.actor == 'stevenjett-309' &&
+      startsWith(github.event.head_commit.message, 'Release macOS 1.1.2:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-macos
+      - name: Publish to a new tag and compare downloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=v1.1.2
+          dmg=JETT-DATA-1.1.2-macOS-AppleSilicon.dmg
+          sha256sum -c "$dmg.sha256"
+          digest=$(sha256sum "$dmg" | cut -d' ' -f1)
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh api "repos/$GH_REPO/releases/tags/v1.1.1" | jq -e '.assets | any(.digest=="sha256:7b88649db474fd4ea0cb53b09820921feb9dfbc18f92041e225f7486eb439823")'
+          cat > notes.md <<END
+          ## macOS 14 及以上 · Apple 芯片
+
+          下载 **$dmg**，退出旧版后把新应用拖入“应用程序”。只替换应用即可，无需卸载、迁移比赛或重新导入录像。请预留 3 GB 可用空间。本版采用本地签名，未经 Apple 公证。
+
+          - 首次启动会从应用中展开 Python、Node.js、图表、视频工具及本地 AI 组件。安装与本地录像识别可离线完成，无需额外下载或填写密钥。
+          - 在“AI 数据分析”中选择带录像的篮球、足球或排球比赛，进入“数据采集”，截取固定机位片段并校准场地。内置与 Windows 版一致的 NanoDet 模型、OpenCV 和 ONNX Runtime。Mac 可选择 CPU 或自动加速。
+          - 推断的运球、传球仅供复核。云端解读和跨网络机位仍需联网。验证使用合成录像，实际效果受机位、遮挡和画质影响。
+
+          [对应源码](https://github.com/$GH_REPO/tree/$tag) · [构建及测试](https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID) · [Windows 11 x64 内置 AI 版](https://github.com/$GH_REPO/releases/tag/v1.1.1) · [旧版](https://github.com/$GH_REPO/releases/tag/v1.1.0)
+
+          SHA-256
+          ~~~text
+          $digest
+          ~~~
+          END
+          gh release create "$tag" "$dmg" "$dmg.sha256" --target "$GITHUB_SHA" --latest --title 'JETT DATA 1.1.2 · Mac 内置 AI 离线安装包' --notes-file notes.md
+          test "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          mkdir check
+          gh release download "$tag" -D check -p "$dmg" -p "$dmg.sha256"
+          cmp "$dmg" "check/$dmg"
+          cmp "$dmg.sha256" "check/$dmg.sha256"
+          (cd check && sha256sum -c "$dmg.sha256")
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg name "$dmg" --arg hash "sha256:$digest" '.draft==false and (.assets | any(.name==$name and .digest==$hash))'
+          echo "Verified $tag at $GITHUB_SHA ($digest)"

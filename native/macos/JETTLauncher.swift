@@ -131,7 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     }()
 
     private var runtimeRoot: URL {
-        supportRoot.appendingPathComponent("runtime", isDirectory: true)
+        supportRoot.appendingPathComponent("runtime-offline-1.1.2", isDirectory: true)
     }
 
     private var runtimePython: URL {
@@ -319,7 +319,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         webView.translatesAutoresizingMaskIntoConstraints = false
         webView.navigationDelegate = self
         webView.allowsMagnification = true
-        webView.customUserAgent = "JETT-DATA/1.1.0"
+        webView.customUserAgent = "JETT-DATA/1.1.2"
         webView.isHidden = true
         rootView.addSubview(webView)
 
@@ -349,7 +349,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         statusLabel.font = NSFont.systemFont(ofSize: 17 * fontScale, weight: .semibold)
         statusLabel.textColor = NSColor.labelColor
 
-        detailLabel = NSTextField(labelWithString: localized("首次启动可能需要下载运行组件。"))
+        detailLabel = NSTextField(labelWithString: localized("正在准备内置组件，无需联网。"))
         detailLabel.font = NSFont.systemFont(ofSize: 13 * fontScale)
         detailLabel.textColor = NSColor.secondaryLabelColor
         detailLabel.lineBreakMode = .byWordWrapping
@@ -449,52 +449,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
             return
         }
         prepareLog()
-        if runtimeLooksReady() {
-            appendLog("已找到 JETT 独立运行环境。\n")
-            startServer()
-        } else {
-            installRuntime()
-        }
-    }
-
-    private func runtimeLooksReady() -> Bool {
-        let fileManager = FileManager.default
-        let runtimeVersion = runtimeRoot.appendingPathComponent("runtime-version")
-        let pythonReady = fileManager.isExecutableFile(atPath: runtimePython.path)
-        let nodeReady = configuredNode().map {
-            fileManager.isExecutableFile(atPath: $0)
-        } ?? false
-        let playwrightCLI = runtimeRoot.appendingPathComponent("node/node_modules/playwright/cli.js")
-        let playwrightReady = fileManager.fileExists(atPath: playwrightCLI.path)
-        let browserRoot = runtimeRoot.appendingPathComponent("playwright-browsers", isDirectory: true)
-        let browserNames = (try? fileManager.contentsOfDirectory(atPath: browserRoot.path)) ?? []
-        let browserReady = browserNames.contains { $0.hasPrefix("chromium-") || $0.hasPrefix("chromium_headless_shell-") }
-        return fileManager.fileExists(atPath: runtimeVersion.path)
-            && pythonReady
-            && nodeReady
-            && playwrightReady
-            && browserReady
+        installRuntime()
     }
 
     private func installRuntime() {
         guard setupProcess == nil else { return }
-        let installer = appRoot.appendingPathComponent("安装JETT运行环境.command")
+        let installer = appRoot.appendingPathComponent("install_offline.sh")
         guard FileManager.default.fileExists(atPath: installer.path) else {
             showFailure("应用文件不完整", detail: "缺少运行环境安装程序。")
             return
         }
 
-        statusLabel.stringValue = localized("首次运行：正在准备环境")
-        detailLabel.stringValue = localized("正在安装表格、图片和视频组件，请保持网络连接。")
+        statusLabel.stringValue = localized("正在检查运行环境…")
+        detailLabel.stringValue = localized("正在准备内置组件，无需联网。")
         progressIndicator.isHidden = false
         progressIndicator.startAnimation(nil)
         retryButton.isHidden = true
         openButton.isEnabled = false
-        appendLog("开始安装 JETT 运行环境…\n")
+        appendLog("正在检查 JETT 离线运行环境…\n")
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/bash")
-        process.arguments = [installer.path, "--no-pause"]
+        process.arguments = [installer.path, runtimeRoot.path]
         process.currentDirectoryURL = appRoot
         process.environment = launchEnvironment()
         attachOutput(of: process)
@@ -502,13 +478,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.setupProcess = nil
-                if completed.terminationStatus == 0 && self.runtimeLooksReady() {
+                if completed.terminationStatus == 0 {
                     self.appendLog("运行环境准备完成。\n")
                     self.startServer()
                 } else {
                     self.showFailure(
                         "运行环境安装失败",
-                        detail: "请检查网络、Python 3.10+、Node.js/npm 和磁盘空间，然后重试。"
+                        detail: "请检查磁盘空间和安装包完整性，然后重试。"
                     )
                 }
             }
@@ -543,11 +519,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         process.currentDirectoryURL = appRoot
         var environment = launchEnvironment()
         environment["PYTHONUNBUFFERED"] = "1"
-        environment["JETT_NODE_MODULES"] = runtimeRoot.appendingPathComponent("node/node_modules").path
-        environment["PLAYWRIGHT_BROWSERS_PATH"] = runtimeRoot.appendingPathComponent("playwright-browsers").path
-        if let node = configuredNode() {
-            environment["JETT_NODE"] = node
-        }
         process.environment = environment
         attachOutput(of: process)
         process.terminationHandler = { [weak self] completed in
@@ -656,46 +627,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
 
     private func launchEnvironment() -> [String: String] {
         var environment = ProcessInfo.processInfo.environment
-        let home = FileManager.default.homeDirectoryForCurrentUser.path
-        let pathItems = [
-            "\(home)/.local/bin",
-            "/Library/Frameworks/Python.framework/Versions/Current/bin",
-            "/opt/homebrew/bin",
-            "/usr/local/bin",
-            "/usr/bin",
-            "/bin",
-            "/usr/sbin",
-            "/sbin"
-        ]
-        environment["PATH"] = pathItems.joined(separator: ":")
+        for key in ["PYTHONHOME", "PYTHONPATH", "__PYVENV_LAUNCHER__", "NODE_OPTIONS",
+                    "PLAYWRIGHT_CHROMIUM_EXECUTABLE", "BASH_ENV", "ENV"] {
+            environment.removeValue(forKey: key)
+        }
+        let paths = ["python/bin", "node/bin", "ffmpeg/bin"].map {
+            runtimeRoot.appendingPathComponent($0).path
+        }
+        environment["PATH"] = (paths + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]).joined(separator: ":")
+        environment["PYTHONNOUSERSITE"] = "1"
+        environment["JETT_OFFLINE_BUNDLE"] = "1"
+        environment["JETT_VISION_ROOT"] = runtimeRoot.appendingPathComponent("analytics-runtime").path
+        environment["JETT_NODE"] = runtimeRoot.appendingPathComponent("node/bin/node").path
+        environment["JETT_NODE_MODULES"] = runtimeRoot.appendingPathComponent("node/node_modules").path
+        environment["NODE_PATH"] = environment["JETT_NODE_MODULES"]
+        environment["PLAYWRIGHT_BROWSERS_PATH"] = runtimeRoot.appendingPathComponent("playwright-browsers").path
+        environment["JETT_FFMPEG"] = runtimeRoot.appendingPathComponent("ffmpeg/bin/ffmpeg").path
+        environment["IMAGEIO_FFMPEG_EXE"] = environment["JETT_FFMPEG"]
+        environment["JETT_FFPROBE"] = runtimeRoot.appendingPathComponent("ffmpeg/bin/ffprobe").path
         environment["JETT_SUPPORT_ROOT"] = supportRoot.path
         environment["JETT_DATA_ROOT"] = dataRoot.path
         environment["PYTHONPYCACHEPREFIX"] = supportRoot
             .appendingPathComponent("cache/pycache", isDirectory: true)
             .path
         return environment
-    }
-
-    private func configuredNode() -> String? {
-        let nodePathFile = runtimeRoot.appendingPathComponent("node.path")
-        if let raw = try? String(contentsOf: nodePathFile, encoding: .utf8) {
-            let saved = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !saved.isEmpty && FileManager.default.isExecutableFile(atPath: saved) {
-                return saved
-            }
-        }
-        return findExecutable(named: "node")
-    }
-
-    private func findExecutable(named name: String) -> String? {
-        let environmentPath = launchEnvironment()["PATH"] ?? ""
-        for directory in environmentPath.split(separator: ":") {
-            let candidate = URL(fileURLWithPath: String(directory)).appendingPathComponent(name).path
-            if FileManager.default.isExecutableFile(atPath: candidate) {
-                return candidate
-            }
-        }
-        return nil
     }
 
     private func prepareLog() {
@@ -783,11 +738,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
         serviceWasReady = false
         statusLabel.textColor = NSColor.labelColor
         retryButton.isHidden = true
-        if runtimeLooksReady() {
-            startServer()
-        } else {
-            installRuntime()
-        }
+        installRuntime()
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

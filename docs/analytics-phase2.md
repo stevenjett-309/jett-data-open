@@ -41,6 +41,8 @@ Apple M3 Pro，9 秒固定机位真实篮球片段的隔离副本，1280 × 720�
 
 ## 启动与环境
 
+Mac 1.1.2 和 Windows 1.1.1 安装包均已内置本地识别。下列命令只供源码开发使用。
+
 在仓库根目录，使用桌面版现有 Python 3.12 和 NumPy 2 环境。当前测试 Mac 已在应用支持目录的 `analytics-runtime` 中独立安装视觉依赖和模型。以下命令只检查本机组件并启动源码版，不会替换应用程序。
 
 ```sh
@@ -49,7 +51,7 @@ PY="$HOME/Library/Application Support/JETT篮球桌面软件/runtime/python/bin/
 "$PY" -B desktop_app.py --port 18994 --open
 ```
 
-新机器首次安装需显式运行 `python3 tools/setup_analytics.py`，访问 OpenCV 官方仓库和 PyPI。安装器校验模型、许可和说明文件，使用固定版本的二进制依赖，不覆盖已有目录。Windows x64 默认选择 DirectML，`--cpu` 使用标准 ONNX Runtime。可用 `JETT_VISION_ROOT` 指定独立组件目录。未设置时使用 JETT 支持目录下的 `analytics-runtime`。本机识别不需要账号、API Key 或联网。
+从源码搭建独立环境时运行 `python3 tools/setup_analytics.py`，访问 OpenCV 官方仓库和 PyPI。安装器校验模型、许可和说明文件，使用固定版本的二进制依赖，不覆盖已有目录。Windows x64 默认选择 DirectML，`--cpu` 使用标准 ONNX Runtime。可用 `JETT_VISION_ROOT` 指定独立组件目录。未设置时使用 JETT 支持目录下的 `analytics-runtime`。本机识别不需要账号、API Key 或联网。
 
 测试可设置 `JETT_PYTHON`、`JETT_NODE_MODULES` 和 `PLAYWRIGHT_BROWSERS_PATH` 指向项目环境。浏览器脚本会创建临时支持目录，使用 `--vision` 时需要显式设置 `JETT_VISION_ROOT` 指向已安装组件。完整 Python 测试设置 `PYTHONPATH` 指向组件下与运行平台匹配的目录，如 `py3.12-arm64`，再运行 `python3 -m unittest discover -s tests`。
 

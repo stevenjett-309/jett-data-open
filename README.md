@@ -18,24 +18,19 @@
 Get-FileHash .\JETT-DATA-1.1.1-Windows-x64-Setup.exe -Algorithm SHA256
 ~~~
 
-### macOS
+### macOS 14 及以上 · Apple 芯片 · 1.1.2
 
-1. 使用 Apple 芯片 Mac，推荐 macOS 14 或更新版本。在 [Mac 版发布页](https://github.com/stevenjett-309/jett-data-open/releases/tag/v1.1.0)下载文件名以 `.dmg` 结尾的安装包。
-2. 打开磁盘映像，把 JETT DATA 拖入 Applications。完成后推出磁盘映像，从“应用程序”启动。
-3. 首次启动需要联网。macOS 14 及以上会检查并按需准备 Python 3.12、Node.js、表格、图表和视频组件。macOS 12、13 需提前准备原生 Python 3.10+、Node.js 18+ 和 npm，部分依赖可能不再支持旧系统。
-4. 在比赛库点“新建比赛”，或先打开“AI 数据分析”查看篮球演示。
+1. 从 [Mac 版发布页](https://github.com/stevenjett-309/jett-data-open/releases/tag/v1.1.2) 下载 DMG，预留 3 GB 空间。请先退出旧版。
+2. 打开磁盘映像，将 JETT DATA 拖入 Applications。升级只需替换应用，比赛、录像、偏好和旧版运行环境留在原处。
+3. 推出磁盘映像，从“应用程序”启动。首次启动自动校验和展开内置组件，无需联网、额外安装 Python 或运行终端命令。
 
-安装包使用本地签名，未经 Apple 公证。可在下载目录运行 `shasum -a 256 JETT-DATA-1.1.0-macOS-AppleSilicon.dmg`，与发布页的校验值核对。
+本版包含 Python 3.12、Node.js、Playwright、Chromium 无头浏览器、FFmpeg、FFprobe、NanoDet、OpenCV 和 ONNX Runtime。组件位于应用支持目录的 `runtime-offline-1.1.2`，不写入比赛目录。
+
+安装包使用本地签名，未经 Apple 公证。可运行 `shasum -a 256 JETT-DATA-1.1.2-macOS-AppleSilicon.dmg`，与发布页的校验值核对。[旧版下载](https://github.com/stevenjett-309/jett-data-open/releases/tag/v1.1.0)
 
 ## 录像分析
 
-**Windows 1.1.1** 已包含本地识别组件，打开「AI 数据分析」即可使用。自动模式可尝试 DirectML，显卡或驱动不兼容时可选择 CPU。
-
-**macOS 1.1.0** 需要单独安装本地追踪组件。以下命令适用于 macOS 14 及以上，需 Python 3.12 和 NumPy 2。首次启动完成后，在终端执行以下命令。
-
-```sh
-"$HOME/Library/Application Support/JETT篮球桌面软件/runtime/python/bin/python3" "/Applications/JETT DATA.app/Contents/Resources/JETTApp/tools/setup_analytics.py"
-```
+Mac 1.1.2 和 Windows 1.1.1 均内置本地识别，无需密钥。Mac 自动加速可使用 CoreML，Windows 可使用 DirectML。两端均支持 CPU。
 
 在“AI 数据分析”中选择带录像的比赛，进入“数据采集”，截取固定机位片段，校准球场后开始识别。篮球勾选“追踪球”并使用高档，检测到连续的运球或传球时，可在“战术复盘”中按“录像动作”跳到对应时刻。推测动作只用于回看，不会写入比赛统计。
 
@@ -113,10 +108,11 @@ python3 main.py --match "$demo_dir/demo" --images
 
 ## 构建安装包
 
-在 Apple 芯片 Mac 上安装 Xcode 命令行工具后，在干净的源码目录运行以下命令。
+在 macOS 14 或以上的 Apple 芯片 Mac 上安装 Xcode 命令行工具，在干净的源码目录运行以下命令。构建时需要联网下载依赖。安装包用户可离线完成安装和本地识别。
 
 ```sh
 python3 native/macos/build_dmg.py
+python3 native/macos/verify_dmg.py build/macOS/JETT-DATA-1.1.2-macOS-AppleSilicon.dmg
 ```
 
 输出位于 `build/macOS/`，包括应用压缩包、磁盘映像和 SHA-256 校验文件。脚本不会安装应用或覆盖已有构建产物。

@@ -16,7 +16,7 @@ checksum = dmg.with_suffix(".dmg.sha256")
 if dmg.exists() or checksum.exists():
     raise SystemExit("已有安装包或校验文件，请先另存。")
 subprocess.run([sys.executable, str(here / "build_app.py")], check=True)
-archive = output / "JETT-DATA-macOS-AppleSilicon.zip"
+archive = output / f"JETT-DATA-{version}-macOS-AppleSilicon.zip"
 with tempfile.TemporaryDirectory(prefix="jett-dmg-") as temp:
     image = Path(temp) / "image"
     image.mkdir()

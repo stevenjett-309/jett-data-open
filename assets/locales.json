@@ -7115,6 +7115,30 @@
     "pt": "Verificando ambiente…",
     "ru": "Проверка среды…"
   },
+  "正在准备内置组件，无需联网。": {
+    "zh": "正在准备内置组件，无需联网。",
+    "en": "Preparing built-in components offline.",
+    "ja": "内蔵コンポーネントをオフラインで準備中です。",
+    "zh-TW": "正在準備內建元件，無需連網。",
+    "ko": "내장 구성 요소를 오프라인으로 준비 중입니다.",
+    "es": "Preparando los componentes integrados sin conexión.",
+    "fr": "Préparation des composants intégrés hors ligne.",
+    "de": "Integrierte Komponenten werden offline vorbereitet.",
+    "pt": "Preparando os componentes integrados sem conexão.",
+    "ru": "Подготовка встроенных компонентов без подключения к сети."
+  },
+  "请检查磁盘空间和安装包完整性，然后重试。": {
+    "zh": "请检查磁盘空间和安装包完整性，然后重试。",
+    "en": "Check free disk space and installer integrity, then retry.",
+    "ja": "ディスクの空き容量とインストーラの整合性を確認してから、再試行してください。",
+    "zh-TW": "請檢查磁碟空間與安裝包完整性，然後重試。",
+    "ko": "디스크 여유 공간과 설치 파일의 무결성을 확인한 후 다시 시도하세요.",
+    "es": "Comprueba el espacio libre y la integridad del instalador e inténtalo de nuevo.",
+    "fr": "Vérifiez l’espace disque disponible et l’intégrité du programme d’installation, puis réessayez.",
+    "de": "Prüfe den freien Speicherplatz und die Integrität des Installationspakets und versuche es erneut.",
+    "pt": "Verifique o espaço em disco e a integridade do instalador e tente novamente.",
+    "ru": "Проверьте свободное место на диске и целостность установщика, затем повторите попытку."
+  },
   "首次启动可能需要下载运行组件。": {
     "zh": "首次启动可能需要下载运行组件。",
     "en": "The first launch may download required components.",

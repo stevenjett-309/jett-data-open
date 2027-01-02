@@ -1506,7 +1506,8 @@ def _render_pngs(tasks: list[dict[str, Any]]) -> None:
         capture_output=True,
     )
     install_output = ""
-    if completed.returncode != 0 and _missing_playwright_browser(completed):
+    if (completed.returncode != 0 and os.environ.get("JETT_OFFLINE_BUNDLE") != "1"
+            and _missing_playwright_browser(completed)):
         install = _install_playwright_chromium(node, env)
         install_output = f"\nPlaywright Chromium 自动安装：\n{install.stdout}{install.stderr}"
         if install.returncode == 0:
