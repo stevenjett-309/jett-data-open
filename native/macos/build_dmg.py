@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 here = Path(__file__).resolve().parent
 base = here.parents[1]
@@ -27,8 +28,23 @@ with tempfile.TemporaryDirectory(prefix="jett-dmg-") as temp:
     shutil.copyfile(base / "LICENSE", image / "LICENSE.txt")
     subprocess.run(["/usr/bin/xattr", "-cr", app], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
-    subprocess.run(["hdiutil", "create", "-volname", "JETT DATA " + version,
-                    "-fs", "HFS+", "-srcfolder", image, "-format", "UDZO", dmg], check=True)
-subprocess.run(["hdiutil", "verify", dmg], check=True)
+    # Disk Arbitration can still be using a temporary device on hosted Macs.
+    # Give each retry its own image. Only expose a verified, complete DMG.
+    for attempt, fs in enumerate(("HFS+", "HFS+", "APFS", "APFS", "HFS+")):
+        candidate = Path(temp) / f"install-{attempt}.dmg"
+        if attempt:
+            time.sleep(4 * attempt)
+        try:
+            subprocess.run(["hdiutil", "create", "-volname", "JETT DATA " + version,
+                            "-fs", fs, "-srcfolder", image, "-format", "UDZO", candidate],
+                           timeout=240, check=True)
+            subprocess.run(["hdiutil", "verify", candidate], check=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if attempt == 4:
+                raise
+            print("Retrying disk image creation", flush=True)
+            continue
+        shutil.move(candidate, dmg)
+        break
 checksum.write_text(hashlib.sha256(dmg.read_bytes()).hexdigest() + "  " + dmg.name + "\n")
 print(dmg)

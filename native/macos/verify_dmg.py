@@ -29,7 +29,12 @@ def copy_app(dmg, root):
             raise RuntimeError("Wrong Applications link")
         subprocess.run(["/usr/bin/ditto", mount / app.name, app], check=True)
     finally:
-        subprocess.run(["hdiutil", "detach", mount], check=True)
+        for attempt in range(5):
+            if subprocess.run(["hdiutil", "detach", mount]).returncode == 0:
+                break
+            time.sleep(2)
+        else:
+            raise RuntimeError("Failed to unmount the temporary QA disk")
     subprocess.run(["codesign", "--verify", "--strict", "--deep", "--verbose=2", app], check=True)
     info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
     if info["CFBundleShortVersionString"] != "1.1.2":
